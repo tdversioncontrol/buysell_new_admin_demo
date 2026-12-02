@@ -31,7 +31,7 @@
                                 <input type="text" id="firebase_project_id" name="firebase_project_id" class="form-control" placeholder="{{ __('Firebase Project Id') }}" value="{{ $settings['firebase_project_id'] ?? '' }}"/>
                             </div>
                             <div class="col-md-6 col-sm-12">
-                                <label for="service_file" class="form-label">{{ __('Service Json File') }}</label><span style="color: #00B2CA">
+                                <label for="service_file" class="form-label">{{ __('Service Json File') }}</label><span style="color: #0C7BE8">
                                     * {{ __('Accept only Json File') }}</span>
                                 <input id="service_file" name="service_file" type="file" class="form-control">
                                 <p style="display: none" id="img_error_msg" class="badge rounded-pill bg-danger"></p>

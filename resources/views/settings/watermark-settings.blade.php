@@ -58,7 +58,7 @@
                                     </div>
                                 @else
                                     <div class="mt-2">
-                                        <p class="text-info mb-1"><small>{{ __('Using default logo: Company Logo') }}</small></p>
+                                        <p class="mb-1" style="color: #0C7BE8;"><small>{{ __('Using default logo: Company Logo') }}</small></p>
                                     </div>
                                 @endif
                                 <div id="new-watermark-preview" class="mt-2" style="display: none;">

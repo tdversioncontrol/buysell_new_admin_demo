@@ -18,5 +18,8 @@ class DatabaseSeeder extends Seeder
             InstallationSeeder::class,
             SystemUpgradeSeeder::class
         ]);
+        if (config('app.demo_mode')) {
+            $this->call(DemoStaffSeeder::class);
+        }
     }
 }

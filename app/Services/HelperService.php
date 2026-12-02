@@ -1042,14 +1042,14 @@ class HelperService
 
     /**
      * Mask all sensitive keys inside a flat key→value settings array.
-     * Only masks when demo mode is enabled; support@wrteam.in always sees real values.
+     * Only masks when demo mode is enabled.
      *
      * Usage:
      *   $settings = HelperService::maskSettings($settings);
      */
     public static function maskSettings(array $settings): array
     {
-        if (!config('app.demo_mode') || (Auth::check() && Auth::user()->email == 'support@wrteam.in')) {
+        if (!config('app.demo_mode')) {
             return $settings;
         }
 
@@ -1089,7 +1089,7 @@ class HelperService
      * Mask sensitive fields of a single PaymentConfiguration row array.
      * Safe fields (payment_method, currency_code, api_key, status, payment_mode)
      * are passed through untouched.
-     * Only masks when demo mode is enabled; support@wrteam.in always sees real values.
+     * Only masks when demo mode is enabled.
      *
      * Usage:
      *   $masked = HelperService::maskPaymentConfig($paymentConfig->toArray());
@@ -1099,7 +1099,7 @@ class HelperService
      */
     public static function maskPaymentConfig(array $config): array
     {
-        if (!config('app.demo_mode') || (Auth::check() && Auth::user()->email == 'support@wrteam.in')) {
+        if (!config('app.demo_mode')) {
             return $config;
         }
 
@@ -1122,7 +1122,7 @@ class HelperService
      */
     public static function maskDemoEmail(?string $email): ?string
     {
-        if (!config('app.demo_mode') || empty($email) || (Auth::check() && Auth::user()->email == 'support@wrteam.in')) {
+        if (!config('app.demo_mode') || empty($email)) {
             return $email;
         }
 
@@ -1140,7 +1140,7 @@ class HelperService
      */
     public static function maskDemoMobile(?string $mobile): ?string
     {
-        if (!config('app.demo_mode') || empty($mobile) || (Auth::check() && Auth::user()->email == 'support@wrteam.in')) {
+        if (!config('app.demo_mode') || empty($mobile)) {
             return $mobile;
         }
 
@@ -1156,7 +1156,7 @@ class HelperService
      */
     public static function maskDemoUserData(?array $user): ?array
     {
-        if (!config('app.demo_mode') || empty($user) || (Auth::check() && Auth::user()->email == 'support@wrteam.in')) {
+        if (!config('app.demo_mode') || empty($user)) {
             return $user;
         }
 

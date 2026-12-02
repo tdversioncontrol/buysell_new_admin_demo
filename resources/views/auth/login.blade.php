@@ -17,6 +17,14 @@
         :root {
             --bs-primary: {{ $theme_color }} !important;
         }
+        .btn-demo,
+        .btn-demo:hover,
+        .btn-demo:focus,
+        .btn-demo:active {
+            background-color: #0C7BE8;
+            border-color: #0C7BE8;
+            color: #fff;
+        }
     </style>
 
 </head>
@@ -66,13 +74,7 @@
                             <a href="{{ route('admin.forgot-password') }}" class="text-primary text-decoration-none">{{ __('Forgot Password ?') }}</a>
                         </div>
 
-                        <button class="btn btn-primary btn-block btn-sm shadow-lg mt-3 login_btn">{{__("Log in") }}</button>
-                        @if (config('app.demo_mode'))
-                            <div class="text-danger text-center mt-2" role="alert">
-                                {{__("If you cannot login, then Click Here.") }}
-                                <br><a class="text-decoration-underline" target="_blank" href="{{Request::root()}}">{{Request::root()}}</a>
-                            </div>
-                        @endif
+                        <button type="submit" class="btn btn-primary btn-block btn-sm shadow-lg mt-3 login_btn">{{__("Log in") }}</button>
                         @if (config('app.demo_mode'))
                             <div class="row mt-3">
                                 <hr class="w-100">
@@ -81,11 +83,11 @@
 
                             <div class="row mt-3">
                                 <div class="col-md-6">
-                                    <button class="btn w-100 btn-info mt-2" id="admin_btn">{{__("Admin") }}</button>
+                                    <button type="button" class="btn w-100 btn-demo mt-2" id="admin_btn">{{__("Admin") }}</button>
                                 </div>
 
                                 <div class="col-md-6">
-                                    <button class="btn w-100 btn-info mt-2" id="staff_btn">{{__("Staff") }}</button>
+                                    <button type="button" class="btn w-100 btn-demo mt-2" id="staff_btn">{{__("Staff") }}</button>
                                 </div>
                             </div>
                         @endif
@@ -122,21 +124,13 @@
 
     @if (config('app.demo_mode'))
     $('#admin_btn').on('click', function () {
-        $('#email').val('admin@gmail.com');
-        $('#password').val('admin123');
-        $('.login_btn').attr('disabled', true);
-        $(this).attr('disabled', true);
-        $('.login_btn').html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...').prop('disabled', true);
-        $('#frmLogin').submit();
+        $('#email').val(@json(config('installer.admin_area.user.email')));
+        $('#password').val(@json(config('installer.admin_area.user.password')));
     })
 
     $('#staff_btn').on('click', function () {
-        $('#email').val('staff@gmail.com');
-        $('#password').val('Staff@123');
-        $('.login_btn').attr('disabled', true);
-        $(this).attr('disabled', true);
-        $('.login_btn').html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...').prop('disabled', true);
-        $('#frmLogin').submit();
+        $('#email').val(@json(config('installer.demo_staff.email')));
+        $('#password').val(@json(config('installer.demo_staff.password')));
     })
     @endif
 

@@ -89,6 +89,9 @@ class LicenseRechecker
 
     protected function callValidator(PluginLicense $license): array
     {
+        if (trim((string) config('license.validator_url')) === '') {
+            throw new ConnectionException('Plugin license server is not configured.');
+        }
         $catalogSegment = $license->scope === 'universal' ? 'universal' : $license->scope;
         $url = rtrim(config('license.validator_url'), '/')."/plugin/{$catalogSegment}/{$license->plugin_slug}";
 

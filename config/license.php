@@ -17,13 +17,16 @@ return [
         'v1' => '',
     ],
 
-    // Base URL only — LicenseInstaller appends /plugin/{eclassify|universal-plugins}/{slug},
+    // Base URL only — plugin clients append their existing /plugin/... routes.
     // MarketplaceCatalogService appends /api/plugins.
-    'validator_url' => 'https://validator.wrteam.in',
+    // No fallback server: configure a replacement supporting the plugin API contract.
+    'validator_url' => env('PLUGIN_LICENSE_SERVER_URL', ''),
 
     // Per-product shared key sent as X-Product-Key (and product_slug) on the
     // catalog call (spec §3.5) — validator rejects the request without it.
-    'product_key' => 'eclassify',
+    // Server-side compatibility key, not display branding. Renaming it requires
+    // matching changes to the catalog, license server, and signed tokens.
+    'product_key' => env('PLUGIN_LICENSE_PRODUCT_KEY', 'tdbuysell'),
 
     // Live call skew guard: reject a freshly-fetched token whose issued_at
     // is further than this from "now". Not applied when reading a cached

@@ -75,7 +75,7 @@ class SystemIntegrityService
             if ($latest->status === 'valid') {
                 return true;
             }
-            self::deny($latest->response_message);
+            // Retry a cached failure after configuration/key changes, as in the reference project.
         }
 
         // --- Tier 3: External API Verification ---
@@ -111,7 +111,7 @@ class SystemIntegrityService
 
         try {
             $cfg = self::config();
-            $code = env($cfg['ek']); // Purchase Code from APPSECRET
+            $code = (string) config('services.license_validator.key');
             $domain = self::resolveDomain();
 
             if (empty($code)) {
@@ -119,20 +119,8 @@ class SystemIntegrityService
                 self::deny('Configuration missing.');
             }
 
-            $params = [
-                base64_decode('cHVyY2hhc2VfY29kZQ==') => $code,
-                base64_decode('ZG9tYWluX3VybA==') => $domain
-            ];
-
-            $url = $cfg['ep'] . '?' . http_build_query($params);
-            $resp = self::req('GET', $url);
-
-            if ($resp === null) {
-                self::markDown();
-                return true; // Silent on network error to prevent lockouts
-            }
-
-            return self::handleResponse($resp, $code, $cfg, $domain);
+            $data = app(LicenseValidatorService::class)->verify($code, $domain);
+            return self::handleResponse(json_encode($data, JSON_THROW_ON_ERROR), $code, $cfg, $domain);
 
         } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
             throw $e;
@@ -144,22 +132,11 @@ class SystemIntegrityService
     }
 
     /**
-     * Resolve stable domain for the integrity check: strips "www." so
-     * www.domain.com and domain.com are treated as the same site, and
-     * falls back to APP_URL's host if the request host is an IP address.
+     * Use the same full application URL as installation, updates and restoration.
      */
     private static function resolveDomain(): string
     {
-        $host = parse_url(\url('/'), PHP_URL_HOST) ?? '';
-
-        if ($host === '' || filter_var($host, FILTER_VALIDATE_IP)) {
-            $configHost = parse_url((string) config('app.url'), PHP_URL_HOST) ?? '';
-            if ($configHost !== '' && !filter_var($configHost, FILTER_VALIDATE_IP)) {
-                $host = $configHost;
-            }
-        }
-
-        return preg_replace('/^www\./i', '', $host);
+        return app(LicenseValidatorService::class)->domain();
     }
 
     /**
@@ -218,12 +195,6 @@ class SystemIntegrityService
      */
     private static function verdict(array $data, string $msg): string
     {
-        $known = ['registered', 'registered_now', 'domain_mismatch', 'invalid_code', 'upstream_error', 'localhost'];
-        if (isset($data['status']) && is_string($data['status'])) {
-            return in_array($data['status'], $known, true) ? $data['status'] : 'unknown';
-        }
-
-        // --- Legacy validator (no status field) ---
         if (!empty($data['error'])) {
             foreach (['Error connecting', 'Failed to validate code due to an error', 'Error parsing', 'Something went wrong', 'User already exist'] as $needle) {
                 if (stripos($msg, $needle) !== false) {
@@ -231,6 +202,14 @@ class SystemIntegrityService
                 }
             }
             return 'invalid_code';
+        }
+        // The replacement validator uses `valid`; retain explicit legacy verdicts.
+        if (($data['status'] ?? null) === 'valid') {
+            return 'registered';
+        }
+        $known = ['registered', 'registered_now', 'domain_mismatch', 'invalid_code', 'upstream_error', 'localhost'];
+        if (isset($data['status']) && is_string($data['status'])) {
+            return in_array($data['status'], $known, true) ? $data['status'] : 'unknown';
         }
         if ($msg === base64_decode('VXNlciBhbHJlYWR5IHJlZ2lzdGVyZWQu')) { // 'User already registered.'
             return 'registered';
@@ -300,7 +279,7 @@ class SystemIntegrityService
         }
         if ($r[base64_decode('cHVyY2hhc2VfY29kZQ==')] !== $sent)
             return false;
-        if ((int) $r[base64_decode('aXRlbV9pZA==')] !== $cfg['pid'])
+        if ((int) $r[base64_decode('aXRlbV9pZA==')] !== (int) $cfg['pid'])
             return false;
         return true;
     }
@@ -337,8 +316,11 @@ class SystemIntegrityService
     private static function revert(string $code, string $domain, string $un): void
     {
         try {
-            $vUrl = base64_decode('aHR0cHM6Ly92YWxpZGF0b3Iud3J0ZWFtLmluL2RvbWFpbl9yZXNldC92ZXJpZnk=');
-            $rUrl = base64_decode('aHR0cHM6Ly92YWxpZGF0b3Iud3J0ZWFtLmluL2RvbWFpbl9yZXNldC9yZXNldF9kb21haW4=');
+            $vUrl = trim((string) config('services.license_reset.domain_verify_url'));
+            $rUrl = trim((string) config('services.license_reset.domain_reset_url'));
+            if ($vUrl === '' || $rUrl === '') {
+                return;
+            }
             $pcKey = base64_decode('cHVyY2hhc2VfY29kZQ==');
             $unKey = base64_decode('dXNlcm5hbWU=');
 
@@ -381,9 +363,9 @@ class SystemIntegrityService
     public static function config(): array
     {
         return [
-            'ep' => base64_decode('aHR0cHM6Ly92YWxpZGF0b3Iud3J0ZWFtLmluL2VjbGFzc2lmeV92YWxpZGF0b3I='),
-            'ek' => base64_decode('QVBQU0VDUkVU'),
-            'pid' => 51588129,
+            'ep' => config('services.license_validator.url'),
+            'ek' => 'APPSECRET',
+            'pid' => (int) config('services.license_validator.item_id'),
         ];
     }
 }

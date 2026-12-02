@@ -1,1 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="135" height="140" fill="#5d79d3" viewBox="0 0 135 140"><rect width="15" height="120" y="10" rx="6"><animate attributeName="height" begin="0.5s" calcMode="linear" dur="1s" repeatCount="indefinite" values="120;110;100;90;80;70;60;50;40;140;120"/><animate attributeName="y" begin="0.5s" calcMode="linear" dur="1s" repeatCount="indefinite" values="10;15;20;25;30;35;40;45;50;0;10"/></rect><rect width="15" height="120" x="30" y="10" rx="6"><animate attributeName="height" begin="0.25s" calcMode="linear" dur="1s" repeatCount="indefinite" values="120;110;100;90;80;70;60;50;40;140;120"/><animate attributeName="y" begin="0.25s" calcMode="linear" dur="1s" repeatCount="indefinite" values="10;15;20;25;30;35;40;45;50;0;10"/></rect><rect width="15" height="140" x="60" rx="6"><animate attributeName="height" begin="0s" calcMode="linear" dur="1s" repeatCount="indefinite" values="120;110;100;90;80;70;60;50;40;140;120"/><animate attributeName="y" begin="0s" calcMode="linear" dur="1s" repeatCount="indefinite" values="10;15;20;25;30;35;40;45;50;0;10"/></rect><rect width="15" height="120" x="90" y="10" rx="6"><animate attributeName="height" begin="0.25s" calcMode="linear" dur="1s" repeatCount="indefinite" values="120;110;100;90;80;70;60;50;40;140;120"/><animate attributeName="y" begin="0.25s" calcMode="linear" dur="1s" repeatCount="indefinite" values="10;15;20;25;30;35;40;45;50;0;10"/></rect><rect width="15" height="120" x="120" y="10" rx="6"><animate attributeName="height" begin="0.5s" calcMode="linear" dur="1s" repeatCount="indefinite" values="120;110;100;90;80;70;60;50;40;140;120"/><animate attributeName="y" begin="0.5s" calcMode="linear" dur="1s" repeatCount="indefinite" values="10;15;20;25;30;35;40;45;50;0;10"/></rect></svg>
+<svg width="135" height="140" viewBox="0 0 135 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_3033_7498)">
+<path d="M9 10H6C2.68629 10 0 12.6863 0 16V124C0 127.314 2.68629 130 6 130H9C12.3137 130 15 127.314 15 124V16C15 12.6863 12.3137 10 9 10Z" fill="url(#paint0_linear_3033_7498)"/>
+<path d="M39 10H36C32.6863 10 30 12.6863 30 16V124C30 127.314 32.6863 130 36 130H39C42.3137 130 45 127.314 45 124V16C45 12.6863 42.3137 10 39 10Z" fill="url(#paint1_linear_3033_7498)"/>
+<path d="M69 0H66C62.6863 0 60 2.68629 60 6V134C60 137.314 62.6863 140 66 140H69C72.3137 140 75 137.314 75 134V6C75 2.68629 72.3137 0 69 0Z" fill="url(#paint2_linear_3033_7498)"/>
+<path d="M99 10H96C92.6863 10 90 12.6863 90 16V124C90 127.314 92.6863 130 96 130H99C102.314 130 105 127.314 105 124V16C105 12.6863 102.314 10 99 10Z" fill="url(#paint3_linear_3033_7498)"/>
+<path d="M129 10H126C122.686 10 120 12.6863 120 16V124C120 127.314 122.686 130 126 130H129C132.314 130 135 127.314 135 124V16C135 12.6863 132.314 10 129 10Z" fill="url(#paint4_linear_3033_7498)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_3033_7498" x1="14.3612" y1="26.5624" x2="-0.431033" y2="27.3755" gradientUnits="userSpaceOnUse">
+<stop stop-color="#20C7FC"/>
+<stop offset="1" stop-color="#016BD2"/>
+</linearGradient>
+<linearGradient id="paint1_linear_3033_7498" x1="44.3612" y1="26.5624" x2="29.569" y2="27.3755" gradientUnits="userSpaceOnUse">
+<stop stop-color="#20C7FC"/>
+<stop offset="1" stop-color="#016BD2"/>
+</linearGradient>
+<linearGradient id="paint2_linear_3033_7498" x1="74.3612" y1="19.3228" x2="59.5571" y2="20.0203" gradientUnits="userSpaceOnUse">
+<stop stop-color="#20C7FC"/>
+<stop offset="1" stop-color="#016BD2"/>
+</linearGradient>
+<linearGradient id="paint3_linear_3033_7498" x1="104.361" y1="26.5624" x2="89.569" y2="27.3755" gradientUnits="userSpaceOnUse">
+<stop stop-color="#20C7FC"/>
+<stop offset="1" stop-color="#016BD2"/>
+</linearGradient>
+<linearGradient id="paint4_linear_3033_7498" x1="134.361" y1="26.5624" x2="119.569" y2="27.3755" gradientUnits="userSpaceOnUse">
+<stop stop-color="#20C7FC"/>
+<stop offset="1" stop-color="#016BD2"/>
+</linearGradient>
+<clipPath id="clip0_3033_7498">
+<rect width="135" height="140" fill="white"/>
+</clipPath>
+</defs>
+</svg>

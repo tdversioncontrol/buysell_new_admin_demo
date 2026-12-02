@@ -4,11 +4,15 @@ use Illuminate\Support\Facades\Facade;
 
 return [
     'demo_mode' => env('DEMO_MODE', false),
+    'purchase_url' => env('APP_PURCHASE_URL', ''),
+    'mobile_url_scheme' => env('APP_MOBILE_URL_SCHEME', 'tdbuysell'),
 
+    // Compatibility identifier, independent of the displayed application name.
+    // Keep this aligned with the license server and existing signed tokens.
     // Identifies this product line for plugin license scoping — a license
-    // token with scope='universal' works on any wrteam product; a token
+    // token with scope='universal' works across product lines; a token
     // scoped to a specific product_slug only activates on that one.
-    'product_slug' => env('APP_PRODUCT_SLUG', 'eclassify'),
+    'product_slug' => env('APP_PRODUCT_SLUG', 'tdbuysell'),
     /*
     |--------------------------------------------------------------------------
     | Application Name
@@ -20,7 +24,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'TDBuysell'),
 
     /*
     |--------------------------------------------------------------------------

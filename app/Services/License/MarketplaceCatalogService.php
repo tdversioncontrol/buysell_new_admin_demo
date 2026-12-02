@@ -50,6 +50,9 @@ class MarketplaceCatalogService
 
     protected function fetch(): array
     {
+        if (trim((string) config('license.validator_url')) === '') {
+            throw new Exception('Plugin catalog server is not configured. Please contact support.');
+        }
         try {
             $response = Http::withHeaders(['X-Product-Key' => config('license.product_key')])
                 ->timeout(10)

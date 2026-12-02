@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="30" fill="#fff" viewBox="0 0 120 30"><circle cx="15" cy="15" r="15"><animate attributeName="r" begin="0s" calcMode="linear" dur="0.8s" from="15" repeatCount="indefinite" to="15" values="15;9;15"/><animate attributeName="fill-opacity" begin="0s" calcMode="linear" dur="0.8s" from="1" repeatCount="indefinite" to="1" values="1;.5;1"/></circle><circle cx="60" cy="15" r="9" fill-opacity=".3"><animate attributeName="r" begin="0s" calcMode="linear" dur="0.8s" from="9" repeatCount="indefinite" to="9" values="9;15;9"/><animate attributeName="fill-opacity" begin="0s" calcMode="linear" dur="0.8s" from=".5" repeatCount="indefinite" to=".5" values=".5;1;.5"/></circle><circle cx="105" cy="15" r="15"><animate attributeName="r" begin="0s" calcMode="linear" dur="0.8s" from="15" repeatCount="indefinite" to="15" values="15;9;15"/><animate attributeName="fill-opacity" begin="0s" calcMode="linear" dur="0.8s" from="1" repeatCount="indefinite" to="1" values="1;.5;1"/></circle></svg>
+<svg width="120" height="30" viewBox="0 0 120 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_3033_7840)">
+<path d="M15 30C23.2843 30 30 23.2843 30 15C30 6.71573 23.2843 0 15 0C6.71573 0 0 6.71573 0 15C0 23.2843 6.71573 30 15 30Z" fill="white"/>
+<path d="M60 24C64.9706 24 69 19.9706 69 15C69 10.0294 64.9706 6 60 6C55.0294 6 51 10.0294 51 15C51 19.9706 55.0294 24 60 24Z" fill="white" fill-opacity="0.3"/>
+<path d="M105 30C113.284 30 120 23.2843 120 15C120 6.71573 113.284 0 105 0C96.7157 0 90 6.71573 90 15C90 23.2843 96.7157 30 105 30Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_3033_7840">
+<rect width="120" height="30" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -49,10 +49,10 @@
 @yield('js')
 @yield('script')
 
-@if (config('app.demo_mode'))
+@if (config('app.demo_mode') && config('app.purchase_url'))
     <!-- Floating Buy Now Button -->
     <div id="buyNowFloatBtn" class="buy-now-float-btn">
-        <a href="https://www.marketplace.wrteam.in/products/eclassify-classified-ads-marketplace#comments" target="_blank" class="buy-now-btn-content" rel="noopener noreferrer">
+        <a href="{{ config('app.purchase_url') }}" target="_blank" class="buy-now-btn-content" rel="noopener noreferrer">
             <div class="buy-now-icon-wrapper">
                 <i class="fas fa-shopping-bag"></i>
             </div>

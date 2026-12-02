@@ -36,4 +36,27 @@ return [
         'api_url' => env('GEMINI_API_URL', 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite'),
     ],
 
+    'license_validator' => [
+        'url' => env('LICENSE_VALIDATOR_URL', 'https://requiredpos.com/home/validator'),
+        'item_id' => env('LICENSE_VALIDATOR_ITEM_ID', '51588129'),
+        'key' => env('APPSECRET'),
+        'connect_timeout' => env('LICENSE_VALIDATOR_CONNECT_TIMEOUT', 5),
+        'timeout' => env('LICENSE_VALIDATOR_TIMEOUT', 30),
+    ],
+
+    // Leave unset until the replacement server provides these API contracts.
+    'license_reset' => [
+        'url' => env('LICENSE_RESET_URL', ''),
+        'support_url' => env('LICENSE_RESET_SUPPORT_URL', ''),
+        'domain_verify_url' => env('LICENSE_DOMAIN_VERIFY_URL', ''),
+        'domain_reset_url' => env('LICENSE_DOMAIN_RESET_URL', ''),
+    ],
+
+    'license_status' => [
+        'url' => env('LICENSE_STATUS_URL', 'https://requiredpos.com/api/license/status'),
+        'key' => env('APPSECRET'),
+        'connect_timeout' => env('LICENSE_STATUS_CONNECT_TIMEOUT', 5),
+        'timeout' => env('LICENSE_STATUS_TIMEOUT', 10),
+    ],
+
 ];

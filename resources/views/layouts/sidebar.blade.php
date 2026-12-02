@@ -331,16 +331,6 @@
                 <div class="sidebar-new-title">{{ __('Settings') }}</div>
                 @endcan
                 @can('settings-update')
-                    @if (\Illuminate\Support\Facades\Auth::user()->hasRole('Super Admin'))
-                        <li class="sidebar-item">
-                            <a href="{{ route('plugin-manager.index') }}" class='sidebar-link'>
-                                <i class="ph ph-puzzle-piece"></i>
-                                <span class="menu-item">{{ __('Plugin Manager') }}</span>
-                            </a>
-                        </li>
-                    @endif
-                @endcan
-                @can('settings-update')
                     <li class="sidebar-item">
                         <a href="{{ route('settings.index') }}" class='sidebar-link'>
                             <i class="ph ph-gear"></i>

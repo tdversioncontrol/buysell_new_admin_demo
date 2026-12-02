@@ -101,9 +101,14 @@ return [
 
     'admin_area' => [
         'user' => [
-            'email'    => 'admin@gmail.com',
-            'password' => 'admin123'
+            'email'    => 'demoadmin@buysell.com',
+            'password' => 'demo@123'
         ]
+    ],
+
+    'demo_staff' => [
+        'email' => 'staff@gmail.com',
+        'password' => 'Staff@123',
     ],
 
     'login' => '/login'

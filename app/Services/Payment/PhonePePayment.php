@@ -3,6 +3,7 @@
 namespace App\Services\Payment;
 
 use App\Models\PaymentTransaction;
+use App\Services\CachingService;
 use Auth;
 use PhonePe\PhonePe as PhonePeSDK;
 use Illuminate\Support\Facades\Log;
@@ -178,7 +179,10 @@ class PhonePePayment implements PaymentInterface
                 "flowId" => $orderId,
                 "enableLogging" => true, // false in production
                 "request" => $requestPayload,
-                "appSchema" => "eclassify", // for iOS deep link return
+                // Match the installed mobile app; retain the legacy setting key as a fallback.
+                "appSchema" => CachingService::getSystemSettings('deep_link_scheme')
+                    ?: CachingService::getSystemSettings('depp_link_scheme')
+                    ?: config('app.mobile_url_scheme'),
                 "token" => $token,
             ];
         }
