@@ -7,6 +7,18 @@
         "laravel"
     ],
     "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "packages/laravel-wizard-installer",
+            "options": {
+                "symlink": false,
+                "versions": {
+                    "dacoto/laravel-wizard-installer": "2.1.0"
+                }
+            }
+        }
+    ],
     "require": {
         "php": "^8.3.0",
         "ext-curl": "*",
