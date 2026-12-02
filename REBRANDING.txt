@@ -1,0 +1,99 @@
+TDBuysell branding and buyer package notes
+
+Display branding
+- APP_NAME and the default company name are TDBuysell. Existing branding edits
+  to documentation, setup prompts, logos and images have been retained.
+- The demo Buy Now link uses APP_PURCHASE_URL. Set the actual sales page URL
+  to show the button in demo mode; an empty value hides it.
+- PhonePe's appSchema uses the saved deep_link_scheme, then the legacy
+  depp_link_scheme setting, then APP_MOBILE_URL_SCHEME (default: tdbuysell).
+  The scheme must match the companion mobile app's registered URL scheme.
+  Existing database schemes were not overwritten. Coordinate changes to saved
+  schemes with the companion mobile app before updating them in admin settings.
+
+Licensing migration
+- Installation, updates, runtime integrity checks and access restoration now
+  share LicenseValidatorService. They read services.license_validator and send
+  purchase_code, domain_url (the full app URL), and item_id via GET.
+- The replacement validator must return a JSON boolean error. Success replies
+  must echo the checked purchase_code and item_id and include token and
+  username, matching the reference project's validator contract. status=valid
+  is accepted by runtime checks. Invalid responses do not authorize install,
+  update or restoration. Runtime retains its existing transient-outage policy.
+- Login retains the original authentication flow and does not call the separate
+  status endpoint. The additional login status gate was removed because an
+  unavailable status server blocked previously working logins. Existing runtime,
+  installation, update and restoration validation remains in place.
+- LicenseStatusService is retained as an unused optional client from the reference
+  project. Its configuration alone does not enable a login status check.
+- Runtime URLs and vendor-account demo exceptions have been removed from
+  application source, including the previously Base64-encoded URLs.
+- config/app.php product_slug and config/license.php product_key default to
+  tdbuysell. APP_PRODUCT_SLUG and PLUGIN_LICENSE_PRODUCT_KEY configure them.
+  Configure the replacement server with matching product mappings before
+  enabling plugin licensing. Existing licenses with older product scopes
+  require coordinated server/database migration or reissue.
+- Dependency code, third-party notices and Git history are not rebranded.
+
+Replacement APIs still requiring server details
+- config/services.php license_reset.url / LICENSE_RESET_URL:
+  existing adapter sends GET purchase_code, domain (full app URL), item_id;
+  expects JSON error=false for success or error=true/message for failure.
+- license_reset.support_url / LICENSE_RESET_SUPPORT_URL:
+  public reset/support web page linked from the 403 page. Hidden when unset.
+- license_reset.domain_verify_url / LICENSE_DOMAIN_VERIFY_URL and
+  license_reset.domain_reset_url / LICENSE_DOMAIN_RESET_URL:
+  existing legacy adapter first POSTs username/purchase_code, expects
+  error=false with data.table_name and data.domains [{id, domain_url}], then
+  POSTs purchase_code/username/domain_id/table_name to the reset endpoint.
+  No automatic reset calls occur while either URL is unset. This adapter is
+  retained only for an explicitly configured server with that contract.
+- config/license.php validator_url / PLUGIN_LICENSE_SERVER_URL:
+  plugin API base URL, intentionally blank without an invented replacement.
+  Existing clients append GET /api/plugins (product_slug and X-Product-Key),
+  GET /plugin/{product_key}/{slug} (purchase_code/domain_url), and
+  GET /plugin/{scope}/{slug} for rechecks (plus version). Catalog replies need
+  a plugins array; install replies need boolean error=false; rechecks need
+  matching plugin_slug/domain and the existing scope/expiry fields. The server
+  and these client adapters must be confirmed together before enabling them.
+- Unconfigured purchase reset/plugin installation reports a configuration
+  error. Plugin rechecks treat a missing server as unreachable and retain the
+  existing offline grace behavior. These features are not release-ready until
+  the replacement API details are supplied and integration-tested.
+- The reference folder provides validator/status integration but still has
+  legacy reset calls and no plugin license configuration. It does not supply
+  the missing reset/plugin API replacements.
+
+Buyer ZIP preparation
+- Package from a separate clean staging directory, keeping this development
+  installation and its database intact. No buyer ZIP is created by this change.
+- Exclude the real .env, .git, node_modules, debugbar data, logs, sessions,
+  generated views/caches, storage/installed, personal uploads, service-account
+  credentials and development database data. Retain writable storage and
+  bootstrap/cache directories and required .gitignore placeholders.
+- Include .env.example, application sources, public assets and public/build.
+  Include vendor when shipping a ready-to-install package; otherwise document
+  composer install. Keep composer.lock for reproducible dependency versions.
+- Each installation needs its own APP_KEY. After creating .env, run
+  php artisan key:generate. The example no longer ships a shared application key.
+- Set the deployment URL, database, mail and other integration credentials;
+  use APP_DEBUG=false for production and configure any companion mobile scheme.
+- .env.example installer/status URLs match config/services.php defaults.
+  Development .env endpoints are preserved. Do not ship private development
+  IP addresses or real APPSECRET values. Configure the intended public service
+  URLs and test valid buyer licenses before release. Clear configuration cache
+  after environment changes. Installation/restoration also clear it when saving
+  APPSECRET. Existing runtime health/session caches retain their normal lifetime;
+  verify the migrated runtime on an installation without stale cached results.
+- Existing database company names and uploaded logos are controlled through
+  admin settings. Fresh installs use the TDBuysell source defaults. Do not run
+  InstallationSeeder on a populated installation just to rename branding: it
+  also updates the default administrator and other settings.
+
+Validation scope
+- PHP syntax, Laravel boot/routes and Blade compilation are checked locally.
+- PhonePe response scheme selection was checked with mocked token/order calls.
+- LicensingMigrationTest uses HTTP fakes and an isolated in-memory database;
+  it does not contact real license servers or change the development database.
+- Live payment processing, license validation and buyer installation on another
+  host require integration checks with the intended credentials and mobile app.

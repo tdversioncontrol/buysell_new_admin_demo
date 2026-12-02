@@ -15,9 +15,8 @@ class LicenseInstaller
     {
     }
 
-    // eClassify plugins (Cashfree, PayU India) validate against the
-    // validator's own per-product history endpoint — same pattern every
-    // other WRTeam product uses ({slug}_validator?purchase_code=&domain_url=),
+    // TDBuysell plugins (Cashfree, PayU India) validate against the
+    // configured server's per-product endpoint,
     // not the generic signed plugin-license API (that system was reverted).
     public function install(string $slug, string $purchaseCode, ?string $domain = null, string $scope = 'universal'): PluginLicense
     {
@@ -78,7 +77,11 @@ class LicenseInstaller
 
     protected function callValidator(string $slug, string $purchaseCode, string $domain): array
     {
-        $url = config('license.validator_url') . "/plugin/" . config('license.product_key') . "/$slug";
+        $baseUrl = rtrim((string) config('license.validator_url'), '/');
+        if ($baseUrl === '') {
+            throw new Exception('Plugin license server is not configured. Please contact support.');
+        }
+        $url = $baseUrl . "/plugin/" . config('license.product_key') . "/$slug";
 
         try {
             $response = Http::withOptions([
@@ -86,7 +89,7 @@ class LicenseInstaller
                 'allow_redirects' => ['max' => 10],
                 'version' => '1.1',
             ])->withHeaders([
-                'X-Product-Key' => 'eclassify',
+                'X-Product-Key' => config('license.product_key'),
             ])->get($url, [
                 'purchase_code' => $purchaseCode,
                 'domain_url' => $domain,

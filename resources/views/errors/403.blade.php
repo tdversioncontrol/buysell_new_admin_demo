@@ -196,7 +196,9 @@
 
             <div class="btn-group">
                 <a href="{{ url('restore-access') }}" class="btn btn-primary">Enter Purchase Code</a>
-                <a href="https://www.wrteam.in/reset-purchase-code" target="_blank" rel="noopener" class="btn btn-outline">Reset Purchase Code</a>
+                @if (config('services.license_reset.support_url'))
+                    <a href="{{ config('services.license_reset.support_url') }}" target="_blank" rel="noopener" class="btn btn-outline">Reset Purchase Code</a>
+                @endif
             </div>
         @else
             <div class="error-code">403</div>

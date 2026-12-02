@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Models\ServiceHealthLog;
+use App\Services\LicenseValidatorService;
+use dacoto\EnvSet\Facades\EnvSet;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 use Illuminate\Routing\Controller;
 use App\Services\SystemIntegrityService;
@@ -22,17 +25,12 @@ final class AccessRestorationController extends Controller
     public function recover(Request $request): RedirectResponse
     {
         $request->validate([
-            'purchase_code' => 'required|string|max:255',
+            'purchase_code' => 'required|string|max:255|regex:/^[^\r\n]+$/',
         ]);
-
-        $domain = preg_replace('#^https?://#i', '', url('/'));
 
         try {
             $cfg = SystemIntegrityService::config();
-            $response = Http::get($cfg['ep'], [
-                base64_decode('cHVyY2hhc2VfY29kZQ==') => $request->input('purchase_code'),
-                base64_decode('ZG9tYWluX3VybA==') => $domain,
-            ])->json();
+            $response = app(LicenseValidatorService::class)->verify($request->input('purchase_code'));
         } catch (\Throwable) {
             return redirect()
                 ->route('restore.access.show')
@@ -49,35 +47,30 @@ final class AccessRestorationController extends Controller
                 ->withInput();
         }
 
-        // Native .env update to ensure independence after package removal
-        $this->updateEnv($cfg['ek'], $request->input('purchase_code'));
+        try {
+            EnvSet::setKey($cfg['ek'], $request->input('purchase_code'));
+            EnvSet::save();
+            Artisan::call('config:clear');
+        } catch (\Throwable) {
+            return redirect()->route('restore.access.show')
+                ->withErrors(['purchase_code' => 'Could not save the license. Please check the environment file permissions.']);
+        }
 
         try {
             ServiceHealthLog::query()->delete();
         } catch (\Throwable) {
         }
         session()->forget([base64_decode('X3NyaV90cw=='), base64_decode('X3NobF9pbml0')]);
+        try {
+            Cache::forget('_sri_down');
+        } catch (\Throwable) {
+            // Some installations have no configured cache backend.
+        }
+        if (is_file(storage_path('framework/_sri_down'))) {
+            @unlink(storage_path('framework/_sri_down'));
+        }
 
         return redirect('/');
     }
 
-    private function updateEnv(string $key, string $value): void
-    {
-        $path = base_path('.env');
-        if (!file_exists($path)) {
-            return;
-        }
-
-        $content = file_get_contents($path);
-        
-        // Find existing key
-        if (preg_match("/^{$key}=.*/m", $content)) {
-            $content = preg_replace("/^{$key}=.*/m", "{$key}=\"{$value}\"", $content);
-        } else {
-            // Append if not exists
-            $content .= "\n{$key}=\"{$value}\"";
-        }
-
-        file_put_contents($path, $content);
-    }
 }

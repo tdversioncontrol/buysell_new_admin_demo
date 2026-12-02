@@ -21,8 +21,8 @@ class InstallationSeeder extends Seeder
         $user = User::updateOrCreate(['id' => 1], [
             'id'       => 1,
             'name'     => 'admin',
-            'email'    => 'admin@gmail.com',
-            'password' => Hash::make('admin123'),
+            'email'    => config('installer.admin_area.user.email'),
+            'password' => Hash::make(config('installer.admin_area.user.password')),
         ]);
         $user->syncRoles('Super Admin');
         Language::updateOrInsert(

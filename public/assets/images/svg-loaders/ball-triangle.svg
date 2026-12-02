@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="57" height="57" stroke="#5d79d3" viewBox="0 0 57 57"><g fill="none" fill-rule="evenodd"><g stroke-width="2" transform="translate(1 1)"><circle cx="5" cy="50" r="5"><animate attributeName="cy" begin="0s" calcMode="linear" dur="2.2s" repeatCount="indefinite" values="50;5;50;50"/><animate attributeName="cx" begin="0s" calcMode="linear" dur="2.2s" repeatCount="indefinite" values="5;27;49;5"/></circle><circle cx="27" cy="5" r="5"><animate attributeName="cy" begin="0s" calcMode="linear" dur="2.2s" from="5" repeatCount="indefinite" to="5" values="5;50;50;5"/><animate attributeName="cx" begin="0s" calcMode="linear" dur="2.2s" from="27" repeatCount="indefinite" to="27" values="27;49;5;27"/></circle><circle cx="49" cy="50" r="5"><animate attributeName="cy" begin="0s" calcMode="linear" dur="2.2s" repeatCount="indefinite" values="50;50;5;50"/><animate attributeName="cx" begin="0s" calcMode="linear" dur="2.2s" from="49" repeatCount="indefinite" to="49" values="49;5;27;49"/></circle></g></g></svg>
+<svg width="57" height="57" viewBox="0 0 57 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_3033_7462)">
+<path d="M11 51C11 53.7614 8.76142 56 6 56C3.23858 56 1 53.7614 1 51C1 48.2386 3.23858 46 6 46C8.76142 46 11 48.2386 11 51Z" stroke-width="2" stroke="#0981DC"/>
+<path d="M33 6C33 8.76142 30.7614 11 28 11C25.2386 11 23 8.76142 23 6C23 3.23858 25.2386 1 28 1C30.7614 1 33 3.23858 33 6Z" stroke-width="2" stroke="#0981DC"/>
+<path d="M55 51C55 53.7614 52.7614 56 50 56C47.2386 56 45 53.7614 45 51C45 48.2386 47.2386 46 50 46C52.7614 46 55 48.2386 55 51Z" stroke-width="2" stroke="#0981DC"/>
+</g>
+<defs>
+<clipPath id="clip0_3033_7462">
+<rect width="57" height="57" fill="white"/>
+</clipPath>
+</defs>
+</svg>

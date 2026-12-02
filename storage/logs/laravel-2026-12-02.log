@@ -1,0 +1,13 @@
+[2026-12-02 05:56:26] testing.WARNING: License status API returned an unsuccessful response. {"status_code":503} 
+[2026-12-02 05:56:56] testing.WARNING: License status API returned an unsuccessful response. {"status_code":503} 
+[2026-12-02 05:58:04] testing.WARNING: License status API returned an unsuccessful response. {"status_code":503} 
+[2026-12-02 06:11:20] testing.WARNING: License status API returned an unsuccessful response. {"status_code":503} 
+[2026-12-02 06:14:15] local.WARNING: License status API could not be reached. {"exception":"cURL error 7: Failed to connect to 192.168.1.40:8001 after 2022 ms: Could not connect to server (see https://curl.se/libcurl/c/libcurl-errors.html) for http://192.168.1.40:8001/api/license/status"} 
+[2026-12-02 06:15:05] local.WARNING: License status API could not be reached. {"exception":"cURL error 7: Failed to connect to 192.168.1.40:8001 after 2038 ms: Could not connect to server (see https://curl.se/libcurl/c/libcurl-errors.html) for http://192.168.1.40:8001/api/license/status"} 
+[2026-12-02 06:16:42] local.WARNING: License status API could not be reached. {"exception":"cURL error 7: Failed to connect to 192.168.1.40:8001 after 2063 ms: Could not connect to server (see https://curl.se/libcurl/c/libcurl-errors.html) for http://192.168.1.40:8001/api/license/status"} 
+[2026-12-02 06:18:41] testing.WARNING: License status API returned an unsuccessful response. {"status_code":503} 
+[2026-12-02 07:18:13] local.WARNING: Plugin catalog fetch failed: Plugin catalog server is not configured. Please contact support.  
+[2026-12-02 07:18:46] local.WARNING: Plugin catalog fetch failed: Plugin catalog server is not configured. Please contact support.  
+[2026-12-02 07:19:11] local.WARNING: Plugin catalog fetch failed: Plugin catalog server is not configured. Please contact support.  
+[2026-12-02 07:57:56] local.ERROR: SendHtmlMailJob failed to send mail to testdeviser@gmail.com: Expected response code "250" but got code "530", with message "530-5.7.0 Authentication Required. For more information, go to
+530 5.7.0  https://support.google.com/accounts/troubleshooter/2402620. 5a478bee46e88-386c7c62a91sm77635881eec.17 - gsmtp".  

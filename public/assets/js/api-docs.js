@@ -688,7 +688,7 @@
     }
 
     // ==========================================================================
-    // Drift Progress Tracker Widget JS Logic (WRTeam Custom Tracker)
+    // Drift Progress Tracker Widget JS Logic
     // ==========================================================================
     const DRIFT_STORAGE_KEY = 'drift-v1';
     const DRIFT_REMOVED_STORAGE_KEY = 'drift-removed-v1';
@@ -1203,7 +1203,7 @@
         footerLink.href = '';
         footerLink.target = '_blank';
         footerLink.rel = 'noopener noreferrer';
-        // footerLink.textContent = 'Drift · by eclassify';
+        // footerLink.textContent = 'Drift · by TDBuysell';
         footer.appendChild(footerLink);
 
         panel.appendChild(header);

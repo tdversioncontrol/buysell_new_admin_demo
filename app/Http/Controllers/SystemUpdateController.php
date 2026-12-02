@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Setting;
 use App\Services\HelperService;
+use App\Services\LicenseValidatorService;
 use App\Services\ResponseService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Throwable;
 use ZipArchive;
@@ -47,24 +49,10 @@ class SystemUpdateController extends Controller {
             ResponseService::validationError($validator->errors()->first());
         }
         try {
-            $app_url = (string)url('/');
-            $app_url = preg_replace('#^https?://#i', '', $app_url);
             $current_version = Setting::where('name', 'system_version')->first()['value'];
-            $curl = curl_init();
-            curl_setopt_array($curl, array(
-                CURLOPT_URL            => 'https://validator.wrteam.in/eclassify_validator?purchase_code=' . $request->input('purchase_code') . '&domain_url=' . $app_url,
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_MAXREDIRS      => 10,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION   => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST  => 'GET',
-                CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4
-            ));
-            $response = curl_exec($curl);
-            curl_close($curl);
-            $response = json_decode($response, true, 512, JSON_THROW_ON_ERROR);
+            $response = app(LicenseValidatorService::class)->verify($request->input('purchase_code'));
             if ($response['error']) {
-                ResponseService::errorResponse($response["message"]);
+                ResponseService::errorResponse($response['message'] ?? 'License validation failed.');
             }
 
             if (!is_dir($this->destinationPath) && !mkdir($concurrentDirectory = $this->destinationPath, 0777, TRUE) && !is_dir($concurrentDirectory)) {
@@ -161,35 +149,31 @@ class SystemUpdateController extends Controller {
         }
 
         try {
-            // Get domain name from env for app url
-            $domain = env('APP_URL');
-            $domain = preg_replace('#^https?://#i', '', $domain);
-            $purchase_code = env('APPSECRET');
+            $resetUrl = trim((string) config('services.license_reset.url'));
+            if ($resetUrl === '') {
+                ResponseService::errorResponse(__('Purchase-code reset is not configured. Please contact support.'));
+            }
+            $domain = app(LicenseValidatorService::class)->domain();
+            $purchase_code = config('services.license_validator.key');
 
             if (!$purchase_code) {
                 ResponseService::errorResponse(__('Purchase Code Not Found'));
             }
 
-            $curl = curl_init();
-            curl_setopt_array($curl, array(
-                CURLOPT_URL            => 'https://validator.wrteam.in/eclassify_reset_purchase_code?purchase_code=' . $purchase_code . '&domain=' . $domain,
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_MAXREDIRS      => 10,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION   => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST  => 'GET',
-                CURLOPT_IPRESOLVE      => CURL_IPRESOLVE_V4
-            ));
-
-            $response = curl_exec($curl);
-            $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-            curl_close($curl);
-
-            if ($httpCode !== 200) {
+            // Existing reset contract, enabled only for an explicitly configured replacement.
+            $result = Http::acceptJson()->connectTimeout(5)->timeout(30)->get($resetUrl, [
+                'purchase_code' => $purchase_code,
+                'domain' => $domain,
+                'item_id' => config('services.license_validator.item_id'),
+            ]);
+            if (! $result->successful()) {
                 ResponseService::errorResponse(__('Failed to connect to validation server'));
             }
 
-            $response = json_decode($response, true, 512, JSON_THROW_ON_ERROR);
+            $response = $result->json();
+            if (! is_array($response) || ! is_bool($response['error'] ?? null)) {
+                ResponseService::errorResponse(__('The reset server returned an invalid response.'));
+            }
             
             if (isset($response['error']) && $response['error']) {
                 ResponseService::errorResponse($response["message"] ?? __('Error occurred while resetting purchase code'));

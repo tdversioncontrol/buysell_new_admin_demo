@@ -54,10 +54,6 @@ class DemoMiddleware {
             return $next($request);
         }
 
-        if (Auth::user()->email == "support@wrteam.in" && Auth::user()->hasRole('Super Admin')) {
-            return $next($request);
-        }
-
 
         if ($request->is('api/*') || $request->ajax()) {
             return response()->json(array(
