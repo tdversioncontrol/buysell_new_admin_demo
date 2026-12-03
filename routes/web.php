@@ -352,7 +352,7 @@ Route::group(['middleware' => ['auth', 'language']], static function () {
         Route::get('dummy-data', [SettingController::class, 'dummyDataIndex'])->name('settings.dummy-data.index');
         Route::get('watermark-settings', [SettingController::class, 'page'])->name('settings.watermark-settings');
         Route::get('refer-earn', [SettingController::class, 'page'])->name('settings.refer-earn');
-        Route::post('dummy-data/import', [SettingController::class, '"importDummyData"'])->name('settings.dummy-data.import');
+        Route::post('dummy-data/import', [SettingController::class, 'importDummyData'])->name('settings.dummy-data.import');
         Route::post('dummy-data/delete', [SettingController::class, 'deleteDummyData'])->name('settings.dummy-data.delete');
         Route::post('watermark-settings/store', [SettingController::class, 'watermarkSettingsStore'])->name('settings.watermark-settings-store');
         Route::get('email-templates', [SettingController::class, 'emailTemplatesIndex'])->name('settings.email-templates.index');
