@@ -49,8 +49,8 @@ class DemoMiddleware {
             return $next($request);
         }
 
-        //In APP Demo User should not be allowed to access but in panel demo off user should be allowed to access
-        if (Auth::user()->mobile != "9876598765" && Auth::user()->hasRole('User')) {
+        // Restrict the configured demo customer; ordinary customers retain access.
+        if ((string) Auth::user()->mobile !== (string) config('app.demo_user_mobile') && Auth::user()->hasRole('User')) {
             return $next($request);
         }
 
