@@ -46,6 +46,7 @@
 
 <script>
     window.globalSpec = @json($spec);
+    window.apiSpecUrl = @json(url('docs/api.json'));
     window.systemTheme = "{{ $config->get('ui.theme', 'light') }}";
 </script>
 <script src="{{ asset('assets/js/stoplight-elements.min.js') }}"></script>
