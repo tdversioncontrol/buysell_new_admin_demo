@@ -6,8 +6,8 @@
     <meta name="color-scheme" content="{{ $config->get('ui.theme', 'light') }}">
     <title>{{ $config->get('ui.title') ?? config('app.name') . ' - API Docs' }}</title>
 
-    <link rel="stylesheet" href="{{ asset('assets/css/stoplight-styles.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/api-docs.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\AppUrl::asset('assets/css/stoplight-styles.min.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\AppUrl::asset('assets/css/api-docs.css') }}">
 </head>
 <body style="height: 100vh; overflow-y: auto;">
 
@@ -46,9 +46,10 @@
 
 <script>
     window.globalSpec = @json($spec);
+    window.apiSpecUrl = @json(url('docs/api.json'));
     window.systemTheme = "{{ $config->get('ui.theme', 'light') }}";
 </script>
-<script src="{{ asset('assets/js/stoplight-elements.min.js') }}"></script>
-<script src="{{ asset('assets/js/api-docs.js') }}"></script>
+<script src="{{ \App\Support\AppUrl::asset('assets/js/stoplight-elements.min.js') }}"></script>
+<script src="{{ \App\Support\AppUrl::asset('assets/js/api-docs.js') }}"></script>
 </body>
 </html>

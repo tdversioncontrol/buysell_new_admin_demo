@@ -7,12 +7,13 @@
     <link rel="shortcut icon" href="{{ $favicon ?? url('assets/images/logo/logo.png') }}" type="image/x-icon">
     <title>Login</title>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('assets/css/main/app.css') }}">
-    <link rel="stylesheet" href=" {{ asset('assets/css/pages/auth.css') }}">
-    <script src="{{asset('assets/js/jquery.min.js')}}"></script>
-    <script type="text/javascript" src="{{ asset('assets/extensions/toastify-js/toastify.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('assets/js/parsley.min.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('assets/js/custom/function.js') }}"></script>
+    <link rel="stylesheet" href="{{ \App\Support\AppUrl::asset('assets/css/main/app.css') }}">
+    <link rel="stylesheet" href=" {{ \App\Support\AppUrl::asset('assets/css/pages/auth.css') }}">
+    <script src="{{\App\Support\AppUrl::asset('assets/js/jquery.min.js')}}"></script>
+    @include('layouts.app-url')
+    <script type="text/javascript" src="{{ \App\Support\AppUrl::asset('assets/extensions/toastify-js/toastify.js') }}"></script>
+    <script type="text/javascript" src="{{ \App\Support\AppUrl::asset('assets/js/parsley.min.js') }}"></script>
+    <script type="text/javascript" src="{{ \App\Support\AppUrl::asset('assets/js/custom/function.js') }}"></script>
     <style>
         :root {
             --bs-primary: {{ $theme_color }} !important;

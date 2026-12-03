@@ -5,6 +5,7 @@ namespace App\Providers;
 use Dedoc\Scramble\Scramble;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -27,6 +28,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        // One canonical root for Laravel routes, redirects and local assets.
+        $appUrl = rtrim((string) config('app.url'), '/');
+        $scheme = parse_url($appUrl, PHP_URL_SCHEME);
+        if (in_array($scheme, ['http', 'https'], true) && parse_url($appUrl, PHP_URL_HOST)) {
+            URL::forceRootUrl($appUrl);
+            URL::forceScheme($scheme);
+        }
+
         Schema::defaultStringLength(191);
 
         // Admin is Bootstrap 5 themed; nothing calls ->links() yet except the

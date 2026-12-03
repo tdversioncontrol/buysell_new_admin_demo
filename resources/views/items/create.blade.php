@@ -686,17 +686,17 @@
     @include('items.partials.module-rules')
     <!-- ffmpeg.wasm — client-side reel trim, always outputs mp4 (no server ffmpeg needed, works on shared hosting).
          ffmpeg.js itself is loaded on demand in getReelFFmpeg(), see the note there. -->
-    <script src="{{ asset('assets/js/ffmpeg/ffmpeg-util.js') }}"></script>
+    <script src="{{ \App\Support\AppUrl::asset('assets/js/ffmpeg/ffmpeg-util.js') }}"></script>
     <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="{{ asset('assets/css/leaflet.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\AppUrl::asset('assets/css/leaflet.css') }}">
     <!-- Leaflet JS -->
-    <script src="{{ asset('assets/js/leaflet.js') }}"></script>
+    <script src="{{ \App\Support\AppUrl::asset('assets/js/leaflet.js') }}"></script>
 
     <!-- intl-tel-input CSS -->
-    <link rel="stylesheet" href="{{ asset('assets/extensions/intl-tel-input/css/intlTelInput.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\AppUrl::asset('assets/extensions/intl-tel-input/css/intlTelInput.css') }}">
     <!-- intl-tel-input JS -->
-    <script src="{{ asset('assets/extensions/intl-tel-input/js/intlTelInput.min.js') }}"></script>
-    <script src="{{ asset('assets/js/custom/item-map.js') }}"></script>
+    <script src="{{ \App\Support\AppUrl::asset('assets/extensions/intl-tel-input/js/intlTelInput.min.js') }}"></script>
+    <script src="{{ \App\Support\AppUrl::asset('assets/js/custom/item-map.js') }}"></script>
 
 
     <script>
@@ -810,7 +810,7 @@
                         initialCountry: "{{ $userInitialCountry }}",
                         preferredCountries: ['us', 'gb', 'in', 'ca', 'au'],
                         separateDialCode: true,
-                        utilsScript: "{{ asset('assets/extensions/intl-tel-input/js/utils.js') }}"
+                        utilsScript: "{{ \App\Support\AppUrl::asset('assets/extensions/intl-tel-input/js/utils.js') }}"
                     });
 
                     phoneIti = iti;
