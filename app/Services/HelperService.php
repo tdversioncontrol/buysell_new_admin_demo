@@ -36,38 +36,60 @@ class HelperService
 
     public static function changeEnv($updateData = []): bool
     {
-        if (count($updateData) > 0) {
-            // Read .env-file
-            $env = file_get_contents(base_path() . '/.env');
-            // Split string on every " " and write into array
-            //            $env = explode(PHP_EOL, $env);
-            $env = preg_split('/\r\n|\r|\n/', $env);
-            $env_array = [];
-            foreach ($env as $env_value) {
-                if (empty($env_value)) {
-                    // Add and Empty Line
-                    $env_array[] = '';
-
-                    continue;
-                }
-
-                $entry = explode('=', $env_value, 2);
-                $env_array[$entry[0]] = $entry[0] . '="' . str_replace('"', '', $entry[1]) . '"';
-            }
-
-            foreach ($updateData as $key => $value) {
-                $env_array[$key] = $key . '="' . str_replace('"', '', $value) . '"';
-            }
-            // Turn the array back to a String
-            $env = implode("\n", $env_array);
-
-            // And overwrite the .env with the new data
-            file_put_contents(base_path() . '/.env', $env);
-
-            return true;
+        if (count($updateData) === 0) {
+            return false;
         }
 
-        return false;
+        $path = app()->environmentFilePath();
+        $env = file_get_contents($path);
+        if ($env === false) {
+            throw new \RuntimeException('Unable to read the environment file.');
+        }
+        $original = $env;
+        $newline = str_contains($env, "\r\n") ? "\r\n" : "\n";
+        $updates = [];
+
+        foreach ($updateData as $key => $value) {
+            if (!preg_match('/\A[A-Za-z_][A-Za-z0-9_]*\z/', (string) $key) || (!is_scalar($value) && $value !== null)) {
+                throw new \InvalidArgumentException('Invalid environment setting.');
+            }
+            $value = is_bool($value) ? ($value ? 'true' : 'false') : (string) $value;
+            $updates[$key] = '"' . str_replace(
+                ['\\', '"', '$', "\r", "\n"],
+                ['\\\\', '\\"', '\\$', '\\r', '\\n'],
+                $value
+            ) . '"';
+
+        }
+
+        // Match whole assignments, including quoted multiline values, so a line
+        // inside an unrelated credential can never be mistaken for an env key.
+        $pattern = '/^([ \t]*(?:export[ \t]+)?)([A-Za-z_][A-Za-z0-9_]*)([ \t]*=[ \t]*)(?:"(?:\\\\.|[^"\\\\])*"|\'[^\']*\'|[^#\r\n]*?)([ \t]*(?:#[^\r\n]*)?)(?=\r?$)/m';
+        $seen = [];
+        $env = preg_replace_callback($pattern, static function ($match) use ($updates, &$seen) {
+            $key = $match[2];
+            if (!array_key_exists($key, $updates)) {
+                return $match[0];
+            }
+            $seen[$key] = true;
+
+            return $match[1] . $key . $match[3] . $updates[$key] . $match[4];
+        }, $env);
+
+        foreach ($updates as $key => $encoded) {
+            if (!isset($seen[$key])) {
+                if ($env !== '' && !str_ends_with($env, "\n")) {
+                    $env .= $newline;
+                }
+                $env .= $key . '=' . $encoded . $newline;
+            }
+        }
+
+        if ($env !== $original && file_put_contents($path, $env, LOCK_EX) === false) {
+            throw new \RuntimeException('Unable to write the environment file.');
+        }
+
+        return true;
     }
 
     /**
@@ -395,8 +417,7 @@ class HelperService
                     $q->where('user_id', Auth::user()->id);
                 }]);
 
-                $currentURI = explode('?', $request->getRequestUri(), 2);
-                if ($currentURI[0] == '/api/my-items') {
+                if ($request->is('api/my-items')) {
                     $exactLocationQuery->where(['user_id' => Auth::user()->id])->withTrashed();
                 } else {
                     $exactLocationQuery->where('status', 'approved')->has('user')->onlyNonBlockedUsers()->getNonExpiredItems();

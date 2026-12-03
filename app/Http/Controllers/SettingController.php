@@ -217,7 +217,7 @@ class SettingController extends Controller
             }
             $data = [];
             foreach ($inputs as $key => $input) {
-                if (in_array($key, ['translations', 'about_us', 'languages', 'contact_us', 'privacy_policy', 'refund_policy', 'terms_conditions', 'refer_earn_enabled'])) {
+                if (in_array($key, ['translations', 'about_us', 'languages', 'contact_us', 'privacy_policy', 'refund_policy', 'terms_conditions', 'free_ad_duration_days'])) {
                     continue;
                 }
                 $data[] = [
@@ -264,28 +264,14 @@ class SettingController extends Controller
                     }
                 }
             }
-            if (($inputs['free_ad_duration_days'] ?? null) != 'free_ad_duration_days') {
+            if ($request->hasAny(['free_ad_duration_days', 'free_ad_unlimited'])) {
                 $data[] = [
                     'name'  => 'free_ad_duration_days',
-                    'value' => $inputs['free_ad_duration_days'] ?? 'unlimited',
-                    'type'  => 'string',
-                ];
-            } else {
-                // Unlimited
-                $data[] = [
-                    'name'  => 'free_ad_duration_days',
-                    'value' => "unlimited",
+                    'value' => $request->boolean('free_ad_unlimited') ? 'unlimited' : ($inputs['free_ad_duration_days'] ?? 'unlimited'),
                     'type'  => 'string',
                 ];
             }
 
-
-            /** Make Refer Points disabled */
-            $data[] = [
-                'name'  => 'refer_earn_enabled',
-                'value' => "0",
-                'type'  => 'string',
-            ];
             Setting::upsert($data, 'name', ['value']);
 
             if (! empty($inputs['company_name']) && config('app.name') != $inputs['company_name']) {
@@ -295,18 +281,21 @@ class SettingController extends Controller
             }
 
             // Update .env file for email settings
-            $emailSettings = [
-                'MAIL_MAILER' => $inputs['mail_mailer'] ?? config('mail.mailer'),
-                'MAIL_HOST' => $inputs['mail_host'] ?? config('mail.host'),
-                'MAIL_PORT' => $inputs['mail_port'] ?? config('mail.port'),
-                'MAIL_USERNAME' => $inputs['mail_username'] ?? config('mail.username'),
-                'MAIL_PASSWORD' => $inputs['mail_password'] ?? config('mail.password'),
-                'MAIL_ENCRYPTION' => $inputs['mail_encryption'] ?? config('mail.encryption'),
-                'MAIL_FROM_ADDRESS' => $inputs['mail_from_address'] ?? config('mail.from.address'),
+            $emailFields = [
+                'mail_mailer' => 'MAIL_MAILER',
+                'mail_host' => 'MAIL_HOST',
+                'mail_port' => 'MAIL_PORT',
+                'mail_username' => 'MAIL_USERNAME',
+                'mail_password' => 'MAIL_PASSWORD',
+                'mail_encryption' => 'MAIL_ENCRYPTION',
+                'mail_from_address' => 'MAIL_FROM_ADDRESS',
             ];
-            $filteredSettings = array_filter($emailSettings, function ($value) {
-                return ! is_null($value) && $value !== '';
-            });
+            $filteredSettings = [];
+            foreach ($emailFields as $inputKey => $envKey) {
+                if ($request->has($inputKey) && $inputs[$inputKey] !== null && $inputs[$inputKey] !== '') {
+                    $filteredSettings[$envKey] = $inputs[$inputKey];
+                }
+            }
 
             // Only update env if there's something to update
             if (! empty($filteredSettings)) {
