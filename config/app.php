@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Facade;
 
 return [
     'demo_mode' => env('DEMO_MODE', false),
+    'demo_user_mobile' => env('DEMO_USER_MOBILE', '9999999999'),
     'purchase_url' => env('APP_PURCHASE_URL', ''),
     'mobile_url_scheme' => env('APP_MOBILE_URL_SCHEME', 'tdbuysell'),
 

@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Auth;
 
 class DemoMiddlewareTest extends TestCase
 {
+    private object $customer;
+
     public function createApplication()
     {
         $app = require dirname(__DIR__, 2).'/bootstrap/app.php';
@@ -20,8 +22,16 @@ class DemoMiddlewareTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['app.demo_mode' => true]);
-        Auth::shouldReceive('user')->andReturn((object) ['mobile' => '9876598765']);
+        config(['app.demo_mode' => true, 'app.demo_user_mobile' => '9999999999']);
+        $this->customer = new class {
+            public string $mobile = '9999999999';
+
+            public function hasRole(string $role): bool
+            {
+                return $role === 'User';
+            }
+        };
+        Auth::shouldReceive('user')->andReturnUsing(fn () => $this->customer);
     }
 
     public function test_named_logout_is_allowed_under_admin_with_query_parameters(): void
@@ -58,5 +68,23 @@ class DemoMiddlewareTest extends TestCase
 
         $this->assertTrue($response->getData()->error);
         $this->assertSame(112, $response->getData()->code);
+    }
+
+    public function test_previous_demo_number_is_now_an_ordinary_customer(): void
+    {
+        $this->customer->mobile = '9876598765';
+        $request = Request::create('/api/update-profile', 'POST');
+        $response = (new DemoMiddleware())->handle($request, fn () => response('allowed'));
+
+        $this->assertSame('allowed', $response->getContent());
+    }
+
+    public function test_demo_number_can_be_changed_from_configuration(): void
+    {
+        config(['app.demo_user_mobile' => '9876598765']);
+        $request = Request::create('/api/update-profile', 'POST');
+        $response = (new DemoMiddleware())->handle($request, fn () => response('allowed'));
+
+        $this->assertSame('allowed', $response->getContent());
     }
 }
