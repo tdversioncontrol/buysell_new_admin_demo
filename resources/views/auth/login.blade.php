@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="{{ asset('assets/css/main/app.css') }}">
     <link rel="stylesheet" href=" {{ asset('assets/css/pages/auth.css') }}">
     <script src="{{asset('assets/js/jquery.min.js')}}"></script>
-    @include('layouts.app-url')
     <script type="text/javascript" src="{{ asset('assets/extensions/toastify-js/toastify.js') }}"></script>
     <script type="text/javascript" src="{{ asset('assets/js/parsley.min.js') }}"></script>
     <script type="text/javascript" src="{{ asset('assets/js/custom/function.js') }}"></script>

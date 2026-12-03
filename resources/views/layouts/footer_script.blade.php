@@ -1,6 +1,5 @@
 <script type="text/javascript" src="{{ asset('assets/js/apexcharts.js') }}"></script>
 <script type="text/javascript" src="{{ asset('assets/js/jquery.min.js')}}"></script>
-@include('layouts.app-url')
 <script type="text/javascript" src="{{ asset('assets/js/popper.min.js') }}"></script>
 <script type="text/javascript" src="{{ asset('assets/js/bootstrap.min.js')}}"></script>
 <script type="text/javascript" src="{{ asset('assets/js/app.js') }}"></script>
@@ -94,6 +93,7 @@
 {{--<script src="https://harvesthq.github.io/chosen/chosen.jquery.js"></script>--}}
 {{--<script src="https://bevacqua.github.io/dragula/dist/dragula.js"></script>--}}
 <script type="text/javascript">
+    window.baseurl = "{{ URL::to('/') }}/";
     window.ActionIcons = {
         edit: @json(\App\Services\BootstrapTableService::icon('edit')),
         delete: @json(\App\Services\BootstrapTableService::icon('delete')),
