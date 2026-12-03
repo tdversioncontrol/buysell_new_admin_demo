@@ -37,7 +37,10 @@ class DemoMiddleware {
         }
 
 
-        if (in_array($request->getRequestUri(), $exclude_uri) && !in_array($request->getRequestUri(), $includeUri)) {
+        // Match logout by route name even when the panel is hosted under /admin.
+        // Other exclusions use the application path, without the base URL or query string.
+        $path = $request->getPathInfo();
+        if ($request->routeIs('logout') || (in_array($path, $exclude_uri, true) && !in_array($path, $includeUri, true))) {
             return $next($request);
         }
 
