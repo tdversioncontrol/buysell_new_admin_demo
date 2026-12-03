@@ -37,7 +37,7 @@ class DemoMiddleware {
         }
 
 
-        if (in_array($request->getRequestUri(), $exclude_uri) && !in_array($request->getRequestUri(), $includeUri)) {
+        if ($request->routeIs('logout') || (in_array($request->getPathInfo(), $exclude_uri, true) && !in_array($request->getPathInfo(), $includeUri, true))) {
             return $next($request);
         }
 

@@ -1253,7 +1253,7 @@
         if (driftSpecFetched) return;
         driftSpecFetched = true;
         try {
-            const res = await fetch('/docs/api.json', { credentials: 'same-origin' });
+            const res = await fetch(window.apiSpecUrl, { credentials: 'same-origin' });
             if (!res.ok) throw new Error('HTTP ' + res.status);
             driftSpec = await res.json();
             pruneStaleDriftState();

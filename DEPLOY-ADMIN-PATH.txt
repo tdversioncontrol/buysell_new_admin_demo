@@ -1,0 +1,58 @@
+TDBuysell: backend hosted at https://buysell.tdcatalog.com/admin
+
+Backend configuration (one canonical URL)
+In the live Laravel .env, set:
+  APP_URL=https://buysell.tdcatalog.com/admin
+Leave ASSET_URL unset unless a separate asset/CDN URL is intentionally used.
+Do not add /admin to routes/web.php or individual route definitions.
+
+One-time deployment
+Back up the live files, then extract td-buysell-admin-path-fix.zip into the live
+Laravel directory containing artisan. Preserve the archive's folder structure.
+Do not use the earlier rollback archive: it removes this functionality.
+This package contains no .env, credentials, uploads, database or vendor files.
+
+After uploading, run from the Laravel directory:
+  composer dump-autoload --optimize
+  php artisan config:cache
+  php artisan view:clear
+Then hard-refresh the browser (Ctrl+Shift+R). If the host/CDN caches HTML,
+purge that HTML cache once so it loads the new versioned script references.
+
+What the shared configuration covers
+APP_URL controls Laravel routes, redirects and local asset URLs. One shared
+Blade partial supplies the base URL and registered backend route prefixes to
+JavaScript. Internal AJAX calls, legacy admin links, form actions and native
+fetch requests use this base. Dynamic table/drawer links are handled too.
+Explicit absolute URLs, storefront paths, external URLs and Request objects
+are preserved. The current source uses appUrl() for category/field URLs and
+the admin Firebase service worker. JavaScript/CSS content hashes prevent stale
+assets being reused after code updates. Existing demo restrictions stay active;
+logout is excluded correctly when the panel is under /admin.
+
+Future code should use route()/url() in PHP/Blade, and window.appUrl('path') in
+admin JavaScript. Change APP_URL to relocate the backend, then refresh config.
+
+Separate Next.js storefront
+It remains at https://buysell.tdcatalog.com (the admin backend is under /admin).
+Its live .env must contain:
+  NEXT_PUBLIC_API_URL=https://buysell.tdcatalog.com/admin
+  NEXT_PUBLIC_WEB_URL=https://buysell.tdcatalog.com
+  NEXT_PUBLIC_END_POINT=/api/
+Do not put conflicting URLs in .env.local or .env.production.local.
+Upload features/subscription/payment-modal/PaymentModal.jsx from the frontend
+patch archive. This fixes the payment message origin check for an API URL with
+a path. Rebuild and restart the Next.js app after uploading:
+  npm run build
+  npm start
+Use your hosting process manager to restart it if one is already configured.
+
+Verification after deployment
+1. Open /admin/category and expand a category. The request should be
+   /admin/category/4/subcategories (using the selected category's actual ID).
+2. The Fields link should point to /admin/category/4/custom-fields.
+3. Inspect scripts: app-url.js and formatter.js should have ?v=... hashes.
+4. Check logout, listing custom fields and the /admin/docs page.
+5. Confirm browser API calls from the storefront use /admin/api/...
+
+No live files are changed automatically by this local package.

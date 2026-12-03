@@ -424,7 +424,7 @@
                 }
 
                 $.ajax({
-                    url: `/get-custom-fields/${categoryId}`,
+                    url: window.appUrl(`get-custom-fields/${categoryId}`),
                     type: 'GET',
                     // Saved values of fields the new category shares with the old one come back too.
                     data: WIZARD_ITEM_ID ? {item_id: WIZARD_ITEM_ID} : {},

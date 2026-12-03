@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Installation - {{ config('app.name', 'Laravel') }}</title>
     <link rel="shortcut icon" href="{{ config('installer.icon') }}">
-    <link href="{{ asset('vendor/installer/styles.css') }}" rel="stylesheet">
+    <link href="{{ \App\Support\AppUrl::asset('vendor/installer/styles.css') }}" rel="stylesheet">
 </head>
 <body class="min-h-screen h-full w-full bg-cover bg-no-repeat bg-center flex" style="background-image: url('{{ config('installer.background') }}');">
 <div class="py-12 sm:px-12 w-full max-w-5xl m-auto">
