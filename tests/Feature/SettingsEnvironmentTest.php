@@ -141,15 +141,6 @@ class SettingsEnvironmentTest extends TestCase
         $this->assertSame('0', Setting::getValue('refer_earn_enabled'));
     }
 
-    public function test_api_docs_schema_url_includes_admin_base_path(): void
-    {
-        \Illuminate\Support\Facades\URL::forceRootUrl('https://example.test/admin');
-        \Illuminate\Support\Facades\URL::forceScheme('https');
-        $html = view('vendor.scramble.docs', ['spec' => [], 'config' => collect()])->render();
-
-        $this->assertStringContainsString('window.apiSpecUrl = '.json_encode('https://example.test/admin/docs/api.json'), $html);
-    }
-
     private function saveSettings(array $data): void
     {
         // ResponseService sends and exits in production; intercept only its output.

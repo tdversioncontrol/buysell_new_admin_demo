@@ -417,7 +417,8 @@ class HelperService
                     $q->where('user_id', Auth::user()->id);
                 }]);
 
-                if ($request->is('api/my-items')) {
+                $currentURI = explode('?', $request->getRequestUri(), 2);
+                if ($currentURI[0] == '/api/my-items') {
                     $exactLocationQuery->where(['user_id' => Auth::user()->id])->withTrashed();
                 } else {
                     $exactLocationQuery->where('status', 'approved')->has('user')->onlyNonBlockedUsers()->getNonExpiredItems();
