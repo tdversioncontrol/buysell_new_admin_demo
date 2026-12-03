@@ -1082,7 +1082,7 @@ $(document).on('click', '.toggle-subcategories', function() {
         removeChildren(clickedId);
     }else {
         $(this).addClass('expanded').html('<i class="fa fa-minus"></i>');
-        let url = `/category/${categoryId}/subcategories`;
+        let url = window.appUrl(`category/${categoryId}/subcategories`);
 
 
         ajaxRequest('GET', url, null, null, function(data) {

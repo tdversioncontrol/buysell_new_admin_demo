@@ -101,13 +101,12 @@ function galleryImageFormatter(value) {
 
 function subCategoryFormatter(value, row) {
      const subcategoriesLabel = window?.languageLabels["Subcategories"] || "Subcategories";
-    let url = `/category/${row.id}/subcategories`;
     return '<span> <div class="category_count">' + value + ' '+ subcategoriesLabel + '</div></span>';
 }
 
 function customFieldFormatter(value, row) {
       const customFieldsLabel =window?.languageLabels["Custom Fields"] || "Custom Fields";
-    let url = `/category/${row.id}/custom-fields`;
+    let url = window.appUrl(`category/${row.id}/custom-fields`);
    return '<a href="' + url + '"><div class="category_count">' + value + ' ' + customFieldsLabel + '</div></a>';
 
 }
@@ -803,5 +802,6 @@ function categoryChildCount(value) {
 // Categories › Fields: "N Fields →" linking to the category's custom fields.
 function categoryFieldsFormatter(value, row) {
     const count = parseInt(value) || 0;
-    return `<a href="/category/${row.id}/custom-fields" class="cat-fields-link">${count} ${window.trans(count === 1 ? 'Field' : 'Fields')} <i class="ph-bold ph-arrow-right"></i></a>`;
+    const url = window.appUrl(`category/${row.id}/custom-fields`);
+    return `<a href="${url}" class="cat-fields-link">${count} ${window.trans(count === 1 ? 'Field' : 'Fields')} <i class="ph-bold ph-arrow-right"></i></a>`;
 }
