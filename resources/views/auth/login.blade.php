@@ -3,12 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="license-renewal-plans-url" content="{{ route('license.renewal.plans') }}">
+    <meta name="license-renewal-order-url" content="{{ route('license.renewal.order') }}">
+    <meta name="license-renewal-verify-url" content="{{ route('license.renewal.verify') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="{{ $favicon ?? url('assets/images/logo/logo.png') }}" type="image/x-icon">
     <title>Login</title>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ \App\Support\AppUrl::asset('assets/css/main/app.css') }}">
     <link rel="stylesheet" href=" {{ \App\Support\AppUrl::asset('assets/css/pages/auth.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\AppUrl::asset('assets/css/license-renewal.css') }}">
     <script src="{{\App\Support\AppUrl::asset('assets/js/jquery.min.js')}}"></script>
     @include('layouts.app-url')
     <script type="text/javascript" src="{{ \App\Support\AppUrl::asset('assets/extensions/toastify-js/toastify.js') }}"></script>
@@ -76,6 +80,12 @@
                         </div>
 
                         <button type="submit" class="btn btn-primary btn-block btn-sm shadow-lg mt-3 login_btn">{{__("Log in") }}</button>
+                        @if (session('license_renewal_available'))
+                            <div class="license-renewal-login text-center mt-3">
+                                <a href="#" id="renew-plan-link" class="btn btn-outline-primary btn-sm">{{ __('Renew license') }}</a>
+                                <div data-license-renewal-message class="small mt-2" role="status"></div>
+                            </div>
+                        @endif
                         @if (config('app.demo_mode'))
                             <div class="row mt-3">
                                 <hr class="w-100">
@@ -139,6 +149,7 @@
         $('.login_btn').html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...').prop('disabled', true);
     });
 </script>
+<script src="{{ \App\Support\AppUrl::asset('assets/js/custom/license-renewal.js') }}"></script>
 </body>
 
 </html>
