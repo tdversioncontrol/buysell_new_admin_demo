@@ -30,9 +30,11 @@ class LicenseValidatorService
             ]);
 
         $data = $response->json();
-        if (! $response->successful() || ! is_array($data) || ! is_bool($data['error'] ?? null)) {
+        if (! $response->successful() || ! is_array($data) || ! in_array($data['error'] ?? null, [true, false, 1, 0], true)) {
             throw new RuntimeException('The license validator returned an unexpected response.');
         }
+
+        $data['error'] = (bool) $data['error'];
 
         // Successful replies must identify the code/product that was checked,
         // matching the reference validator contract. Error replies may omit them.
