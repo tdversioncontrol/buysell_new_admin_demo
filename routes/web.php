@@ -20,6 +20,7 @@ use App\Http\Controllers\ImageResizeController;
 use App\Http\Controllers\InstallerController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\LicenseRenewalController;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PackageController;
@@ -62,6 +63,14 @@ use Rap2hpoutre\LaravelLogViewer\LogViewerController;
 */
 
 Auth::routes();
+
+// Renewal must remain available on the login screen so an expired installation
+// can pay and reactivate without first passing the license gate.
+Route::middleware('throttle:10,1')->prefix('license/renewal')->name('license.renewal.')->group(function () {
+    Route::get('plans', [LicenseRenewalController::class, 'plans'])->name('plans');
+    Route::post('order', [LicenseRenewalController::class, 'create'])->name('order');
+    Route::post('verify', [LicenseRenewalController::class, 'verify'])->name('verify');
+});
 Route::post('change-password/send-reset-otp', [HomeController::class, 'sendPasswordResetOtp'])->name('change-password.send-reset-otp');
 Route::post('change-password/verify-reset-otp', [HomeController::class, 'verifyPasswordResetOtp'])->name('change-password.verify-reset-otp');
 Route::post('change-password/update-with-otp', [HomeController::class, 'updatePasswordWithOtp'])->name('change-password.update-with-otp');

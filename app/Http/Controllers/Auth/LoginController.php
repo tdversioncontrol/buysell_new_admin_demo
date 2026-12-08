@@ -7,10 +7,11 @@ use App\Models\Language;
 use App\Models\Setting;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
+use App\Services\LicenseStatusService;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
-use Ramsey\Collection\Set;
 
 class LoginController extends Controller
 {
@@ -90,6 +91,28 @@ class LoginController extends Controller
      */
     protected function authenticated(Request $request, $user)
     {
+        $license = app(LicenseStatusService::class)->check();
+
+        if (! $license['valid']) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            if ($license['status'] === 'expired') {
+                $request->session()->put('license_renewal_available', true);
+            }
+
+            throw ValidationException::withMessages([
+                $this->username() => [$license['message']],
+            ]);
+        }
+
+        if ($license['warning'] !== null) {
+            $request->session()->put('license_warning', $license['warning']);
+        } else {
+            $request->session()->forget('license_warning');
+        }
+        $request->session()->forget('license_renewal_available');
+
         // Prefer app default language stored in settings so admin sees default on login
         // $defaultLanguage = \DB::table('settings')->where('name', 'default_language')->value('value');
         $defaultLanguage = Setting::where('name', 'default_language')->value('value');

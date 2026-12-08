@@ -37,7 +37,7 @@ return [
     ],
 
     'license_validator' => [
-        'url' => env('LICENSE_VALIDATOR_URL', 'https://requiredpos.com/home/validator'),
+        'url' => env('LICENSE_VALIDATOR_URL', 'https://license.tdcatalog.com/home/validator'),
         'item_id' => env('LICENSE_VALIDATOR_ITEM_ID', '51588129'),
         'key' => env('APPSECRET'),
         'connect_timeout' => env('LICENSE_VALIDATOR_CONNECT_TIMEOUT', 5),
@@ -53,10 +53,20 @@ return [
     ],
 
     'license_status' => [
-        'url' => env('LICENSE_STATUS_URL', 'https://requiredpos.com/api/license/status'),
+        'url' => env('LICENSE_STATUS_URL', 'https://license.tdcatalog.com/api/license/status'),
         'key' => env('APPSECRET'),
         'connect_timeout' => env('LICENSE_STATUS_CONNECT_TIMEOUT', 5),
         'timeout' => env('LICENSE_STATUS_TIMEOUT', 10),
+    ],
+
+    // Renewal endpoints default to siblings of LICENSE_STATUS_URL on the same license server.
+    'license_renewal' => [
+        'plans_url' => env('LICENSE_PLANS_URL', preg_replace('#/license/status/?$#', '/plans', env('LICENSE_STATUS_URL', 'https://license.tdcatalog.com/api/license/status'))),
+        'order_url' => env('LICENSE_RENEWAL_ORDER_URL', preg_replace('#/license/status/?$#', '/license/renew/order', env('LICENSE_STATUS_URL', 'https://license.tdcatalog.com/api/license/status'))),
+        'verify_url' => env('LICENSE_RENEWAL_VERIFY_URL', preg_replace('#/license/status/?$#', '/license/renew/verify', env('LICENSE_STATUS_URL', 'https://license.tdcatalog.com/api/license/status'))),
+        'project_id' => env('LICENSE_PROJECT_ID', 2),
+        'connect_timeout' => env('LICENSE_RENEWAL_CONNECT_TIMEOUT', 5),
+        'timeout' => env('LICENSE_RENEWAL_TIMEOUT', 15),
     ],
 
 ];

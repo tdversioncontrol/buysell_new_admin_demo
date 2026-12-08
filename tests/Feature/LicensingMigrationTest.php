@@ -210,22 +210,121 @@ class LicensingMigrationTest extends TestCase
         Http::assertSent(fn ($request) => $request['item_id'] === '51588129');
     }
 
-    public function test_login_completion_does_not_call_the_status_server(): void
+    private function completeLogin(): Request
     {
         Schema::create('settings', function ($table) {
             $table->id();
             $table->string('name');
             $table->text('value')->nullable();
         });
-        Http::fake(['*' => Http::failedConnection()]);
         $request = Request::create('/login', 'POST');
         $request->setLaravelSession(app('session.store'));
         $controller = new class extends LoginController {
             public function checkStatus(Request $request) { return $this->authenticated($request, new stdClass); }
         };
         $controller->checkStatus($request);
+
+        return $request;
+    }
+
+    public function test_login_completion_stores_the_expiry_warning(): void
+    {
+        Http::fake(['*' => Http::response(['exists' => true, 'status' => 'expiring_soon', 'warning' => 'Renew soon.'])]);
+        $request = $this->completeLogin();
+        Http::assertSent(fn ($request) => $request->url() === 'https://license.example.test/api/license/status');
+        $this->assertSame('Renew soon.', $request->session()->get('license_warning'));
+        $this->assertNull($request->session()->get('license_renewal_available'));
+    }
+
+    public function test_login_completion_rejects_an_expired_license_and_offers_renewal(): void
+    {
+        Http::fake(['*' => Http::response(['exists' => true, 'status' => 'expired', 'warning' => 'License expired.'])]);
+        try {
+            $this->completeLogin();
+            $this->fail('An expired license must block login.');
+        } catch (Illuminate\Validation\ValidationException $exception) {
+            $this->assertSame(['License expired.'], $exception->errors()['email']);
+        }
+        $this->assertTrue(app('session.store')->get('license_renewal_available'));
+    }
+
+    public function test_login_completion_rejects_when_the_status_server_is_unreachable(): void
+    {
+        Http::fake(['*' => Http::failedConnection()]);
+        $this->expectException(Illuminate\Validation\ValidationException::class);
+        $this->completeLogin();
+    }
+
+    private function configureRenewal(): void
+    {
+        config([
+            'services.license_renewal.plans_url' => 'https://license.example.test/api/plans',
+            'services.license_renewal.order_url' => 'https://license.example.test/api/license/renew/order',
+            'services.license_renewal.verify_url' => 'https://license.example.test/api/license/renew/verify',
+            'services.license_renewal.project_id' => 2,
+        ]);
+    }
+
+    private function renewalPlan(int $id, int $projectId): array
+    {
+        return ['id' => $id, 'plan_name' => 'Annual', 'plan_price' => '4999.00', 'plan_duration' => 365,
+            'project' => ['id' => $projectId, 'name' => 'Product '.$projectId]];
+    }
+
+    public function test_renewal_only_returns_plans_for_the_configured_project(): void
+    {
+        $this->configureRenewal();
+        Http::fake(['https://license.example.test/api/plans' => Http::response(['data' => [
+            $this->renewalPlan(10, 1), $this->renewalPlan(20, 2),
+        ]])]);
+        $plans = app(App\Services\LicenseRenewalService::class)->plans();
+        $this->assertCount(1, $plans);
+        $this->assertSame(20, $plans[0]['id']);
+    }
+
+    public function test_renewal_order_sends_the_installation_identity(): void
+    {
+        $this->configureRenewal();
+        Http::fake([
+            'https://license.example.test/api/plans' => Http::response(['data' => [$this->renewalPlan(20, 2)]]),
+            'https://license.example.test/api/license/renew/order' => Http::response([
+                'key_id' => 'rzp_test_123456', 'order_id' => 'order_123456', 'amount' => 499900, 'currency' => 'INR',
+            ], 201),
+        ]);
+        $order = app(App\Services\LicenseRenewalService::class)->createOrder(20);
+        $this->assertSame('order_123456', $order['order_id']);
+        Http::assertSent(fn ($request) => $request->url() === 'https://license.example.test/api/license/renew/order'
+            && $request['license_key_hash'] === hash('sha256', 'TEST-CODE')
+            && $request['domain_url'] === 'https://shop.example.test/admin'
+            && $request['item_id'] === '51588129'
+            && $request['project_id'] === 2
+            && $request['plan_id'] === 20);
+    }
+
+    public function test_renewal_verification_forwards_checkout_proof(): void
+    {
+        $this->configureRenewal();
+        Http::fake(['https://license.example.test/api/license/renew/verify' => Http::response([
+            'ok' => true, 'status' => 'renewed', 'message' => 'Renewed.',
+        ])]);
+        $result = app(App\Services\LicenseRenewalService::class)->verifyPayment(20, [
+            'razorpay_order_id' => 'order_123456',
+            'razorpay_payment_id' => 'pay_123456',
+            'razorpay_signature' => str_repeat('a', 64),
+        ]);
+        $this->assertTrue($result['ok']);
+        Http::assertSent(fn ($request) => $request->url() === 'https://license.example.test/api/license/renew/verify'
+            && $request['license_key_hash'] === hash('sha256', 'TEST-CODE')
+            && $request['plan_id'] === 20
+            && $request['razorpay_order_id'] === 'order_123456');
+    }
+
+    public function test_renewal_routes_bypass_the_integrity_gate(): void
+    {
+        $this->app->instance('request', Request::create('/license/renewal/plans'));
+        Http::fake(['*' => Http::response(['error' => true, 'message' => 'This purchase code has expired.'])]);
+        $this->assertTrue(SystemIntegrityService::check());
         Http::assertNothingSent();
-        $this->assertNull($request->session()->get('license_warning'));
     }
 
     public function test_demo_masks_secrets_without_vendor_account_exceptions(): void

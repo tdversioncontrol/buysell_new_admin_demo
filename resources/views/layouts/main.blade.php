@@ -22,7 +22,11 @@
     <link rel="shortcut icon" href="{{ $favicon ?? url('assets/images/logo/favicon.png') }}" type="image/x-icon">
     <title>@yield('title') || {{ config('app.name') }}</title>
     <meta name="csrf-token" content="{{ csrf_token() }}"/>
+    <meta name="license-renewal-plans-url" content="{{ route('license.renewal.plans') }}">
+    <meta name="license-renewal-order-url" content="{{ route('license.renewal.order') }}">
+    <meta name="license-renewal-verify-url" content="{{ route('license.renewal.verify') }}">
     @include('layouts.include')
+    <link rel="stylesheet" href="{{ \App\Support\AppUrl::asset('assets/css/license-renewal.css') }}">
     @yield('css')
 </head>
 <body>
@@ -31,6 +35,14 @@
     <div id="main" class='layout-navbar'>
         @include('layouts.topbar')
         <div id="main-content">
+            @if (session('license_warning'))
+                <div class="alert alert-warning alert-dismissible fade show mx-4 mt-3" role="alert">
+                    {{ session('license_warning') }}
+                    <a href="#" id="renew-plan-link" class="alert-link ms-2">{{ __('Renew now') }}</a>
+                    <span data-license-renewal-message class="ms-2"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('Close') }}"></button>
+                </div>
+            @endif
             <div class="page-heading">
                 @yield('page-title')
             </div>
@@ -44,6 +56,7 @@
     </div>
 </div>
 @include('layouts.footer_script')
+<script src="{{ \App\Support\AppUrl::asset('assets/js/custom/license-renewal.js') }}"></script>
 @include('layouts.web-setup-popup')
 @include('layouts.side-drawer')
 @yield('js')
