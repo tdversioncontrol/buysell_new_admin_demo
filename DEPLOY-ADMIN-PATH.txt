@@ -1,4 +1,4 @@
-TDBuysell: backend hosted at https://buysell.tdcatalog.com/admin
+TD BuySell: backend hosted at https://buysell.tdcatalog.com/admin
 
 Backend configuration (one canonical URL)
 In the live Laravel .env, set:

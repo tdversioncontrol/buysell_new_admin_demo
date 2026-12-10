@@ -1203,7 +1203,7 @@
         footerLink.href = '';
         footerLink.target = '_blank';
         footerLink.rel = 'noopener noreferrer';
-        // footerLink.textContent = 'Drift · by TDBuysell';
+        // footerLink.textContent = 'Drift · by TD BuySell';
         footer.appendChild(footerLink);
 
         panel.appendChild(header);
