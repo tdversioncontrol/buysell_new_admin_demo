@@ -76,7 +76,7 @@ class ModulePackageValidator
         $coreVersion = (string) Setting::getValue('system_version');
 
         if ($coreVersion === '' || !version_compare($coreVersion, $matches[2], $operator === '=' ? '==' : $operator)) {
-            return "This module requires TDBuysell {$operator}{$matches[2]} (installed: ".($coreVersion ?: 'unknown').').';
+            return "This module requires TD BuySell {$operator}{$matches[2]} (installed: ".($coreVersion ?: 'unknown').').';
         }
 
         return null;

@@ -1,7 +1,7 @@
-TDBuysell branding and buyer package notes
+TD BuySell branding and buyer package notes
 
 Display branding
-- APP_NAME and the default company name are TDBuysell. Existing branding edits
+- APP_NAME and the default company name are TD BuySell. Existing branding edits
   to documentation, setup prompts, logos and images have been retained.
 - The demo Buy Now link uses APP_PURCHASE_URL. Set the actual sales page URL
   to show the button in demo mode; an empty value hides it.
@@ -86,7 +86,7 @@ Buyer ZIP preparation
   APPSECRET. Existing runtime health/session caches retain their normal lifetime;
   verify the migrated runtime on an installation without stale cached results.
 - Existing database company names and uploaded logos are controlled through
-  admin settings. Fresh installs use the TDBuysell source defaults. Do not run
+  admin settings. Fresh installs use the TD BuySell source defaults. Do not run
   InstallationSeeder on a populated installation just to rename branding: it
   also updates the default administrator and other settings.
 

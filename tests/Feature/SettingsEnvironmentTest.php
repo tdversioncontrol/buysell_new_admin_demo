@@ -86,9 +86,9 @@ class SettingsEnvironmentTest extends TestCase
     public function test_multiline_assignment_can_be_updated_without_leaving_old_lines(): void
     {
         file_put_contents($this->envPath(), "APP_NAME=\"old\nname\"\n# Keep this\nMAIL_HOST=old.example.test\n");
-        HelperService::changeEnv(['APP_NAME' => 'TDBuysell']);
+        HelperService::changeEnv(['APP_NAME' => 'TD BuySell']);
 
-        $this->assertSame("APP_NAME=\"TDBuysell\"\n# Keep this\nMAIL_HOST=old.example.test\n", file_get_contents($this->envPath()));
+        $this->assertSame("APP_NAME=\"TD BuySell\"\n# Keep this\nMAIL_HOST=old.example.test\n", file_get_contents($this->envPath()));
     }
 
     public function test_currency_save_under_admin_preserves_environment_and_unrelated_settings(): void

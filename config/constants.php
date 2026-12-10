@@ -38,7 +38,7 @@ return [
         ['name' => 'company_tel2', 'value' => '', 'type' => 'string'],
         ['name' => 'system_version', 'value' => $SYSTEM_VERSION, 'type' => 'string'],
         ['name' => 'company_email', 'value' => '', 'type' => 'string'],
-        ['name' => 'company_name', 'value' => 'TDBuysell', 'type' => 'string'],
+        ['name' => 'company_name', 'value' => 'TD BuySell', 'type' => 'string'],
         ['name' => 'company_logo', 'value' => 'assets/images/logo/sidebar_logo.png', 'type' => 'file'],
         ['name' => 'favicon_icon', 'value' => 'assets/images/logo/favicon.png', 'type' => 'file'],
         ['name' => 'login_image', 'value' => 'assets/images/bg/login.jpg', 'type' => 'file'],

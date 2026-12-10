@@ -15,7 +15,7 @@ class LicenseInstaller
     {
     }
 
-    // TDBuysell plugins (Cashfree, PayU India) validate against the
+    // TD BuySell plugins (Cashfree, PayU India) validate against the
     // configured server's per-product endpoint,
     // not the generic signed plugin-license API (that system was reverted).
     public function install(string $slug, string $purchaseCode, ?string $domain = null, string $scope = 'universal'): PluginLicense

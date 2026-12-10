@@ -18,8 +18,8 @@ class DemoCustomerSeeder extends Seeder
         }
 
         $mobile = (string) config('app.demo_user_mobile');
-        if ($mobile !== '9999999999') {
-            throw new RuntimeException('Set DEMO_USER_MOBILE=9999999999 and clear the configuration cache before running this seeder.');
+        if ($mobile !== '8432100000') {
+            throw new RuntimeException('Set DEMO_USER_MOBILE=8432100000 and clear the configuration cache before running this seeder.');
         }
 
         DB::transaction(function () use ($mobile) {
@@ -33,10 +33,10 @@ class DemoCustomerSeeder extends Seeder
                     || ! $existing->hasRole('User')
                     || $existing->roles()->where('name', '!=', 'User')->exists()
                     || ! Hash::check('123456', (string) $existing->getRawOriginal('password'))) {
-                    throw new RuntimeException('An account already uses 9999999999 with different settings. No changes were made; review that account before proceeding.');
+                    throw new RuntimeException('An account already uses 8432100000 with different settings. No changes were made; review that account before proceeding.');
                 }
 
-                $this->command?->info('The demo customer +91 9999999999 already exists with the requested settings. No changes were made.');
+                $this->command?->info('The demo customer +91 8432100000 already exists with the requested settings. No changes were made.');
 
                 return;
             }
@@ -56,7 +56,7 @@ class DemoCustomerSeeder extends Seeder
             ]);
             $user->assignRole($role);
 
-            $this->command?->info('Created demo customer +91 9999999999 with the User role.');
+            $this->command?->info('Created demo customer +91 8432100000 with the User role.');
         });
     }
 }
