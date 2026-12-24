@@ -32,6 +32,9 @@ class LicenseStatusService
                 ->timeout((int) config('services.license_status.timeout', 10))
                 ->post($url, [
                     'license_key_hash' => hash('sha256', $licenseKey),
+                    // Required by the current license server; older servers ignore them.
+                    'domain_url' => app(LicenseValidatorService::class)->domain(),
+                    'item_id' => (string) config('services.license_validator.item_id'),
                 ]);
 
             if ($response->status() === 404) {

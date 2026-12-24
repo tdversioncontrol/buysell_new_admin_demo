@@ -83,6 +83,43 @@ class LicensingMigrationTest extends TestCase
             && $request['purchase_code'] === 'TEST-CODE');
     }
 
+    public function test_validator_normalizes_the_provider_numeric_error_flag_and_purchase_code(): void
+    {
+        Http::fake(['license.example.test/home/validator*' => Http::response($this->validReply([
+            'error' => 0,
+            'purchase_code' => 'test-code',
+        ]))]);
+
+        $result = app(LicenseValidatorService::class)->verify('TEST-CODE');
+
+        $this->assertFalse($result['error']);
+        $this->assertSame('TEST-CODE', $result['purchase_code']);
+    }
+
+    public function test_admin_license_update_validates_and_saves_the_canonical_purchase_code(): void
+    {
+        Http::fake(['license.example.test/home/validator*' => Http::response($this->validReply([
+            'error' => 0,
+            'purchase_code' => 'TEST-CODE',
+        ]))]);
+        dacoto\EnvSet\Facades\EnvSet::shouldReceive('setKey')->once()->with('APPSECRET', 'TEST-CODE');
+        dacoto\EnvSet\Facades\EnvSet::shouldReceive('save')->once();
+        Illuminate\Support\Facades\Artisan::shouldReceive('call')->once()->with('config:clear')->andReturn(0);
+
+        $request = Request::create('/license/update', 'POST', ['purchase_code' => 'test-code']);
+        $request->setLaravelSession(app('session.store'));
+        $response = app(App\Http\Controllers\LicenseController::class)->update(
+            $request,
+            app(LicenseValidatorService::class),
+        );
+
+        $this->assertSame(200, $response->getStatusCode());
+        $this->assertTrue($response->getData(true)['success']);
+        $this->assertSame('TEST-CODE', $response->getData(true)['license']['purchase_code_last_four'] === 'CODE'
+            ? 'TEST-CODE'
+            : '');
+    }
+
     public function test_validator_rejects_a_success_reply_for_another_product(): void
     {
         Http::fake(['*' => Http::response($this->validReply(['item_id' => 123]))]);
@@ -143,7 +180,11 @@ class LicensingMigrationTest extends TestCase
         $this->assertTrue(app(LicenseStatusService::class)->check()['valid']);
         Http::assertSent(fn ($request) => $request->method() === 'POST'
             && $request->url() === 'https://license.example.test/api/license/status'
-            && $request->data() === ['license_key_hash' => hash('sha256', 'TEST-CODE')]);
+            && $request->data() === [
+                'license_key_hash' => hash('sha256', 'TEST-CODE'),
+                'domain_url' => 'https://shop.example.test/admin',
+                'item_id' => '51588129',
+            ]);
     }
 
     public function test_status_returns_expiry_warning(): void

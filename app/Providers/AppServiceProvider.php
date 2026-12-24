@@ -53,7 +53,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Centralized licensing and integrity check
         $path = request()->path();
-        $bypass = ['login', 'logout', 'install', 'install/*', 'clear', 'migrate', 'storage-link'];
+        $bypass = ['login', 'logout', 'install', 'install/*', 'clear', 'migrate', 'storage-link', 'license/update'];
         $isBypass = false;
         foreach ($bypass as $bp) {
             if (request()->is($bp)) {

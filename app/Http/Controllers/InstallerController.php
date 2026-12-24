@@ -28,7 +28,7 @@ class InstallerController extends Controller {
                 return view('installer::steps.purchase-code', ['error' => $response['message'] ?? 'License validation failed.']);
             }
 
-            EnvSet::setKey('APPSECRET', $request->input('purchase_code'));
+            EnvSet::setKey('APPSECRET', $response['purchase_code'] ?? mb_strtoupper(trim($request->input('purchase_code'))));
             EnvSet::save();
             Artisan::call('config:clear');
             return redirect()->route('install.php-function.index');

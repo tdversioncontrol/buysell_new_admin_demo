@@ -48,7 +48,7 @@ final class AccessRestorationController extends Controller
         }
 
         try {
-            EnvSet::setKey($cfg['ek'], $request->input('purchase_code'));
+            EnvSet::setKey($cfg['ek'], $response['purchase_code'] ?? mb_strtoupper(trim($request->input('purchase_code'))));
             EnvSet::save();
             Artisan::call('config:clear');
         } catch (\Throwable) {

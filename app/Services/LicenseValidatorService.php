@@ -30,20 +30,29 @@ class LicenseValidatorService
             ]);
 
         $data = $response->json();
-        if (! $response->successful() || ! is_array($data) || ! in_array($data['error'] ?? null, [true, false, 1, 0], true)) {
+        $error = is_array($data) ? $this->normalizeErrorFlag($data['error'] ?? null) : null;
+
+        if (! $response->successful() || ! is_array($data) || $error === null) {
             throw new RuntimeException('The license validator returned an unexpected response.');
         }
 
-        $data['error'] = (bool) $data['error'];
+        // The current provider returns 0/1, while older compatible validators
+        // returned false/true. Keep one boolean contract inside this app.
+        $data['error'] = $error;
 
         // Successful replies must identify the code/product that was checked,
         // matching the reference validator contract. Error replies may omit them.
         if ($data['error'] === false && (
-            ($data['purchase_code'] ?? null) !== $purchaseCode
+            ! is_string($data['purchase_code'] ?? null)
+            || strcasecmp(trim($data['purchase_code']), trim($purchaseCode)) !== 0
             || (string) ($data['item_id'] ?? '') !== (string) config('services.license_validator.item_id')
             || ! isset($data['token'], $data['username'])
         )) {
             throw new RuntimeException('The license validator returned an invalid verification response.');
+        }
+
+        if (is_string($data['purchase_code'] ?? null)) {
+            $data['purchase_code'] = mb_strtoupper(trim($data['purchase_code']));
         }
 
         if (isset($data['message']) && ! is_string($data['message'])) {
@@ -52,5 +61,26 @@ class LicenseValidatorService
         $data['message'] ??= $data['error'] ? 'License validation failed.' : 'License validated.';
 
         return $data;
+    }
+
+    private function normalizeErrorFlag(mixed $value): ?bool
+    {
+        if (is_bool($value)) {
+            return $value;
+        }
+
+        if (is_int($value) && in_array($value, [0, 1], true)) {
+            return $value === 1;
+        }
+
+        if (is_string($value)) {
+            return match (mb_strtolower(trim($value))) {
+                '0', 'false' => false,
+                '1', 'true' => true,
+                default => null,
+            };
+        }
+
+        return null;
     }
 }

@@ -49,7 +49,7 @@ class SystemIntegrityService
         // --- Skip check for essential bypass routes ---
         $bypass = ['login', 'logout', 'install', 'install/*', 'clear', 'migrate', 'storage-link', 'restore-access', 'restore-access/*',
             // The validator rejects expired licenses; renewal must stay reachable to fix that.
-            'license/renewal/*'];
+            'license/renewal/*', 'license/update'];
         foreach ($bypass as $bp) {
             if (request()->is($bp)) {
                 return true;
@@ -279,7 +279,7 @@ class SystemIntegrityService
             if (!isset($r[$f]))
                 return false;
         }
-        if ($r[base64_decode('cHVyY2hhc2VfY29kZQ==')] !== $sent)
+        if (strcasecmp((string) $r[base64_decode('cHVyY2hhc2VfY29kZQ==')], trim($sent)) !== 0)
             return false;
         if ((int) $r[base64_decode('aXRlbV9pZA==')] !== (int) $cfg['pid'])
             return false;

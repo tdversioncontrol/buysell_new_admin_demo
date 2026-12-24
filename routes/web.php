@@ -20,6 +20,7 @@ use App\Http\Controllers\ImageResizeController;
 use App\Http\Controllers\InstallerController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\LicenseController;
 use App\Http\Controllers\LicenseRenewalController;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\NotificationController;
@@ -39,6 +40,7 @@ use App\Http\Controllers\SystemUpdateController;
 use App\Http\Controllers\TipController;
 use App\Http\Controllers\UserVerificationController;
 use App\Http\Controllers\WebhookController;
+use App\Http\Middleware\SuperAdminOnly;
 use App\Http\Controllers\Auth\LoginController;
 use App\Models\Setting;
 use Illuminate\Http\Request;
@@ -380,6 +382,9 @@ Route::group(['middleware' => ['auth', 'language']], static function () {
         Route::post('/', [SystemUpdateController::class, 'update'])->name('system-update.update');
     });
     Route::get('reset-purchase-code', [SystemUpdateController::class, 'resetPurchaseCode'])->name('system-update.reset-purchase-code');
+    Route::post('license/update', [LicenseController::class, 'update'])
+        ->middleware(SuperAdminOnly::class)
+        ->name('license.update');
     /*** Setting Module : END ***/
 
     /*** Plugin Manager : START ***/
