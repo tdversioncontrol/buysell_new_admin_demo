@@ -35,9 +35,7 @@ class DummyDataService
      * The folder holds main.csv, sub-cars.csv, sub-others.csv, children.csv (the category
      * bulk-upload format) and images/{slug}.png.
      */
-    private const CSV_CATALOGS = [
-        'cars-and-motors' => 'dummy-data/cars-and-motors',
-    ];
+    private const CSV_CATALOGS = [];
 
     private const CSV_FILES = ['main.csv', 'sub-cars.csv', 'sub-others.csv', 'children.csv'];
 
