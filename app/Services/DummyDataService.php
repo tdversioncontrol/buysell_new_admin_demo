@@ -287,22 +287,6 @@ class DummyDataService
     }
 
     /**
-     * Resolve the image path for a category row from the SQL dump.
-     *
-     * Stores the image path from the SQL file directly so it works correctly
-     * on the live server where the images exist. Only falls back to the
-     * placeholder when no image path is provided in the SQL file at all.
-     */
-    private function resolveCategoryImage(?string $sqlImage): string
-    {
-        if (! empty($sqlImage) && $sqlImage !== self::PLACEHOLDER_IMAGE) {
-            return $sqlImage;
-        }
-
-        return self::PLACEHOLDER_IMAGE;
-    }
-
-    /**
      * Insert categories parent-first, remapping old IDs to new ones.
      *
      * @return array<int, int> old ID => new ID
@@ -327,7 +311,7 @@ class DummyDataService
                     'module_id'          => $moduleId,
                     'parent_category_id' => $oldParentId !== null ? $idMap[(int) $oldParentId] : null,
                     'sequence'           => $row['sequence'] !== null ? (int) $row['sequence'] : null,
-                    'image'              => $this->resolveCategoryImage($row['image'] ?? null),
+                    'image'              => self::PLACEHOLDER_IMAGE,
                     'description'        => $row['description'],
                     'status'             => (int) $row['status'],
                     'slug'               => HelperService::generateUniqueSlug(new Category(), (string) $row['slug']),
