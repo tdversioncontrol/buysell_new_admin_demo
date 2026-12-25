@@ -10,7 +10,7 @@
                     </a>
                 </div>
 
-                @if (config('app.demo_mode'))
+                @if (\App\Services\HelperService::demoMaskingEnabled())
                     <div class="col-2">
                         <span class="badge alert-info primary-background-color">{{ __("Demo Mode") }}</span>
                     </div>

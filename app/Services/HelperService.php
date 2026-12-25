@@ -1062,15 +1062,52 @@ class HelperService
     }
 
     /**
+     * True when the given user is the demo admin account that demo visitors
+     * log in with (installer.admin_area.user), e.g. demoadmin@buysell.com.
+     */
+    public static function isDemoAdminUser($user): bool
+    {
+        $demoAdminEmail = strtolower(trim((string) config('installer.admin_area.user.email')));
+
+        return $demoAdminEmail !== ''
+            && $user !== null
+            && strtolower(trim((string) ($user->email ?? ''))) === $demoAdminEmail;
+    }
+
+    /**
+     * Decide whether demo masking must be applied for the current request.
+     *
+     * Masking applies when DEMO_MODE=true, except for a super admin that is
+     * NOT the demo admin account: that separate (real) admin login keeps full
+     * visibility and write access even while the demo storefront stays masked.
+     */
+    public static function demoMaskingEnabled(): bool
+    {
+        if (! config('app.demo_mode')) {
+            return false;
+        }
+
+        $user = Auth::user();
+
+        if ($user !== null && method_exists($user, 'hasRole')
+            && $user->hasRole('Super Admin')
+            && ! self::isDemoAdminUser($user)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
      * Mask all sensitive keys inside a flat key→value settings array.
-     * Only masks when demo mode is enabled.
+     * Only masks when demo mode masking applies (demo admin / demo visitors).
      *
      * Usage:
      *   $settings = HelperService::maskSettings($settings);
      */
     public static function maskSettings(array $settings): array
     {
-        if (!config('app.demo_mode')) {
+        if (! self::demoMaskingEnabled()) {
             return $settings;
         }
 
@@ -1120,7 +1157,7 @@ class HelperService
      */
     public static function maskPaymentConfig(array $config): array
     {
-        if (!config('app.demo_mode')) {
+        if (! self::demoMaskingEnabled()) {
             return $config;
         }
 
@@ -1143,7 +1180,7 @@ class HelperService
      */
     public static function maskDemoEmail(?string $email): ?string
     {
-        if (!config('app.demo_mode') || empty($email)) {
+        if (! self::demoMaskingEnabled() || empty($email)) {
             return $email;
         }
 
@@ -1161,7 +1198,7 @@ class HelperService
      */
     public static function maskDemoMobile(?string $mobile): ?string
     {
-        if (!config('app.demo_mode') || empty($mobile)) {
+        if (! self::demoMaskingEnabled() || empty($mobile)) {
             return $mobile;
         }
 
@@ -1177,7 +1214,7 @@ class HelperService
      */
     public static function maskDemoUserData(?array $user): ?array
     {
-        if (!config('app.demo_mode') || empty($user)) {
+        if (! self::demoMaskingEnabled() || empty($user)) {
             return $user;
         }
 

@@ -7,6 +7,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Services\HelperService;
 
 class DemoMiddleware {
     /**
@@ -42,6 +43,12 @@ class DemoMiddleware {
         }
 
         if (Auth::user() === null) {
+            return $next($request);
+        }
+
+        // The separate full-access admin login keeps write permissions even in
+        // demo mode. Only the demo admin account stays read-only for demo users.
+        if (Auth::user()->hasRole('Super Admin') && ! HelperService::isDemoAdminUser(Auth::user())) {
             return $next($request);
         }
 

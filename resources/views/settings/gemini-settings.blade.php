@@ -59,7 +59,7 @@
                         {{-- API Key --}}
                         <div class="form-group mt-3 position-relative has-icon-right">
                             <label class="form-label" for="gemini_api_key">{{ __('Gemini API Key') }}</label>
-                            <input name="gemini_api_key" type="password" class="form-control" id="gemini_api_key" placeholder="{{ __('Enter Gemini API Key') }}" value="{{ config('app.demo_mode') ? '****************************' : ($settings['gemini_api_key'] ?? '') }}">
+                            <input name="gemini_api_key" type="password" class="form-control" id="gemini_api_key" placeholder="{{ __('Enter Gemini API Key') }}" value="{{ \App\Services\HelperService::demoMaskingEnabled() ? '****************************' : ($settings['gemini_api_key'] ?? '') }}">
                             <div class="form-control-icon lh-1 top-0 mt-2">
                                 <i class="bi bi-eye toggle-password"></i>
                             </div>
