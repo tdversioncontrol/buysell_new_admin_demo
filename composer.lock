@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "410e828d890d7f78b60ed9395ed68f42",
+    "content-hash": "5d3cca51539e0f72a508bad49a17476e",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -3687,57 +3687,6 @@
                 }
             ],
             "time": "2026-04-11T18:38:28+00:00"
-        },
-        {
-            "name": "mahesh-kerai/update-generator",
-            "version": "v3.2.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/Maheshkerai/update-generator.git",
-                "reference": "0584db3979a6dbb069672f37e0c57d4c6c388f4f"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/Maheshkerai/update-generator/zipball/0584db3979a6dbb069672f37e0c57d4c6c388f4f",
-                "reference": "0584db3979a6dbb069672f37e0c57d4c6c388f4f",
-                "shasum": ""
-            },
-            "require": {
-                "illuminate/console": "^9.0|^10.0|^11.0|^12.0|^13.0",
-                "illuminate/filesystem": "^9.0|^10.0|^11.0|^12.0|^13.0",
-                "illuminate/support": "^9.0|^10.0|^11.0|^12.0|^13.0",
-                "laravel/prompts": "^0.1|^0.2|^0.3",
-                "php": ">=8.1"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "Mahesh\\UpdateGenerator\\UpdateGeneratorServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Mahesh\\UpdateGenerator\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Mahesh",
-                    "email": "wrteam.mahesh@gmail.com"
-                }
-            ],
-            "description": "Laravel Update and New Installation ZIP Generator",
-            "support": {
-                "issues": "https://github.com/Maheshkerai/update-generator/issues",
-                "source": "https://github.com/Maheshkerai/update-generator/tree/v3.2.0"
-            },
-            "time": "2026-10-27T09:57:49+00:00"
         },
         {
             "name": "markbaker/complex",

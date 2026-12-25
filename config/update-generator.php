@@ -193,5 +193,7 @@ return [
         'AWS_DEFAULT_REGION' => 'us-east-1',
         'AWS_BUCKET' => '',
         'GEMINI_API_KEY' => '',
+        'REAL_ADMIN_EMAIL' => '',
+        'REAL_ADMIN_PASSWORD' => '',
     ],
 ];

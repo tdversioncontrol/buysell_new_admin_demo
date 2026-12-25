@@ -6,7 +6,7 @@
             <script>
                 document.write(new Date().getFullYear())
             </script>
-            |{{ config('app.name') }}
+            {{ config('app.name') }}. All Rights Reserved.
         </div>
 
     </div>
