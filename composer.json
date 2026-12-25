@@ -40,7 +40,6 @@
         "laravel/tinker": "^2.7",
         "laravel/ui": "^4.0",
         "league/flysystem-aws-s3-v3": "^3.0",
-        "mahesh-kerai/update-generator": "^3.1",
         "mpdf/mpdf": "^8.3",
         "nesbot/carbon": "^3.8",
         "paytabscom/laravel_paytabs": "^1.9",
