@@ -25,10 +25,12 @@ class DemoMiddlewareTest extends TestCase
         config(['app.demo_mode' => true, 'app.demo_user_mobile' => '9999999999']);
         $this->customer = new class {
             public string $mobile = '9999999999';
+            public string $email = '';
+            public string $role = 'User';
 
             public function hasRole(string $role): bool
             {
-                return $role === 'User';
+                return $role === $this->role;
             }
         };
         Auth::shouldReceive('user')->andReturnUsing(fn () => $this->customer);
@@ -86,5 +88,61 @@ class DemoMiddlewareTest extends TestCase
         $response = (new DemoMiddleware())->handle($request, fn () => response('allowed'));
 
         $this->assertSame('allowed', $response->getContent());
+    }
+
+    public function test_separate_real_admin_keeps_write_access_in_demo_mode(): void
+    {
+        config(['installer.admin_area.user.email' => 'demoadmin@buysell.com']);
+        $this->customer->email = 'admin@buysell.com';
+        $this->customer->role = 'Super Admin';
+        $this->customer->mobile = '1234567890';
+
+        $request = Request::create('/settings/store', 'POST', [], [], [], ['HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest']);
+        $response = (new DemoMiddleware())->handle($request, fn () => response('allowed'));
+
+        $this->assertSame('allowed', $response->getContent());
+    }
+
+    public function test_demo_admin_account_stays_read_only_in_demo_mode(): void
+    {
+        config(['installer.admin_area.user.email' => 'demoadmin@buysell.com']);
+        $this->customer->email = 'demoadmin@buysell.com';
+        $this->customer->role = 'Super Admin';
+        $this->customer->mobile = '1234567890';
+
+        $request = Request::create('/settings/store', 'POST', [], [], [], ['HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest']);
+        $response = (new DemoMiddleware())->handle($request, function () {
+            $this->fail('The demo admin account must stay read-only in demo mode.');
+        });
+
+        $this->assertTrue($response->getData()->error);
+        $this->assertSame(112, $response->getData()->code);
+    }
+
+    public function test_demo_masking_is_disabled_for_separate_real_admin(): void
+    {
+        config(['installer.admin_area.user.email' => 'demoadmin@buysell.com']);
+        $this->customer->email = 'admin@buysell.com';
+        $this->customer->role = 'Super Admin';
+        $this->customer->mobile = '1234567890';
+
+        $this->assertFalse(App\Services\HelperService::demoMaskingEnabled());
+        $this->assertSame(
+            'test-secret-value',
+            App\Services\HelperService::maskPaymentConfig(['secret_key' => 'test-secret-value'])['secret_key']
+        );
+    }
+
+    public function test_demo_admin_account_is_detected_as_demo_admin(): void
+    {
+        config(['installer.admin_area.user.email' => 'demoadmin@buysell.com']);
+        $demoAdmin = new class {
+            public string $email = 'DemoAdmin@buysell.com';
+        };
+
+        $this->assertTrue(App\Services\HelperService::isDemoAdminUser($demoAdmin));
+        $this->assertFalse(App\Services\HelperService::isDemoAdminUser(new class {
+            public string $email = 'admin@buysell.com';
+        }));
     }
 }

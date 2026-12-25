@@ -106,6 +106,14 @@ return [
         ]
     ],
 
+    // Separate full-access admin account. Unlike the demo admin above, this
+    // account keeps write permissions even when DEMO_MODE=true. Credentials
+    // are provided only via REAL_ADMIN_EMAIL / REAL_ADMIN_PASSWORD in .env.
+    'real_admin' => [
+        'email'    => env('REAL_ADMIN_EMAIL'),
+        'password' => env('REAL_ADMIN_PASSWORD'),
+    ],
+
     'demo_staff' => [
         'email' => 'staff@gmail.com',
         'password' => 'Staff@123',

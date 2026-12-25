@@ -45,10 +45,10 @@ class SettingController extends Controller
         ResponseService::noPermissionThenSendJson('settings-update');
         $type = last(request()->segments());
         $settings = CachingService::getSystemSettings()->toArray();
-        if (! empty($settings['place_api_key']) && config('app.demo_mode')) {
+        if (! empty($settings['place_api_key']) && HelperService::demoMaskingEnabled()) {
             $settings['place_api_key'] = '**************************';
         }
-        if (! empty($settings['google_map_key']) && config('app.demo_mode')) {
+        if (! empty($settings['google_map_key']) && HelperService::demoMaskingEnabled()) {
             $settings['google_map_key'] = '**************************';
         }
         $stripe_currencies = ['USD', 'AED', 'AFN', 'ALL', 'AMD', 'ANG', 'AOA', 'ARS', 'AUD', 'AWG', 'AZN', 'BAM', 'BBD', 'BDT', 'BGN', 'BIF', 'BMD', 'BND', 'BOB', 'BRL', 'BSD', 'BWP', 'BYN', 'BZD', 'CAD', 'CDF', 'CHF', 'CLP', 'CNY', 'COP', 'CRC', 'CVE', 'CZK', 'DJF', 'DKK', 'DOP', 'DZD', 'EGP', 'ETB', 'EUR', 'FJD', 'FKP', 'GBP', 'GEL', 'GIP', 'GMD', 'GNF', 'GTQ', 'GYD', 'HKD', 'HNL', 'HTG', 'HUF', 'IDR', 'ILS', 'INR', 'ISK', 'JMD', 'JPY', 'KES', 'KGS', 'KHR', 'KMF', 'KRW', 'KYD', 'KZT', 'LAK', 'LBP', 'LKR', 'LRD', 'LSL', 'MAD', 'MDL', 'MGA', 'MKD', 'MMK', 'MNT', 'MOP', 'MRO', 'MUR', 'MVR', 'MWK', 'MXN', 'MYR', 'MZN', 'NAD', 'NGN', 'NIO', 'NOK', 'NPR', 'NZD', 'PAB', 'PEN', 'PGK', 'PHP', 'PKR', 'PLN', 'PYG', 'QAR', 'RON', 'RSD', 'RUB', 'RWF', 'SAR', 'SBD', 'SCR', 'SEK', 'SGD', 'SHP', 'SLE', 'SOS', 'SRD', 'STD', 'SZL', 'THB', 'TJS', 'TOP', 'TTD', 'TWD', 'TZS', 'UAH', 'UGX', 'UYU', 'UZS', 'VND', 'VUV', 'WST', 'XAF', 'XCD', 'XOF', 'XPF', 'YER', 'ZAR', 'ZMW'];
@@ -211,9 +211,10 @@ class SettingController extends Controller
             $inputs = $request->input();
 
             unset($inputs['_token']);
-            if (config('app.demo_mode')) {
+            if (HelperService::demoMaskingEnabled()) {
                 unset($inputs['place_api_key']);
                 unset($inputs['google_map_key']);
+                unset($inputs['gemini_api_key']);
             }
             $data = [];
             foreach ($inputs as $key => $input) {

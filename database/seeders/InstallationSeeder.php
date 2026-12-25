@@ -25,6 +25,24 @@ class InstallationSeeder extends Seeder
             'password' => Hash::make(config('installer.admin_area.user.password')),
         ]);
         $user->syncRoles('Super Admin');
+
+        // Separate full-access admin account: keeps write permissions even when
+        // DEMO_MODE=true, while the demo admin above stays read-only.
+        // Credentials come from REAL_ADMIN_EMAIL / REAL_ADMIN_PASSWORD in .env.
+        $realAdminEmail = config('installer.real_admin.email');
+        $realAdminPassword = config('installer.real_admin.password');
+        $demoAdminEmail = config('installer.admin_area.user.email');
+        if ($realAdminEmail && $realAdminPassword && strtolower($realAdminEmail) !== strtolower((string) $demoAdminEmail)) {
+            $realAdmin = User::updateOrCreateWithReferralCode(
+                ['email' => $realAdminEmail],
+                [
+                    'name'     => 'Administrator',
+                    'email'    => $realAdminEmail,
+                    'password' => Hash::make($realAdminPassword),
+                ]
+            );
+            $realAdmin->syncRoles('Super Admin');
+        }
         Language::updateOrInsert(
             ['id' => 1],
             [
