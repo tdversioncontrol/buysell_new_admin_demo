@@ -1,0 +1,794 @@
+/* ==========================================================================
+   Admin theme - visual layer shared by every admin page.
+   Loaded last in layouts/include.blade.php; markup and behaviour are untouched.
+   The accent follows the admin primary colour (admin_primary_color setting).
+   ========================================================================== */
+:root {
+    --admin-ink: #0b2545;
+    --admin-text: #3d4f66;
+    --admin-muted: #5f7086;
+    --admin-line: #e1e8f0;
+    --admin-canvas: #eff4f9;
+    --admin-tint: color-mix(in srgb, var(--bs-primary) 7%, #fff);
+    --admin-brand: color-mix(in srgb, var(--bs-primary) 88%, var(--admin-ink));
+    --admin-side-text: #c3d2e6;
+}
+
+body {
+    background-color: var(--admin-canvas);
+}
+
+/* ---------- Top bar ---------- */
+header .navbar {
+    border-bottom: 1px solid var(--admin-line);
+}
+.dropdown-btn {
+    border-color: var(--admin-line);
+}
+
+/* ---------- Sidebar: white logo strip, navy menu ---------- */
+#sidebar .sidebar-wrapper {
+    background-color: var(--admin-ink);
+}
+#sidebar .sidebar-header {
+    display: flex;
+    align-items: center;
+    height: 81px;
+    padding: 0 24px;
+    background-color: #fff;
+    border-bottom: 1px solid var(--admin-line);
+}
+#sidebar .sidebar-header > .d-flex {
+    width: 100%;
+}
+#sidebar .menu {
+    margin-top: 20px;
+    padding: 0 16px;
+}
+.sidebar-wrapper .menu .sidebar-link {
+    border-radius: 10px;
+    padding: .7rem .9rem;
+}
+.sidebar-wrapper .menu .sidebar-link i,
+.sidebar-wrapper .menu .sidebar-link span:not(.sidebar-chevron) {
+    color: var(--admin-side-text);
+}
+.sidebar-wrapper .menu .sidebar-chevron {
+    top: 50%;
+    border-color: #8fa6c4;
+}
+.sidebar-wrapper .menu .sidebar-item.has-sub:has(.submenu.active) > .sidebar-link .sidebar-chevron,
+.sidebar-wrapper .menu .sidebar-item.has-sub.submenu-open > .sidebar-link .sidebar-chevron {
+    border-color: #fff;
+}
+.sidebar-wrapper .menu .sidebar-link:hover,
+.sidebar-wrapper .menu .sidebar-item.has-sub:has(.submenu.active) > .sidebar-link,
+.sidebar-wrapper .menu .sidebar-item.has-sub.submenu-open > .sidebar-link {
+    background-color: rgba(255, 255, 255, .09);
+}
+.sidebar-wrapper .menu .sidebar-link:hover i,
+.sidebar-wrapper .menu .sidebar-link:hover span:not(.sidebar-chevron),
+.sidebar-wrapper .menu .sidebar-item.has-sub:has(.submenu.active) > .sidebar-link i,
+.sidebar-wrapper .menu .sidebar-item.has-sub:has(.submenu.active) > .sidebar-link span:not(.sidebar-chevron),
+.sidebar-wrapper .menu .sidebar-item.has-sub.submenu-open > .sidebar-link i,
+.sidebar-wrapper .menu .sidebar-item.has-sub.submenu-open > .sidebar-link span:not(.sidebar-chevron) {
+    color: #fff !important;
+}
+.sidebar-wrapper .menu .sidebar-item.active:not(.has-sub) > .sidebar-link {
+    background-color: var(--admin-brand);
+}
+.sidebar-wrapper .menu .sidebar-item.active:not(.has-sub) > .sidebar-link span,
+.sidebar-wrapper .menu .sidebar-item.active:not(.has-sub) > .sidebar-link i {
+    color: #fff !important;
+}
+.sidebar-wrapper .menu .submenu .submenu-item a {
+    color: var(--admin-side-text);
+}
+.sidebar-wrapper .menu .submenu .submenu-item a:hover {
+    color: #fff;
+}
+.sidebar-new-title,
+.sidebar-new-title.active {
+    color: #8fa6c4;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: .8rem;
+}
+#sidebar .sidebar-link:focus-visible,
+#sidebar .submenu-item a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+}
+
+/* ---------- Title band ----------
+   Three title shapes exist: .page-heading > .page-title, an in-content
+   .page-header (roles, staff), and the settings hub's own header. */
+#main-content {
+    overflow-x: clip;
+}
+.page-heading:has(.page-title),
+#main-content .page-header:has(.page-title) {
+    position: relative;
+    margin: -16px 0 24px;
+    padding: 30px 0 28px;
+}
+.page-heading:has(.page-title)::before,
+#main-content .page-header:has(.page-title)::before {
+    content: "";
+    position: absolute;
+    inset: 0 -100vmax;
+    z-index: -1;
+    background-color: var(--admin-brand);
+}
+#main-content .page-heading:not(:has(.page-title)):has(+ .page-header),
+#main-content .page-heading:not(:has(.page-title)):has(+ .content-wrapper > .page-header) {
+    margin: 0;
+}
+#main-content .page-header:has(.page-title) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.page-heading .page-title > .row {
+    align-items: center;
+}
+.page-heading .page-title :is(h1, h2, h3, h4, h5),
+#main-content .page-header .page-title {
+    margin: 0;
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -.015em;
+    text-align: start;
+}
+.page-heading .page-title :is(p, small, .text-muted, .breadcrumb-item, .breadcrumb-item a) {
+    color: #dbe8f8 !important;
+}
+.page-heading .page-title p {
+    margin-top: 4px !important;
+}
+.page-heading .page-title .btn,
+#main-content .page-header .btn {
+    --bs-btn-bg: #fff;
+    --bs-btn-color: var(--admin-brand);
+    --bs-btn-border-color: #fff;
+    background-color: #fff !important;
+    border-color: #fff !important;
+    color: var(--admin-brand) !important;
+    font-weight: 700;
+}
+.page-heading .page-title .btn:is(.btn-light, .btn-secondary, .btn-outline-secondary),
+#main-content .page-header .btn:is(.btn-light, .btn-secondary, .btn-outline-secondary) {
+    background-color: rgba(255, 255, 255, .12) !important;
+    border-color: rgba(255, 255, 255, .5) !important;
+    color: #fff !important;
+}
+.page-heading .page-title .btn:hover,
+#main-content .page-header .btn:hover {
+    background-color: var(--admin-ink) !important;
+    border-color: var(--admin-ink) !important;
+    color: #fff !important;
+}
+
+/* ---------- Cards ---------- */
+#main-content .card {
+    border-radius: 14px;
+}
+#main-content .section > .card,
+#main-content .section > .row > [class*="col"] > .card,
+#main-content .section > form > .card,
+#main-content .grid-margin .card {
+    border: 1px solid var(--admin-line);
+    box-shadow: none;
+}
+#main-content .card > .card-header {
+    border-radius: 14px 14px 0 0;
+}
+#main-content :is(.card-title, .card-header h1, .card-header h2, .card-header h3, .card-header h4, .card-header h5, .card-header h6) {
+    color: var(--admin-ink);
+    font-weight: 700;
+}
+#main-content .divider .divider-text {
+    color: var(--admin-ink);
+    font-weight: 700;
+}
+
+/* ---------- Tables ---------- */
+.bootstrap-table .fixed-table-container {
+    border: 0 !important;
+}
+.bootstrap-table .fixed-table-container .table > :not(caption) > * {
+    border-width: 0;
+}
+.bootstrap-table .fixed-table-container .table > :not(caption) > * > * {
+    border-width: 0 0 1px;
+    border-color: var(--admin-line);
+}
+.bootstrap-table .fixed-table-container .table > thead > tr > th {
+    border: 0;
+    background-color: var(--admin-ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+}
+.bootstrap-table .fixed-table-container .table > thead .form-check-input:not(:checked) {
+    background-color: #fff;
+}
+/* Active sort arrow is dark by default; turn it white on the navy header */
+.bootstrap-table .fixed-table-container .table > thead .th-inner:is(.asc, .desc) {
+    filter: brightness(0) invert(1);
+}
+.bootstrap-table .fixed-table-container .table > thead > tr:first-child > th:first-child {
+    border-start-start-radius: 10px;
+}
+.bootstrap-table .fixed-table-container .table > thead > tr:first-child > th:last-child {
+    border-start-end-radius: 10px;
+}
+.bootstrap-table .fixed-table-container .table > thead > tr:last-child > th:first-child {
+    border-end-start-radius: 10px;
+}
+.bootstrap-table .fixed-table-container .table > thead > tr:last-child > th:last-child {
+    border-end-end-radius: 10px;
+}
+.bootstrap-table .fixed-table-container .table > tbody > tr > td {
+    color: var(--admin-text);
+    font-size: 14.5px;
+}
+.bootstrap-table .fixed-table-container .table-hover > tbody > tr:not(.deleted-user-row):hover > td {
+    --bs-table-accent-bg: transparent;
+    background-color: var(--admin-tint);
+}
+.bootstrap-table .fixed-table-toolbar .columns .btn-secondary {
+    --bs-btn-bg: var(--admin-tint);
+    --bs-btn-color: var(--admin-brand);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-bg: var(--admin-brand);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-bg: var(--admin-brand);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-border-color: transparent;
+}
+.fixed-table-pagination,
+.fixed-table-pagination .pagination-info {
+    color: var(--admin-muted);
+}
+.pagination {
+    --bs-pagination-color: var(--admin-brand);
+    --bs-pagination-border-color: var(--admin-line);
+    --bs-pagination-active-bg: var(--admin-brand);
+    --bs-pagination-active-border-color: var(--admin-brand);
+}
+.page-item.active .page-link {
+    background-color: var(--admin-brand);
+    border-color: var(--admin-brand);
+}
+
+/* ---------- Buttons ---------- */
+#app .btn:not(.rounded-pill, .rounded-circle),
+.side-drawer .btn:not(.rounded-pill, .rounded-circle),
+.modal .btn:not(.rounded-pill, .rounded-circle) {
+    --bs-btn-border-radius: 9px;
+}
+.btn-primary {
+    --bs-btn-bg: var(--admin-brand);
+    --bs-btn-border-color: var(--admin-brand);
+    --bs-btn-hover-bg: var(--admin-ink);
+    --bs-btn-hover-border-color: var(--admin-ink);
+    --bs-btn-active-bg: var(--admin-ink);
+    --bs-btn-active-border-color: var(--admin-ink);
+    --bs-btn-disabled-bg: var(--admin-brand);
+    --bs-btn-disabled-border-color: var(--admin-brand);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--admin-brand);
+    --bs-btn-border-color: var(--admin-brand);
+    --bs-btn-hover-bg: var(--admin-brand);
+    --bs-btn-hover-border-color: var(--admin-brand);
+    --bs-btn-active-bg: var(--admin-brand);
+}
+
+/* ---------- Forms ---------- */
+.form-control:not(.is-invalid, .parsley-error),
+.form-select:not(.is-invalid, .parsley-error) {
+    border-color: #cbd6e3;
+}
+.form-control:not(.is-invalid, .parsley-error):focus,
+.form-select:not(.is-invalid, .parsley-error):focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bs-primary) 18%, transparent);
+}
+#main-content label,
+.side-drawer label,
+.modal .form-label {
+    color: var(--admin-text);
+}
+
+/* ---------- Tabs ---------- */
+#main-content .nav-tabs {
+    border-bottom-color: var(--admin-line);
+}
+#main-content .nav-tabs .nav-link {
+    color: var(--admin-text);
+    font-weight: 600;
+}
+#main-content .nav-tabs .nav-link.active {
+    color: var(--admin-brand);
+}
+
+/* ---------- Side panels and pop-ups ---------- */
+.side-drawer-header,
+.modal.modal-drawer .modal-header {
+    background-color: var(--admin-ink);
+    border-bottom: 0;
+}
+.side-drawer-title,
+.modal.modal-drawer .modal-title {
+    color: #fff;
+    font-size: 20px;
+}
+.side-drawer-subtitle {
+    color: var(--admin-side-text);
+}
+.side-drawer-close,
+.modal.modal-drawer .modal-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    opacity: .85;
+}
+.modal:not(.modal-drawer) .modal-content {
+    border: 0;
+    border-radius: 14px;
+}
+.modal:not(.modal-drawer) .modal-title {
+    color: var(--admin-ink);
+    font-weight: 700;
+}
+
+@media (max-width: 575.98px) {
+    .page-heading .page-title :is(h1, h2, h3, h4, h5),
+    #main-content .page-header .page-title {
+        font-size: 23px;
+    }
+}
+
+/* ---------- Table toolbar icons ---------- */
+.bootstrap-table .fixed-table-toolbar .columns .btn-secondary,
+.bootstrap-table .fixed-table-toolbar .columns .btn-secondary i {
+    color: var(--admin-brand) !important;
+}
+.bootstrap-table .fixed-table-toolbar .columns .btn-secondary:is(:hover, .show),
+.bootstrap-table .fixed-table-toolbar .columns .btn-secondary:is(:hover, .show) i {
+    color: #fff !important;
+}
+
+/* ---------- Open menu: a dot per page, solid pill for the current one ---------- */
+#sidebar .menu .submenu {
+    margin: 4px 0 0;
+    padding: 0 0 6px !important;
+}
+#sidebar .menu .submenu .submenu-item {
+    margin-bottom: 2px;
+    border: 0 !important;
+}
+#sidebar .menu .submenu .submenu-item::before {
+    left: auto;
+    inset-inline-start: 21px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #6f88a8;
+    transition: background-color .15s ease;
+}
+#sidebar .menu .submenu .submenu-item > a {
+    margin: 0 !important;
+    padding-block: .6rem !important;
+    padding-inline: 49px 14px !important;
+    border-radius: 10px;
+    letter-spacing: 0;
+    font-size: .85rem;
+    font-weight: 500;
+    transition: background-color .15s ease, color .15s ease;
+}
+#sidebar .menu .submenu .submenu-item > a:hover {
+    background-color: rgba(255, 255, 255, .07);
+}
+#sidebar .menu .submenu .submenu-item:hover::before,
+#sidebar .menu .submenu .submenu-item.active::before {
+    background-color: #fff;
+}
+#sidebar .menu .submenu .submenu-item.active > a {
+    background-color: var(--admin-brand) !important;
+    color: #fff !important;
+    font-weight: 700;
+}
+
+/* ---------- Settings hub ---------- */
+.st-settings .st-head {
+    position: relative;
+    margin-top: -16px;
+    padding: 28px 0;
+}
+#main-content .page-heading:not(:has(.page-title)):has(+ .st-settings),
+#main-content .page-heading:not(:has(.page-title)):has(+ * .st-head) {
+    margin: 0;
+}
+.st-settings .st-head::before {
+    content: "";
+    position: absolute;
+    inset: 0 -100vmax;
+    z-index: -1;
+    background-color: var(--admin-brand);
+}
+.st-settings .st-head .st-title { color: #fff; font-size: 28px; }
+.st-settings .st-head .st-eyebrow,
+.st-settings .st-head .st-sub { color: #dbe8f8; }
+.st-settings .st-head .st-eyebrow { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.st-settings .st-heading-left h2,
+.st-settings .st-card h3 { color: var(--admin-ink); }
+.st-settings .st-card p,
+.st-settings .st-heading-left p,
+.st-settings .st-count { color: var(--admin-muted); }
+.st-settings .st-card p { font-size: 13px; }
+.st-settings .st-card { border-color: var(--admin-line); }
+.st-settings .st-card:hover { transform: none; box-shadow: none; background-color: var(--admin-tint); }
+.st-settings .st-icon { color: #fff; background: var(--admin-brand); }
+
+/* ---------- Payment gateways: title sits inside the form ---------- */
+.pg-page .pg-header {
+    position: relative;
+    margin: -16px 0 24px;
+    padding: 28px 0;
+}
+.pg-page .pg-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 -100vmax;
+    z-index: -1;
+    background-color: var(--admin-brand);
+}
+#main-content .page-heading:not(:has(.page-title)):has(+ .pg-page) {
+    margin: 0;
+}
+.pg-page .pg-header h4 {
+    color: #fff;
+    font-size: 28px;
+    line-height: 1.25;
+}
+.pg-page .pg-header p {
+    color: #dbe8f8 !important;
+}
+
+/* ---------- Chat: its own panels are the frame ---------- */
+#main-content .admin-chat-ui > .card {
+    border: 0;
+}
+.admin-chat-empty-title {
+    color: var(--admin-brand);
+}
+
+/* ---------- Readable small text, badges and warning buttons ---------- */
+:root {
+    --ec-text-subtle: #667488;
+}
+.underline-tabs .nav-link .tab-count {
+    color: var(--admin-muted);
+}
+.ec-dropzone-or,
+.select2-container--default .select2-selection__placeholder {
+    color: var(--admin-muted) !important;
+}
+#main-content .badge.bg-info {
+    background-color: #0b7285 !important;
+    color: #fff !important;
+}
+#main-content .badge.bg-warning {
+    background-color: #ffe3a3 !important;
+    color: #6b4700 !important;
+}
+#main-content .badge.text-info {
+    color: #0b7285 !important;
+}
+.btn-warning {
+    --bs-btn-bg: #ffc94d;
+    --bs-btn-border-color: #ffc94d;
+    --bs-btn-color: #3d2900;
+    --bs-btn-hover-bg: #f5b82e;
+    --bs-btn-hover-border-color: #f5b82e;
+    --bs-btn-hover-color: #3d2900;
+}
+.btn-outline-warning {
+    --bs-btn-color: #8a5a00;
+    --bs-btn-border-color: #c98a12;
+    --bs-btn-hover-bg: #ffc94d;
+    --bs-btn-hover-border-color: #ffc94d;
+    --bs-btn-hover-color: #3d2900;
+    --bs-btn-active-bg: #ffc94d;
+    --bs-btn-active-color: #3d2900;
+}
+#main-content .chat-main-card {
+    border: 0;
+}
+
+/* ---------- Info colour: brand tint instead of bright cyan ---------- */
+#main-content .card-header.bg-info {
+    background-color: var(--admin-tint) !important;
+    color: var(--admin-ink) !important;
+}
+#main-content .card-header.bg-info * {
+    color: var(--admin-ink) !important;
+}
+#main-content .bg-info:not(.card-header, .badge) {
+    background-color: #0b7285 !important;
+}
+#main-content .text-info {
+    color: #0b7285 !important;
+}
+.btn-info {
+    --bs-btn-bg: #0b7285;
+    --bs-btn-border-color: #0b7285;
+    --bs-btn-color: #fff;
+    --bs-btn-hover-bg: var(--admin-ink);
+    --bs-btn-hover-border-color: var(--admin-ink);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--admin-ink);
+    --bs-btn-active-color: #fff;
+}
+
+/* ---------- Rows-per-page picker ---------- */
+.fixed-table-pagination .page-list .btn-secondary {
+    --bs-btn-bg: var(--admin-tint);
+    --bs-btn-border-color: var(--admin-line);
+    --bs-btn-color: var(--admin-brand);
+    --bs-btn-hover-bg: var(--admin-brand);
+    --bs-btn-hover-border-color: var(--admin-brand);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--admin-brand);
+    --bs-btn-active-color: #fff;
+}
+.fixed-table-pagination .page-list .btn-secondary,
+.fixed-table-pagination .page-list .btn-secondary .page-size {
+    color: var(--admin-brand) !important;
+}
+.fixed-table-pagination .page-list .btn-secondary:is(:hover, .show),
+.fixed-table-pagination .page-list .btn-secondary:is(:hover, .show) .page-size {
+    color: #fff !important;
+}
+.btn-warning,
+.btn-warning > span {
+    color: #3d2900 !important;
+}
+
+/* ---------- Phones: module stats and menu wrap instead of running off ---------- */
+@media (max-width: 575.98px) {
+    .module-card .card-body .d-flex.align-items-center.gap-3 {
+        flex-wrap: wrap;
+    }
+}
+
+/* ---------- Main menu icons: solid, a step brighter than the line set ---------- */
+#sidebar .menu .sidebar-link > i {
+    color: #8fb8ea;
+}
+#sidebar .menu .sidebar-item.active:not(.has-sub) > .sidebar-link > i,
+#sidebar .menu .sidebar-item.has-sub:has(.submenu.active) > .sidebar-link > i,
+#sidebar .menu .sidebar-item.submenu-open > .sidebar-link > i,
+#sidebar .menu .sidebar-link:hover > i {
+    color: #fff;
+}
+
+/* ---------- Top bar menus: profile and language ---------- */
+header .navbar .dropdown-menu {
+    margin-top: 12px !important;
+    padding: 8px;
+    border: 1px solid var(--admin-line);
+    border-radius: 14px;
+    box-shadow: 0 16px 36px -10px rgba(11, 37, 69, .28);
+}
+header .topbarUserDropdown {
+    width: 264px;
+    overflow: hidden;
+}
+header .user-menu-head {
+    display: flex;
+    flex-direction: column;
+    margin: -8px -8px 8px;
+    padding: 16px 20px;
+    background-color: var(--admin-ink);
+}
+header .user-menu-name {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+header .user-menu-email {
+    color: var(--admin-side-text);
+    font-size: 13.5px;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+header .navbar .dropdown-item {
+    border-radius: 10px;
+    color: var(--admin-ink);
+    font-size: 15px;
+    font-weight: 600;
+}
+header .topbarUserDropdown .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+}
+header .topbarUserDropdown .dropdown-item > i {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    border-radius: 10px;
+    background-color: var(--admin-tint);
+    color: var(--admin-brand);
+    font-size: 19px;
+    line-height: 1;
+}
+header .navbar .dropdown-item:is(:hover, :focus) {
+    background-color: var(--admin-tint);
+    color: var(--admin-brand);
+}
+header .topbarUserDropdown .dropdown-item:is(:hover, :focus) > i {
+    background-color: var(--admin-brand);
+    color: #fff;
+}
+header .navbar .dropdown-item:focus-visible {
+    outline: 2px solid var(--admin-brand);
+    outline-offset: -2px;
+}
+header .user-menu-logout {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--admin-line);
+}
+header .user-menu-logout .dropdown-item {
+    color: #c22f30;
+}
+header .user-menu-logout .dropdown-item > i {
+    background-color: #fdecec;
+    color: #c22f30;
+}
+header .user-menu-logout .dropdown-item:is(:hover, :focus) {
+    background-color: #fdecec;
+    color: #a32324;
+}
+header .user-menu-logout .dropdown-item:is(:hover, :focus) > i {
+    background-color: #c22f30;
+}
+header .user-menu-email {
+    align-self: flex-start;
+}
+header .dropdown-btn {
+    width: auto;
+    max-width: none;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+header .navbar .dropdown:has(.dropdown-btn) {
+    flex-shrink: 0;
+}
+@media (max-width: 575.98px) {
+    header .navbar > .container-fluid > .col-6:first-child {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+    }
+    header .navbar > .container-fluid > .col-6:last-child {
+        flex: 0 0 auto;
+        width: auto;
+    }
+}
+
+/* ---------- Top bar buttons: language and profile as a matching pair ---------- */
+header .navbar .dropdown.me-3 {
+    margin-inline: 0 12px !important;
+}
+header .dropdown-btn,
+header #profileDropdown {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background-color: var(--admin-tint);
+    color: var(--admin-ink);
+    transition: background-color .15s ease, border-color .15s ease;
+}
+header .dropdown-btn {
+    gap: 9px;
+    padding: 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+}
+header #profileDropdown {
+    gap: 10px;
+    padding-inline: 5px 14px;
+}
+header .dropdown-btn img.flag {
+    width: 24px !important;
+    height: 24px !important;
+    margin: 0;
+    object-fit: cover;
+}
+header #profileDropdown .avatar {
+    margin: 0;
+}
+header #profileDropdown .avatar > * {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 9px !important;
+}
+header #profileDropdown .avatar-initial {
+    background-color: var(--admin-brand) !important;
+    font-size: 17px !important;
+    font-weight: 700;
+}
+header #profileDropdown .text {
+    margin: 0 !important;
+}
+header #profileDropdown .user-dropdown-name {
+    color: var(--admin-ink);
+    font-size: 15px;
+    font-weight: 700;
+}
+/* One chevron style for both; it flips while the menu is open */
+header .dropdown-btn .arrow {
+    display: none;
+}
+header .dropdown-btn::after,
+header #profileDropdown::after {
+    content: "";
+    display: block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin: -4px 2px 0;
+    border: solid var(--admin-brand);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    transition: transform .15s ease;
+}
+header .user-dropdown.show .dropdown-btn::after,
+header #profileDropdown.show::after {
+    margin-top: 4px;
+    transform: rotate(225deg);
+}
+header .user-dropdown:hover .dropdown-btn,
+header .user-dropdown.show .dropdown-btn,
+header #profileDropdown:is(:hover, .show) {
+    border-color: var(--admin-brand);
+}
+header .dropdown-btn:focus-visible,
+header .user-dropdown:focus-visible {
+    outline: 2px solid var(--admin-brand);
+    outline-offset: 2px;
+    border-radius: 12px;
+}
+@media (max-width: 575.98px) {
+    header .navbar .dropdown.me-3 {
+        margin-inline-end: 8px !important;
+    }
+    header .dropdown-btn {
+        padding: 0 10px;
+        gap: 7px;
+    }
+    header #profileDropdown {
+        padding-inline-end: 10px;
+        gap: 8px;
+    }
+    header #profileDropdown .user-dropdown-name {
+        max-width: 76px !important;
+    }
+}

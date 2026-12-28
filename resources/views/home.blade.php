@@ -2,6 +2,9 @@
 @section('title')
     {{ __('Home') }}
 @endsection
+@section('css')
+    <link rel="stylesheet" href="{{ \App\Support\AppUrl::asset('assets/css/pages/dashboard.css') }}">
+@endsection
 @section('content')
 
 <div class="dash-wrap">
@@ -64,8 +67,8 @@
                     <div>
                         <div class="dash-card-title mb-2" style="font-size:18px;">{{ __('Revenue') }}</div>
                         <div class="revenue-legend">
-                            <span><span class="legend-dot" style="background:#1cb8c4;"></span>{{ __('Subscription') }}</span>
-                            <span><span class="legend-dot" style="background:#f97362;"></span>{{ __('Feature Ads') }}</span>
+                            <span><span class="legend-dot" style="background:#0c7be8;"></span>{{ __('Subscription') }}</span>
+                            <span><span class="legend-dot" style="background:#eb6834;"></span>{{ __('Feature Ads') }}</span>
                         </div>
                     </div>
                     <select class="revenue-select" id="revenue_range">
@@ -557,7 +560,7 @@ function dashMvLocationFormatter(value, row) {
             { name: subLabel,  data: revenueData.year.subscription },
             { name: featLabel, data: revenueData.year.feature }
         ],
-        colors: ['#1cb8c4', '#f97362'],
+        colors: ['#0c7be8', '#eb6834'],
         plotOptions: {
             bar: {
                 columnWidth: '35%',
@@ -634,7 +637,7 @@ function dashMvLocationFormatter(value, row) {
         labels: labels,
         colors: colors,
         dataLabels: { enabled: false },
-        legend: { position: 'bottom', horizontalAlign: 'center', fontSize: '14px', height: 96,
+        legend: { position: 'bottom', horizontalAlign: 'center', fontSize: '14px', height: 132,
             markers: { width: 10, height: 10, radius: 12 },
             formatter: (seriesName) => {
                 const s = String(seriesName || '');
@@ -707,25 +710,25 @@ function dashMvLocationFormatter(value, row) {
     };
 
     mountDonut('#ads_stats_chart', @json($ads_stats_labels), @json($ads_stats_data),
-        ['#4f86f7', '#22c55e', '#3b82f6', '#fb923c', '#ef4444', '#9ca3af', '#f59e0b'], false, {
+        ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2'], false, {
             title: "{{ __('No Ads Data Available') }}",
             subtitle: "{{ __('Advertisement statistics will appear here once listings become active on the platform.') }}"
         });
 
     mountDonut('#ads_per_cat_chart', @json($ads_per_cat_labels), @json($ads_per_cat_data),
-        ['#4f86f7', '#22c55e', '#22c55e', '#fb923c', '#ec4899', '#9ca3af', '#a78bfa'], false, {
+        ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2'], false, {
             title: "{{ __('No Category Data Found') }}",
             subtitle: "{{ __('Category-wise advertisement insights will appear once ads are posted across categories.') }}"
         });
 
     mountDonut('#sold_per_cat_chart', @json($sold_per_cat_labels), @json($sold_per_cat_data),
-        ['#22c55e', '#4f86f7', '#3b82f6', '#fb923c', '#22c55e', '#ec4899', '#9ca3af'], false, {
+        ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2'], false, {
             title: "{{ __('No Sold Item Analytics Available') }}",
             subtitle: "{{ __('Sold item statistics will be displayed after completed transactions are recorded.') }}"
         });
 
     mountDonut('#customer_stats_chart', @json($customer_stats_labels), @json($customer_stats_data),
-        ['#22c55e', '#4f86f7'], true, {
+        ['#257de0', '#f47230'], true, {
             title: "{{ __('No Customer Statistics Available') }}",
             subtitle: "{{ __('Customer insights and engagement data will appear once platform activity is available.') }}"
         });

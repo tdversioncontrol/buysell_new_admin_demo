@@ -94,6 +94,9 @@
 <link rel="stylesheet" href="{{ \App\Support\AppUrl::asset('assets/css/leaflet.css') }}">
 <link rel="stylesheet" href="{{ \App\Support\AppUrl::asset('assets/css/map.css') }}">
 
+{{-- Admin theme: keep last so it sits on top of the styles above --}}
+<link rel="stylesheet" href="{{ \App\Support\AppUrl::asset('assets/css/admin-theme.css') }}">
+
 @php
     // Broken admin images fall back to the placeholder uploaded in Settings (placeholder_image).
     $placeholderImageUrl = \App\Services\CachingService::getSystemSettings('placeholder_image') ?: asset('assets/images/logo/placeholder.png');

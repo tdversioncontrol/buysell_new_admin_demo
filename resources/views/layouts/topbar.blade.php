@@ -91,14 +91,18 @@
                             </div>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end topbarUserDropdown"
-                            aria-labelledby="topbarUserDropdown">
+                            aria-labelledby="profileDropdown">
+                            <li class="user-menu-head">
+                                <span class="user-menu-name">{{ Auth::user()->name }}</span>
+                                <span class="user-menu-email" dir="ltr">{{ Auth::user()->email }}</span>
+                            </li>
                             <li><a class="dropdown-item" href="{{ route('change-password.index') }}"><i
-                                        class="icon-mid bi bi-gear me-2"></i>{{ __('Change Password') }}</a></li>
+                                        class="ph-fill ph-lock-key"></i>{{ __('Change Password') }}</a></li>
                             <li><a class="dropdown-item" href="{{ route('change-profile.index') }}"><i
-                                        class="icon-mid bi bi-person me-2"></i>{{ __('Change Profile') }}</a></li>
-                            <li><a class="dropdown-item" href="{{ route('logout') }} "
+                                        class="ph-fill ph-user"></i>{{ __('Change Profile') }}</a></li>
+                            <li class="user-menu-logout"><a class="dropdown-item" href="{{ route('logout') }} "
                                     onclick="event.preventDefault(); document.getElementById('logout-form').submit();"><i
-                                        class="icon-mid bi bi-box-arrow-left me-2"></i> {{ __('Logout') }}</a></li>
+                                        class="ph-bold ph-sign-out"></i>{{ __('Logout') }}</a></li>
                             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                 {{ csrf_field() }}
                             </form>
