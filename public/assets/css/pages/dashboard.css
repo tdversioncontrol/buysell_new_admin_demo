@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Main dashboard (home.blade.php) - page-specific styles only.
+   Colours, sidebar, tables etc. come from assets/css/admin-theme.css.
+   ========================================================================== */
+/* ---------- Brand band behind the welcome line and top cards ---------- */
+#main-content {
+    background: linear-gradient(var(--admin-brand) 0 162px, transparent 162px) no-repeat;
+}
+
+/* ---------- Page title ---------- */
+.dash-wrap .dash-welcome {
+    color: #fff;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -.015em;
+    margin-bottom: 24px;
+}
+
+/* ---------- Stat cards ---------- */
+.dash-wrap .stat-card {
+    height: 100%;
+    padding: 18px;
+    gap: 14px;
+    border: 1px solid var(--admin-line);
+    border-radius: 14px;
+}
+.dash-wrap .stat-card .stat-icon,
+.dash-wrap .stat-card.side .stat-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    color: #fff;
+}
+/* Solid icon tiles */
+.dash-wrap .ic-bg-1 { background: var(--admin-brand); }
+.dash-wrap .ic-bg-2 { background: #6a4ce2; }
+.dash-wrap .ic-bg-3 { background: #0a8f9c; }
+.dash-wrap .ic-bg-4 { background: #dc3c3d; }
+.dash-wrap .ic-bg-5 { background: #12833c; }
+/* Side cards: each one washed in its own colour */
+.dash-wrap .ic-bg-side-1 { background: #3451d1; }
+.dash-wrap .ic-bg-side-2 { background: #d9571b; }
+.dash-wrap .ic-bg-side-3 { background: #d02d6b; }
+.dash-wrap .ic-bg-side-4 { background: #a86a00; }
+.dash-wrap .stat-card.side:has(.ic-bg-side-1) { background-color: #e9edfd; border-color: #d3dbfa; }
+.dash-wrap .stat-card.side:has(.ic-bg-side-2) { background-color: #fdeee5; border-color: #f9d9c6; }
+.dash-wrap .stat-card.side:has(.ic-bg-side-3) { background-color: #fdeaf1; border-color: #f8d0df; }
+.dash-wrap .stat-card.side:has(.ic-bg-side-4) { background-color: #fdf3dc; border-color: #f5e2b4; }
+.dash-wrap .stat-card.side .stat-side-label { color: var(--admin-text); }
+.dash-wrap .stat-card .stat-icon i.ph {
+    font-size: 28px;
+}
+.dash-wrap .stat-content {
+    gap: 2px;
+    min-width: 0;
+}
+.dash-wrap .stat-card .stat-label,
+.dash-wrap .stat-card .stat-side-label {
+    color: var(--admin-muted);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+.dash-wrap .stat-card .stat-value {
+    color: var(--admin-ink);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+.dash-wrap .stat-card-link {
+    transition: border-color .15s ease, background-color .15s ease;
+}
+.dash-wrap .stat-card-link:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--admin-brand);
+    background-color: var(--admin-tint);
+}
+.dash-wrap .stat-card.side.stat-card-link:hover {
+    border-color: var(--admin-ink);
+}
+.dash-wrap a:focus-visible,
+.dash-wrap .revenue-select:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 2px;
+}
+
+/* ---------- Panels ---------- */
+.dash-wrap .dash-card {
+    padding: 20px;
+    border-color: var(--admin-line);
+    border-radius: 14px;
+}
+.dash-wrap .dash-card-title {
+    color: var(--admin-ink);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+.dash-wrap .dash-title-bottom-line {
+    margin: 14px 0;
+    background: var(--admin-line);
+    border: 0;
+    opacity: 1;
+}
+.dash-wrap .dash-card-head {
+    margin-bottom: 0;
+}
+.dash-wrap .view-all-btn {
+    width: auto;
+    padding: 7px 14px;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background-color: var(--admin-tint);
+    color: var(--admin-brand);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    transition: border-color .15s ease, background-color .15s ease;
+}
+.dash-wrap .view-all-btn:hover {
+    background-color: var(--admin-brand);
+    color: #fff;
+}
+.dash-wrap .revenue-select {
+    border-color: var(--admin-line);
+    color: var(--admin-ink);
+}
+.dash-wrap .revenue-legend {
+    color: var(--admin-text);
+}
+.dash-wrap .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+/* ---------- Tables ---------- */
+.dash-wrap .bootstrap-table .fixed-table-container {
+    border: 0;
+}
+.dash-wrap .table > :not(caption) > * {
+    border-width: 0;
+}
+.dash-wrap .table > :not(caption) > * > * {
+    border-width: 0 0 1px;
+    border-color: var(--admin-line);
+}
+.dash-wrap .table > thead > tr > th {
+    background-color: var(--admin-ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 0;
+}
+/* Active sort arrow is dark by default; turn it white on the navy header */
+.dash-wrap .table > thead > tr > th .th-inner.asc,
+.dash-wrap .table > thead > tr > th .th-inner.desc {
+    filter: brightness(0) invert(1);
+}
+.dash-wrap .bootstrap-table .fixed-table-container .table thead th {
+    border-inline: 0;
+}
+.dash-wrap .table > thead > tr > th:first-child {
+    border-start-start-radius: 10px;
+    border-end-start-radius: 10px;
+}
+.dash-wrap .table > thead > tr > th:last-child {
+    border-start-end-radius: 10px;
+    border-end-end-radius: 10px;
+}
+.dash-wrap .table > tbody > tr > td {
+    padding: 11px 12px;
+    color: var(--admin-text);
+    font-size: 14.5px;
+    vertical-align: middle;
+}
+.dash-wrap .table > tbody > tr:last-child > td {
+    border-bottom: 0;
+}
+.dash-wrap .table-hover > tbody > tr:hover > td {
+    --bs-table-accent-bg: transparent;
+    background-color: var(--admin-tint);
+}
+/* Created date stays on one line */
+#dash_recent_ads_table > tbody > tr > td:nth-child(7) {
+    white-space: nowrap;
+}
+.dash-wrap .ad-name-text {
+    color: var(--admin-ink);
+    font-weight: 600;
+}
+.dash-wrap .ad-name-cell .ad-name-toggle {
+    color: var(--bs-primary);
+}
+.dash-wrap .thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--admin-canvas);
+}
+
+/* ---------- Recent chats ---------- */
+.dash-wrap .msg-row {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--admin-line);
+    transition: background-color .15s ease;
+}
+.dash-wrap .msg-row:last-child {
+    border-bottom: 0;
+}
+.dash-wrap .msg-row:hover {
+    background-color: var(--admin-tint);
+}
+.dash-wrap .msg-name {
+    color: var(--admin-ink);
+    font-size: 15px;
+    line-height: 1.4;
+}
+.dash-wrap .msg-text,
+.dash-wrap .msg-time {
+    color: var(--admin-muted);
+}
+.dash-wrap .msg-badge {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ---------- Donut charts: room for every legend entry ---------- */
+.dash-wrap #ads_stats_chart .apexcharts-legend,
+.dash-wrap #ads_per_cat_chart .apexcharts-legend,
+.dash-wrap #sold_per_cat_chart .apexcharts-legend,
+.dash-wrap #customer_stats_chart .apexcharts-legend {
+    height: 132px !important;
+    max-height: 132px !important;
+}
+.dash-wrap .chart-empty-img {
+    width: 150px;
+}
+.dash-wrap .chart-empty-title {
+    color: var(--admin-ink);
+    font-size: 16px;
+}
+
+@media (max-width: 575.98px) {
+    .dash-wrap .dash-welcome {
+        font-size: 25px;
+    }
+    .dash-wrap .dash-card,
+    .dash-wrap .stat-card {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dash-wrap * {
+        transition: none !important;
+    }
+}

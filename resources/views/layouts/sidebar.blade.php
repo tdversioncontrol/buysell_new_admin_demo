@@ -19,7 +19,7 @@
             <ul class="menu" id="sidebarMenu">
                 <li class="sidebar-item">
                     <a href="{{ url('home') }}" class='sidebar-link'>
-                        <i class="ph ph-house"></i>
+                        <i class="ph-fill ph-squares-four"></i>
                         <span class="menu-item">{{ __('Dashboard') }}</span>
                     </a>
                 </li>
@@ -30,7 +30,7 @@
                     'banner-ad-list', 'banner-ad-create', 'banner-ad-update', 'banner-ad-delete'])
                     <li class="sidebar-item has-sub">
                         <a href="#" class='sidebar-link'>
-                            <i class="ph ph-cards"></i>
+                            <i class="ph-fill ph-megaphone"></i>
                             <span class="menu-item">{{ __('Ads Listing') }}</span>
                         </a>
                         <ul class="submenu" style="padding-inline-start: 0rem">
@@ -66,7 +66,7 @@
                     'banner-ad-list', 'banner-ad-create', 'banner-ad-update', 'banner-ad-delete'])
                     <li class="sidebar-item has-sub">
                         <a href="#" class='sidebar-link'>
-                            <i class="ph ph-layout"></i>
+                            <i class="ph-fill ph-images"></i>
                             <span class="menu-item">{{ __('Content Management') }}</span>
                         </a>
                         <ul class="submenu" style="padding-inline-start: 0rem">
@@ -106,7 +106,7 @@
                 @canany(['admin-chat-manage', 'chat-template-list', 'chat-template-create', 'chat-template-update', 'chat-template-delete'])
                     <li class="sidebar-item has-sub">
                         <a href="#" class='sidebar-link'>
-                            <i class="ph ph-chats-circle"></i>
+                            <i class="ph-fill ph-chats-teardrop"></i>
                             <span class="menu-item">{{ __('Chat Management') }}</span>
                         </a>
                         <ul class="submenu" style="padding-inline-start: 0rem">
@@ -131,7 +131,7 @@
                     'payment-transactions-list'])
                     <li class="sidebar-item has-sub">
                         <a href="#" class='sidebar-link'>
-                            <i class="ph ph-credit-card"></i>
+                            <i class="ph-fill ph-package"></i>
                             <span class="menu-item">{{ __('Package Management') }}</span>
                         </a>    
                         <ul class="submenu" style="padding-inline-start: 0rem">
@@ -173,7 +173,7 @@
                     'seller-review-update', 'seller-review-delete'])
                     <li class="sidebar-item has-sub">
                         <a href="#" class='sidebar-link'>
-                            <i class="ph ph-user-focus"></i>
+                            <i class="ph-fill ph-storefront"></i>
                             <span class="menu-item">{{ __('Seller Management') }}</span>
                         </a>
                         <ul class="submenu" style="padding-inline-start: 0rem">
@@ -206,7 +206,7 @@
                     'faq-create', 'faq-list', 'faq-update',  'faq-delete'])
                     <li class="sidebar-item has-sub">
                         <a href="#" class='sidebar-link'>
-                            <i class="ph ph-article"></i>
+                            <i class="ph-fill ph-newspaper"></i>
                             <span class="menu-item">{{ __('Forms & Blogs') }}</span>
                         </a>
                         <ul class="submenu" style="padding-inline-start: 0rem">
@@ -234,7 +234,7 @@
                     'user-queries-list'])
                     <li class="sidebar-item has-sub">
                         <a href="#" class='sidebar-link'>
-                            <i class="ph ph-users-three"></i>
+                            <i class="ph-fill ph-users"></i>
                             <span class="menu-item">{{ __('Customers & Roles') }}</span>
                         </a>
                         <ul class="submenu" style="padding-inline-start: 0rem">
@@ -266,7 +266,7 @@
                     'state-delete', 'city-list', 'city-create', 'city-update', 'city-delete','area-create', 'area-list', 'area-update', 'area-delete'])
                     <li class="sidebar-item has-sub">
                         <a href="#" class='sidebar-link'>
-                            <i class="ph ph-globe-hemisphere-east"></i>
+                            <i class="ph-fill ph-map-pin"></i>
                             <span class="menu-item">{{ __('Location') }}</span>
                         </a>
                         <ul class="submenu" style="padding-inline-start: 0rem">
@@ -301,7 +301,7 @@
                 @canany(['report-reason-list', 'report-reason-create', 'report-reason-update', 'report-reason-delete', 'user-reports-list'])
                     <li class="sidebar-item has-sub">
                         <a href="#" class='sidebar-link'>
-                            <i class="ph ph-flag"></i>
+                            <i class="ph-fill ph-chart-bar"></i>
                             <span class="menu-item">{{ __('Reports') }}</span>
                         </a>
                         <ul class="submenu" style="padding-inline-start: 0rem">
@@ -321,7 +321,7 @@
                 @canany(['notification-list', 'notification-create', 'notification-update', 'notification-delete'])
                     <li class="sidebar-item">
                         <a href="{{ url('notification') }}" class='sidebar-link'>
-                            <i class="ph ph-bell"></i>
+                            <i class="ph-fill ph-bell-ringing"></i>
                             <span class="menu-item">{{ __('Notification') }}</span>
                         </a>
                     </li>
@@ -333,7 +333,7 @@
                 @can('settings-update')
                     <li class="sidebar-item">
                         <a href="{{ route('settings.index') }}" class='sidebar-link'>
-                            <i class="ph ph-gear"></i>
+                            <i class="ph-fill ph-gear-six"></i>
                             <span class="menu-item">{{ __('Settings') }}</span>
                         </a>
                     </li>
@@ -342,7 +342,7 @@
                     @if (\Illuminate\Support\Facades\Auth::user()->hasRole('Super Admin'))
                         <li class="sidebar-item">
                             <a href="{{ route('system-update.index') }}" class='sidebar-link'>
-                                <i class="ph ph-gear-fine"></i>
+                                <i class="ph-fill ph-cloud-arrow-down"></i>
                                 <span class="menu-item">{{ __('System Update') }}</span>
                             </a>
                         </li>
