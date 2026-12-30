@@ -12,17 +12,17 @@
             <div class="col-12 col-md-6 text-end mt-2 mt-md-0">
                 <div class="d-flex flex-wrap gap-2 justify-content-end">
                     @can('custom-field-create')
-                        <a data-side-drawer href="{{ route('custom-fields.create', ['id' => 0]) }}" class="btn btn-primary mb-0"
+                        <a data-side-drawer href="{{ route('admin.listing-fields.create', ['id' => 0]) }}" class="btn btn-primary mb-0"
                             data-drawer-title="{{ __('Add Custom Field') }}" data-drawer-subtitle="{{ __('Update configuration and save your changes.') }}">
                             <span class="d-none d-sm-inline">+ {{__("Create Custom Field")}}</span>
                             <span class="d-sm-none">+ {{__("Create")}}</span>
                         </a>
-                        <a href="{{ route('custom-fields.bulk-upload') }}" class="btn btn-success mb-0">
+                        <a href="{{ route('admin.listing-fields.import') }}" class="btn btn-success mb-0">
                             <i class="fas fa-upload"></i> <span class="d-none d-sm-inline">{{__("Bulk Upload")}}</span><span class="d-sm-none">{{__("Upload")}}</span>
                         </a>
                     @endcan
                     @can('custom-field-update')
-                        <a href="{{ route('custom-fields.bulk-update') }}" class="btn btn-warning mb-0">
+                        <a href="{{ route('admin.listing-fields.bulk-edit') }}" class="btn btn-warning mb-0">
                             <i class="fas fa-edit"></i> <span class="d-none d-sm-inline">{{__("Bulk Update")}}</span><span class="d-sm-none">{{__("Update")}}</span>
                         </a>
                     @endcan
@@ -96,7 +96,7 @@
                         @endphp
                         <x-data-table
                             id="table_list"
-                            :url="route('custom-fields.show',1)"
+                            :url="route('admin.listing-fields.show',1)"
                             toolbar-id="filters"
                             filter-control-container="#custom-field-filter-controls"
                             click-to-select

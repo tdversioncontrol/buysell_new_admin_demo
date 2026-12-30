@@ -10,19 +10,19 @@ class ClearImageCache extends Command
     protected $signature = 'image-cache:clear {--days= : Only delete cache files older than N days}';
     protected $description = 'Clear cached resized image variants';
 
-    const CACHE_DIR = 'image-cache';
+    const CACHE_FOLDER = 'image-cache';
 
     public function handle()
     {
         $disk = Storage::disk('public');
         $days = $this->option('days');
 
-        if (!$disk->exists(self::CACHE_DIR)) {
+        if (!$disk->exists(self::CACHE_FOLDER)) {
             $this->info('No image cache found.');
             return;
         }
 
-        $files = $disk->files(self::CACHE_DIR);
+        $files = $disk->files(self::CACHE_FOLDER);
         $deleted = 0;
 
         foreach ($files as $file) {

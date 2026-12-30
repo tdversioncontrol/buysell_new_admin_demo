@@ -11,7 +11,7 @@
             <h3 class="page-title">
                 {{__('Show Role')}}
             </h3>
-            <a class="btn btn-primary mb-2" href="{{ route('roles.index') }}">{{__('Back')}}</a>
+            <a class="btn btn-primary mb-2" href="{{ route('admin.staff-roles.index') }}">{{__('Back')}}</a>
         </div>
         <div class="row grid-margin">
             <div class="col-lg-12">

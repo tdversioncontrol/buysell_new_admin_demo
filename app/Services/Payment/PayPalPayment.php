@@ -57,9 +57,9 @@ class PayPalPayment implements PaymentInterface
         $amount = $this->minimumAmountValidation($this->currencyCode, $amount);
         $accessToken = $this->generateAccessToken();
         if ($customMetaData['platform_type'] == 'app') {
-            $callbackUrl = route('paypal.success');
+            $callbackUrl = route('payments.paypal.return');
         } else {
-            $callbackUrl = route('paypal.success.web');
+            $callbackUrl = route('payments.paypal.return.web');
         }
         $metaData = 't' . '-' . $customMetaData['payment_transaction_id'] . '-' . 'p' . '-' . $customMetaData['package_id'];
         $response = $this->http->post('/v2/checkout/orders', [

@@ -13,9 +13,9 @@
                     the tree loads straight away). Already-popular categories are checked + disabled and
                     have no name, so they aren't sent. Selections in every loaded module are saved together.
                 --}}
-                <form method="POST" action="{{ route('home-screen-section.popular-categories.store') }}" id="pc-create-form"
+                <form method="POST" action="{{ route('admin.home-layout.popular-categories.store') }}" id="pc-create-form"
                       class="create-form pc-create-form" data-pre-submit-function="pcValidateForm"
-                      data-lookup-url="{{ route('lookup.categories') }}" data-popular-ids="{{ json_encode($popularIds) }}">
+                      data-lookup-url="{{ route('admin.options.categories') }}" data-popular-ids="{{ json_encode($popularIds) }}">
                     @csrf
                     <p class="text-muted mb-3">{{ __('Select the categories and subcategories that should appear in Popular Categories.') }}</p>
 
@@ -59,7 +59,7 @@
 
                     <div class="form-actions d-flex justify-content-end align-items-center gap-2 mt-4">
                         <span class="pc-selected-total text-muted me-auto"></span>
-                        <a href="{{ route('home-screen-section.popular-categories.index') }}" class="btn btn-light border pc-cancel-btn">{{ __('Cancel') }}</a>
+                        <a href="{{ route('admin.home-layout.popular-categories.index') }}" class="btn btn-light border pc-cancel-btn">{{ __('Cancel') }}</a>
                         <button type="submit" class="btn btn-primary">{{ __('Save') }}</button>
                     </div>
                 </form>

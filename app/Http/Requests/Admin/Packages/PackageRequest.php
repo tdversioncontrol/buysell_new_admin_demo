@@ -10,7 +10,7 @@ use Illuminate\Validation\Rule;
 
 /**
  * Shared create / edit validation for the Ad and Featured package forms
- * (Packages\AdPackageController, Packages\FeaturedPackageController).
+ * (Packages\ListingPlanController, Packages\PromotionPlanController).
  *
  * Store validates every field. Update only validates what the edit form can change —
  * name, iOS product ID, icon and key points; module, type, prices, duration, limits and
@@ -20,16 +20,16 @@ use Illuminate\Validation\Rule;
 abstract class PackageRequest extends AdminJsonRequest
 {
     /** Package `type` column value. */
-    public const TYPE = '';
+    public const PACKAGE_KIND = '';
 
     /** Prefix of this type's permissions, e.g. "advertisement-listing-package". */
-    public const PERMISSION_PREFIX = '';
+    public const ABILITY_PREFIX = '';
 
-    protected const DEFAULT_LANGUAGE_ID = 1;
+    protected const BASE_LANGUAGE_ID = 1;
 
     public function authorize(): bool
     {
-        return (bool) $this->user()?->can(static::PERMISSION_PREFIX.($this->isUpdate() ? '-update' : '-create'));
+        return (bool) $this->user()?->can(static::ABILITY_PREFIX.($this->isUpdate() ? '-update' : '-create'));
     }
 
     public function isUpdate(): bool
@@ -41,7 +41,7 @@ abstract class PackageRequest extends AdminJsonRequest
     {
         $rules = [
             'name' => 'required|array',
-            'name.'.self::DEFAULT_LANGUAGE_ID => 'required|string|max:255',
+            'name.'.self::BASE_LANGUAGE_ID => 'required|string|max:255',
             'name.*' => 'nullable|string|max:255',
             'ios_product_id' => 'nullable|string|max:255',
             'icon' => ($this->isUpdate() ? 'nullable' : 'required').'|mimes:jpeg,jpg,png|max:7168',
@@ -71,7 +71,7 @@ abstract class PackageRequest extends AdminJsonRequest
     public function attributes(): array
     {
         $attributes = [
-            'name.'.self::DEFAULT_LANGUAGE_ID => __('Package Name'),
+            'name.'.self::BASE_LANGUAGE_ID => __('Package Name'),
             'module_id' => __('Module'),
             'discount_in_percentage' => __('Discount'),
             'duration' => __('Duration (Days)'),
@@ -91,7 +91,7 @@ abstract class PackageRequest extends AdminJsonRequest
      */
     protected function moduleRule(): array
     {
-        $allowedIds = PackageModules::allowedFor(static::TYPE)->pluck('id')->all();
+        $allowedIds = PackageModules::allowedFor(static::PACKAGE_KIND)->pluck('id')->all();
 
         return Module::active()->count() > 1
             ? ['required', 'integer', Rule::in($allowedIds)]

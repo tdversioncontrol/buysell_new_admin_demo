@@ -19,7 +19,7 @@
     <section class="section">
         <div class="card">
 
-            <form class="create-form" action="{{ route('system-update.index') }}" method="POST" enctype="multipart/form-data" data-success-function="successFunction">
+            <form class="create-form" action="{{ route('admin.app-update.index') }}" method="POST" enctype="multipart/form-data" data-success-function="successFunction">
                 {{ csrf_field() }}
                 <div class="card-body">
                     <div class="row mt-1">

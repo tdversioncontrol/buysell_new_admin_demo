@@ -17,7 +17,7 @@
 
 @section('content')
     <section class="section">
-        <form class="create-form-without-reset" action="{{ route('settings.store') }}" method="post" enctype="multipart/form-data">
+        <form class="create-form-without-reset" action="{{ route('admin.preferences.save') }}" method="post" enctype="multipart/form-data">
             @csrf
             <div class="row d-flex mb-3">
 

@@ -2,7 +2,7 @@
     Shared list page for one package type. Extended by:
       - packages/ad/index.blade.php       (Ad Packages, routes ad-packages.*)
       - packages/featured/index.blade.php (Featured Packages, routes featured-packages.*)
-    Data from Packages\AdPackageController / FeaturedPackageController ::index(): $routePrefix, $permissionPrefix,
+    Data from Packages\ListingPlanController / PromotionPlanController ::index(): $routePrefix, $permissionPrefix,
     $supportsCategoryScope, $modules, $canCreateForAnyModule.
     Extending view passes: $title, $createLabel, $exportName, $showVideoColumn.
 --}}
@@ -192,7 +192,7 @@ $('#confirmDiscontinueBtn').on('click', function () {
                     @endphp
                     <x-data-table
                         id="subscribers_table"
-                        :url="route('package.users.show')"
+                        :url="route('admin.plan-purchases.list')"
                         :columns="$subCols"
                         table-name="subscribers"
                         :show-columns="false"

@@ -204,6 +204,6 @@
 </div>
 
 <div class="form-actions d-flex justify-content-end gap-2 mt-4">
-    <a href="{{ route('feature-section.index') }}" class="btn btn-light border fs-cancel-btn">{{ __('Cancel') }}</a>
+    <a href="{{ route('admin.spotlights.index') }}" class="btn btn-light border fs-cancel-btn">{{ __('Cancel') }}</a>
     <button type="submit" class="btn btn-primary">{{ $isEdit ? __('Save Changes') : __('Save Section') }}</button>
 </div>

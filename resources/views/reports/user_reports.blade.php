@@ -48,7 +48,7 @@
                                     </div>
                                     <x-data-table
                                         id="table_list"
-                                        :url="route('report-reasons.user-reports.show')"
+                                        :url="route('admin.member-reports.list')"
                                         toolbar-id="filters"
                                         click-to-select
                                         filter-control

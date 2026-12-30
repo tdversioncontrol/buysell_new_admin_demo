@@ -1,7 +1,7 @@
 <?php
 
 // Plugin-scoped signed-license system. Independent of the legacy app-wide
-// purchase-code flow in InstallerController/EnvSet (APPSECRET in .env).
+// purchase-code flow in SetupWizardController/EnvSet (APPSECRET in .env).
 return [
     // Validator public keys, keyed by key_id, base64 raw 32-byte Ed25519
     // keys — NOT PEM. Multiple entries let a key rotation ("v2") verify

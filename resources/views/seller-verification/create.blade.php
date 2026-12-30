@@ -16,7 +16,7 @@
 
 @section('content')
     <section class="section">
-        <form action="{{ route('seller-verification.store') }}" method="POST" id="verification-field-form" class="create-form" data-success-function="afterCustomFieldCreation" data-parsley-validate enctype="multipart/form-data">
+        <form action="{{ route('admin.seller-verifications.store') }}" method="POST" id="verification-field-form" class="create-form" data-success-function="afterCustomFieldCreation" data-parsley-validate enctype="multipart/form-data">
             @csrf
             <div class="row">
                 <div class="col-12">
@@ -135,7 +135,7 @@
 
         function afterCustomFieldCreation() {
             setTimeout(function () {
-                window.location.href = "{{route('seller-verification.verification-field')}}";
+                window.location.href = "{{route('admin.seller-verifications.fields.index')}}";
             }, 1000)
         }
     </script>

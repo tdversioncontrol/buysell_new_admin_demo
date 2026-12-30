@@ -34,7 +34,7 @@ class DpoPayment implements PaymentInterface
         // DPO uses same base for sandbox & live (mode is controlled by token)
         $this->baseUrl = 'https://secure.3gdirectpay.com';
 
-        $this->callbackUrl = route('dpo.webhook');
+        $this->callbackUrl = route('payments.dpo.webhook');
     }
 
     /** --------------------------------
@@ -51,8 +51,8 @@ class DpoPayment implements PaymentInterface
         
         // DPO RedirectURL: Where user goes after successful payment (web)
         $redirectUrl = ($customMetaData['platform_type'] == 'app')
-            ? route('dpo.success')
-            : route('dpo.success.web');
+            ? route('payments.dpo.return')
+            : route('payments.dpo.return.web');
         
         // DPO BackURL: Where user goes if payment is cancelled or fails (webhook/callback)
         // This is used as the callback URL

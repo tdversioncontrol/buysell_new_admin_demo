@@ -1,45 +1,45 @@
 <?php
 
-use App\Http\Controllers\AdminLookupController;
-use App\Http\Controllers\AdminChatController;
-use App\Http\Controllers\BannerAdController;
-use App\Http\Controllers\BlogController;
-use App\Http\Controllers\BlogCategoryController;
-use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\OptionLookupController;
+use App\Http\Controllers\ConversationController;
+use App\Http\Controllers\PromoBannerController;
+use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\ArticleCategoryController;
+use App\Http\Controllers\ListingCategoryController;
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\CurrencyController;
-use App\Http\Controllers\CustomersController;
-use App\Http\Controllers\ChatTemplateController;
-use App\Http\Controllers\CustomFieldController;
-use App\Http\Controllers\FaqController;
-use App\Http\Controllers\FeatureSectionController;
-use App\Http\Controllers\GeminiAIController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\HomeScreenSectionController;
-use App\Http\Controllers\ImageResizeController;
-use App\Http\Controllers\InstallerController;
-use App\Http\Controllers\ItemController;
-use App\Http\Controllers\LanguageController;
-use App\Http\Controllers\LicenseController;
-use App\Http\Controllers\LicenseRenewalController;
-use App\Http\Controllers\ModuleController;
-use App\Http\Controllers\NotificationController;
-use App\Http\Controllers\PackageController;
-use App\Http\Controllers\Packages\AdPackageController;
-use App\Http\Controllers\Packages\FeaturedPackageController;
-use App\Http\Controllers\PlaceController;
-use App\Http\Controllers\PluginManagerController;
-use App\Http\Controllers\ReportReasonController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\SellerController;
-use App\Http\Controllers\SeoSettingController;
-use App\Http\Controllers\SettingController;
-use App\Http\Controllers\SliderController;
-use App\Http\Controllers\StaffController;
-use App\Http\Controllers\SystemUpdateController;
-use App\Http\Controllers\TipController;
-use App\Http\Controllers\UserVerificationController;
-use App\Http\Controllers\WebhookController;
+use App\Http\Controllers\CurrencySetupController;
+use App\Http\Controllers\MemberController;
+use App\Http\Controllers\QuickReplyController;
+use App\Http\Controllers\ListingFieldController;
+use App\Http\Controllers\HelpTopicController;
+use App\Http\Controllers\SpotlightController;
+use App\Http\Controllers\ContentAssistantController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeLayoutController;
+use App\Http\Controllers\MediaResizeController;
+use App\Http\Controllers\SetupWizardController;
+use App\Http\Controllers\ListingController;
+use App\Http\Controllers\LocalizationController;
+use App\Http\Controllers\LicenseKeyController;
+use App\Http\Controllers\LicenseExtensionController;
+use App\Http\Controllers\MarketModuleController;
+use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\PlanController;
+use App\Http\Controllers\Packages\ListingPlanController;
+use App\Http\Controllers\Packages\PromotionPlanController;
+use App\Http\Controllers\GeoRegionController;
+use App\Http\Controllers\ExtensionManagerController;
+use App\Http\Controllers\AbuseReasonController;
+use App\Http\Controllers\StaffRoleController;
+use App\Http\Controllers\SellerReviewController;
+use App\Http\Controllers\SeoMetaController;
+use App\Http\Controllers\PlatformSettingController;
+use App\Http\Controllers\CarouselController;
+use App\Http\Controllers\TeamMemberController;
+use App\Http\Controllers\AppUpdateController;
+use App\Http\Controllers\SafetyTipController;
+use App\Http\Controllers\SellerVerificationController;
+use App\Http\Controllers\PaymentCallbackController;
 use App\Http\Middleware\SuperAdminOnly;
 use App\Http\Controllers\Auth\LoginController;
 use App\Models\Setting;
@@ -68,14 +68,14 @@ Auth::routes();
 
 // Renewal must remain available on the login screen so an expired installation
 // can pay and reactivate without first passing the license gate.
-Route::middleware('throttle:10,1')->prefix('license/renewal')->name('license.renewal.')->group(function () {
-    Route::get('plans', [LicenseRenewalController::class, 'plans'])->name('plans');
-    Route::post('order', [LicenseRenewalController::class, 'create'])->name('order');
-    Route::post('verify', [LicenseRenewalController::class, 'verify'])->name('verify');
+Route::middleware('throttle:10,1')->prefix('license/renewal')->name('admin.license.extend.')->group(function () {
+    Route::get('plans', [LicenseExtensionController::class, 'listPlans'])->name('plans');
+    Route::post('order', [LicenseExtensionController::class, 'createOrder'])->name('order');
+    Route::post('verify', [LicenseExtensionController::class, 'confirmPayment'])->name('verify');
 });
-Route::post('change-password/send-reset-otp', [HomeController::class, 'sendPasswordResetOtp'])->name('change-password.send-reset-otp');
-Route::post('change-password/verify-reset-otp', [HomeController::class, 'verifyPasswordResetOtp'])->name('change-password.verify-reset-otp');
-Route::post('change-password/update-with-otp', [HomeController::class, 'updatePasswordWithOtp'])->name('change-password.update-with-otp');
+Route::post('change-password/send-reset-otp', [DashboardController::class, 'issueResetCode'])->name('admin.account.reset.send-code');
+Route::post('change-password/verify-reset-otp', [DashboardController::class, 'confirmResetCode'])->name('admin.account.reset.verify-code');
+Route::post('change-password/update-with-otp', [DashboardController::class, 'resetPasswordWithCode'])->name('admin.account.reset.save');
 Route::get('forgot-password', [LoginController::class, 'showForgotPasswordForm'])->name('admin.forgot-password');
 
 Route::get('/', static function () {
@@ -104,7 +104,7 @@ Route::get('page/privacy-policy', function (Request $request) {
     $privacyPolicy = $translation->translated_value ?? $privacySetting->value;
 
     echo htmlspecialchars_decode($privacyPolicy);
-})->name('public.privacy-policy');
+})->name('pages.privacy-policy');
 
 Route::get('page/contact-us', function (Request $request) {
     $langId = $request->query('lang', 1);
@@ -117,7 +117,7 @@ Route::get('page/contact-us', function (Request $request) {
     $content = $translation->translated_value ?? $setting->value;
 
     echo htmlspecialchars_decode($content);
-})->name('public.contact-us');
+})->name('pages.contact-us');
 
 // Terms & Conditions
 Route::get('page/terms-conditions', function (Request $request) {
@@ -131,7 +131,7 @@ Route::get('page/terms-conditions', function (Request $request) {
     $content = $translation->translated_value ?? $setting->value;
 
     echo htmlspecialchars_decode($content);
-})->name('public.terms-conditions');
+})->name('pages.terms-conditions');
 
 // Refund Policy
 Route::get('page/refund-policy', function (Request $request) {
@@ -145,269 +145,269 @@ Route::get('page/refund-policy', function (Request $request) {
     $content = $translation->translated_value ?? $setting->value;
 
     echo htmlspecialchars_decode($content);
-})->name('public.refund-policy');
+})->name('pages.refund-policy');
 
 Route::group(['prefix' => 'webhook'], static function () {
-    Route::post('/stripe', [WebhookController::class, 'stripe']);
-    Route::post('/paystack', [WebhookController::class, 'paystack']);
-    Route::post('/razorpay', [WebhookController::class, 'razorpay']);
-    Route::post('/phonePe', [WebhookController::class, 'phonePe']);
-    Route::post('/flutterwave', [WebhookController::class, 'flutterwave']);
-    Route::post('/paypal', [WebhookController::class, 'paypal'])->name('paypal.webhook');
-    Route::post('/paytabs', [WebhookController::class, 'paytabs'])->name('paytabs.webhook');
-    Route::post('/dpo', [WebhookController::class, 'dpo'])->name('dpo.webhook');
+    Route::post('/stripe', [PaymentCallbackController::class, 'handleStripe']);
+    Route::post('/paystack', [PaymentCallbackController::class, 'handlePaystack']);
+    Route::post('/razorpay', [PaymentCallbackController::class, 'handleRazorpay']);
+    Route::post('/phonePe', [PaymentCallbackController::class, 'handlePhonepe']);
+    Route::post('/flutterwave', [PaymentCallbackController::class, 'handleFlutterwave']);
+    Route::post('/paypal', [PaymentCallbackController::class, 'handlePaypal'])->name('payments.paypal.webhook');
+    Route::post('/paytabs', [PaymentCallbackController::class, 'handlePaytabs'])->name('payments.paytabs.webhook');
+    Route::post('/dpo', [PaymentCallbackController::class, 'handleDpo'])->name('payments.dpo.webhook');
     // Generic — shared by every plugin gateway that supports a webhook.
-    Route::post('/plugin/{gateway}', [WebhookController::class, 'pluginWebhook'])->name('plugin.webhook');
+    Route::post('/plugin/{gateway}', [PaymentCallbackController::class, 'handlePlugin'])->name('payments.plugin.webhook');
 
 });
 
 /** Payment gateway callbacks */
 // DPO routes
-Route::match(['GET', 'POST'], 'response/dpo/success', [WebhookController::class, 'dpoSuccessCallback'])->name('dpo.success');
-Route::match(['GET', 'POST'], 'response/dpo/success/web', [WebhookController::class, 'dpoPaymentSuccess'])->name('dpo.success.web');
+Route::match(['GET', 'POST'], 'response/dpo/success', [PaymentCallbackController::class, 'returnFromDpo'])->name('payments.dpo.return');
+Route::match(['GET', 'POST'], 'response/dpo/success/web', [PaymentCallbackController::class, 'showDpoSuccess'])->name('payments.dpo.return.web');
 // PayPal routes
-Route::match(['GET', 'POST'], 'response/paypal/cancel', [WebhookController::class, 'paypalCancelCallback'])->name('paypal.cancel');
-Route::match(['GET', 'POST'], 'response/paypal/success', [WebhookController::class, 'paypalSuccessCallback'])->name('paypal.success');
-Route::match(['GET', 'POST'], 'response/paypal/success/web', [WebhookController::class, 'paypalPaymentSuccess'])->name('paypal.success.web');
-Route::match(['GET', 'POST'], 'response/paypal/cancel/web', [WebhookController::class, 'paypalCancelCallbackWeb'])->name('paypal.cancel.web');
+Route::match(['GET', 'POST'], 'response/paypal/cancel', [PaymentCallbackController::class, 'cancelFromPaypal'])->name('payments.paypal.cancel');
+Route::match(['GET', 'POST'], 'response/paypal/success', [PaymentCallbackController::class, 'returnFromPaypal'])->name('payments.paypal.return');
+Route::match(['GET', 'POST'], 'response/paypal/success/web', [PaymentCallbackController::class, 'showPaypalSuccess'])->name('payments.paypal.return.web');
+Route::match(['GET', 'POST'], 'response/paypal/cancel/web', [PaymentCallbackController::class, 'showPaypalCancelled'])->name('payments.paypal.cancel.web');
 // PhonePe routes
-Route::match(['GET', 'POST'], 'response/phonepe/success', [WebhookController::class, 'phonePeSuccessCallback'])->name('phonepe.success');
-Route::match(['GET', 'POST'], 'response/phonepe/success/web', [SettingController::class, 'phonepePaymentSucesss'])->name('phonepe.success.web');
+Route::match(['GET', 'POST'], 'response/phonepe/success', [PaymentCallbackController::class, 'returnFromPhonepe'])->name('payments.phonepe.return');
+Route::match(['GET', 'POST'], 'response/phonepe/success/web', [PlatformSettingController::class, 'showPhonepeSuccess'])->name('payments.phonepe.return.web');
 // PayTabs routes
-Route::match(['GET', 'POST'], 'response/paytabs/success', [WebhookController::class, 'paytabsSuccessCallback'])->name('paytabs.success');
-Route::match(['GET', 'POST'], 'response/paytabs/success/web', [SettingController::class, 'paytabsPaymentSucesssWeb'])->name('paytabs.success.web');
+Route::match(['GET', 'POST'], 'response/paytabs/success', [PaymentCallbackController::class, 'returnFromPaytabs'])->name('payments.paytabs.return');
+Route::match(['GET', 'POST'], 'response/paytabs/success/web', [PlatformSettingController::class, 'showPaytabsSuccess'])->name('payments.paytabs.return.web');
 // PayStack routes
-Route::match(['GET', 'POST'], 'response/paystack/success', [WebhookController::class, 'paystackSuccessCallback'])->name('paystack.success');
-Route::match(['GET', 'POST'], 'response/paystack/success/web', [SettingController::class, 'paystackPaymentSucesss'])->name('paystack.success.web');
+Route::match(['GET', 'POST'], 'response/paystack/success', [PaymentCallbackController::class, 'returnFromPaystack'])->name('payments.paystack.return');
+Route::match(['GET', 'POST'], 'response/paystack/success/web', [PlatformSettingController::class, 'showPaystackSuccess'])->name('payments.paystack.return.web');
 // FlutterWave routes
-Route::match(['GET', 'POST'], 'response/flutter-wave/success', [WebhookController::class, 'flutterWaveSuccessCallback'])->name('flutterwave.success');
-Route::match(['GET', 'POST'], 'response/flutter-wave/success/web', [SettingController::class, 'flutterWavePaymentSucesss'])->name('flutterwave.success.web');
+Route::match(['GET', 'POST'], 'response/flutter-wave/success', [PaymentCallbackController::class, 'returnFromFlutterwave'])->name('payments.flutterwave.return');
+Route::match(['GET', 'POST'], 'response/flutter-wave/success/web', [PlatformSettingController::class, 'showFlutterwaveSuccess'])->name('payments.flutterwave.return.web');
 // Plugin payment gateway return routes — shared by every type=payment
 // plugin, not one pair per plugin.
-Route::match(['GET', 'POST'], 'response/plugin-payment/success/{paymentTransactionId}', [WebhookController::class, 'pluginPaymentSuccess'])->name('plugin-payment.success');
-Route::match(['GET', 'POST'], 'response/plugin-payment/success/{paymentTransactionId}/web', [WebhookController::class, 'pluginPaymentSuccessWeb'])->name('plugin-payment.success.web');
-Route::match(['GET', 'POST'], 'response/plugin-payment/failed/{paymentTransactionId}', [WebhookController::class, 'pluginPaymentFailed'])->name('plugin-payment.failed');
-Route::match(['GET', 'POST'], 'response/plugin-payment/failed/{paymentTransactionId}/web', [WebhookController::class, 'pluginPaymentFailedWeb'])->name('plugin-payment.failed.web');
+Route::match(['GET', 'POST'], 'response/plugin-payment/success/{paymentTransactionId}', [PaymentCallbackController::class, 'returnFromPlugin'])->name('payments.plugin.return');
+Route::match(['GET', 'POST'], 'response/plugin-payment/success/{paymentTransactionId}/web', [PaymentCallbackController::class, 'showPluginSuccess'])->name('payments.plugin.return.web');
+Route::match(['GET', 'POST'], 'response/plugin-payment/failed/{paymentTransactionId}', [PaymentCallbackController::class, 'failFromPlugin'])->name('payments.plugin.failed');
+Route::match(['GET', 'POST'], 'response/plugin-payment/failed/{paymentTransactionId}/web', [PaymentCallbackController::class, 'showPluginFailure'])->name('payments.plugin.failed.web');
 /*************************************************** */
 
 /* Non-Authenticated Common Functions */
 Route::group(['prefix' => 'common'], static function () {
-    Route::get('/js/lang', [Controller::class, 'readLanguageFile'])->name('common.language.read');
+    Route::get('/js/lang', [Controller::class, 'serveTranslations'])->name('admin.common.translations');
 });
 Route::group(['prefix' => 'install'], static function () {
-    Route::get('purchase-code', [InstallerController::class, 'purchaseCodeIndex'])->name('install.purchase-code.index');
-    Route::post('purchase-code', [InstallerController::class, 'checkPurchaseCode'])->name('install.purchase-code.post');
-    Route::get('php-function', [InstallerController::class, 'phpFunctionIndex'])->name('install.php-function.index');
+    Route::get('purchase-code', [SetupWizardController::class, 'showLicenseKeyForm'])->name('install.license-key.form');
+    Route::post('purchase-code', [SetupWizardController::class, 'verifyLicenseKey'])->name('install.license-key.verify');
+    Route::get('php-function', [SetupWizardController::class, 'showPhpChecks'])->name('install.php-checks');
 });
 
 Route::group(['middleware' => ['auth', 'language']], static function () {
     /*** Authenticated Common Functions ***/
     Route::group(['prefix' => 'common'], static function () {
-        Route::put('/change-row-order', [Controller::class, 'changeRowOrder'])->name('common.row-order.change');
-        Route::put('/change-status', [Controller::class, 'changeStatus'])->name('common.status.change');
+        Route::put('/change-row-order', [Controller::class, 'saveRowOrder'])->name('admin.common.row-order.save');
+        Route::put('/change-status', [Controller::class, 'toggleStatus'])->name('admin.common.status.toggle');
     });
 
     /*** Home Module : START ***/
-    Route::get('/home', [HomeController::class, 'index'])->name('home');
-    Route::get('/home/recent-ads', [HomeController::class, 'recentAdsTable'])->name('home.recent-ads');
-    Route::get('/home/recent-reports', [HomeController::class, 'recentReportsTable'])->name('home.recent-reports');
-    Route::get('/home/top-customers', [HomeController::class, 'topCustomersTable'])->name('home.top-customers');
-    Route::get('/home/most-viewed', [HomeController::class, 'mostViewedTable'])->name('home.most-viewed');
-    Route::get('change-password', [HomeController::class, 'changePasswordIndex'])->name('change-password.index');
-    Route::post('change-password', [HomeController::class, 'changePasswordUpdate'])->name('change-password.update');
+    Route::get('/home', [DashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/home/recent-ads', [DashboardController::class, 'listRecentListings'])->name('admin.dashboard.recent-listings');
+    Route::get('/home/recent-reports', [DashboardController::class, 'listRecentReports'])->name('admin.dashboard.recent-reports');
+    Route::get('/home/top-customers', [DashboardController::class, 'listTopCustomers'])->name('admin.dashboard.top-customers');
+    Route::get('/home/most-viewed', [DashboardController::class, 'listMostViewed'])->name('admin.dashboard.most-viewed');
+    Route::get('change-password', [DashboardController::class, 'showPasswordForm'])->name('admin.account.password');
+    Route::post('change-password', [DashboardController::class, 'savePassword'])->name('admin.account.password.save');
 
-    Route::get('change-profile', [HomeController::class, 'changeProfileIndex'])->name('change-profile.index');
-    Route::post('change-profile', [HomeController::class, 'changeProfileUpdate'])->name('change-profile.update');
+    Route::get('change-profile', [DashboardController::class, 'showProfileForm'])->name('admin.account.profile');
+    Route::post('change-profile', [DashboardController::class, 'saveProfile'])->name('admin.account.profile.save');
     /*** Home Module : END ***/
 
     /*** Category Module : START ***/
     Route::group(['prefix' => 'category'], static function () {
         // Bulk operations routes must come BEFORE resource route to avoid route conflicts
-        Route::get('/bulk-upload', [CategoryController::class, 'bulkUpload'])->name('category.bulk-upload');
-        Route::post('/bulk-upload', [CategoryController::class, 'processBulkUpload'])->name('category.bulk-upload.process');
-        Route::get('/bulk-upload/example', [CategoryController::class, 'downloadExample'])->name('category.bulk-upload.example');
-        Route::post('/bulk-upload/gallery/upload', [CategoryController::class, 'uploadGalleryImage'])->name('category.bulk-upload.gallery.upload');
-        Route::get('/bulk-upload/gallery/list', [CategoryController::class, 'getGalleryImages'])->name('category.bulk-upload.gallery.list');
-        Route::get('/bulk-update', [CategoryController::class, 'bulkUpdate'])->name('category.bulk-update');
-        Route::get('/bulk-update/download', [CategoryController::class, 'downloadCurrentCategories'])->name('category.bulk-update.download');
-        Route::post('/bulk-update', [CategoryController::class, 'processBulkUpdate'])->name('category.bulk-update.process');
-        Route::get('/categories/order', [CategoryController::class, 'categoriesReOrder'])->name('category.order');
-        Route::post('categories/change-order', [CategoryController::class, 'updateOrder'])->name('category.order.change');
-        Route::get('/{id}/subcategories', [CategoryController::class, 'getSubCategories'])->name('category.subcategories');
-        Route::get('/{id}/custom-fields', [CategoryController::class, 'customFields'])->name('category.custom-fields');
-        Route::get('/{id}/custom-fields/show', [CategoryController::class, 'getCategoryCustomFields'])->name('category.custom-fields.show');
-        Route::delete('/{id}/custom-fields/{customFieldID}/delete', [CategoryController::class, 'destroyCategoryCustomField'])->name('category.custom-fields.destroy');
-        Route::get('/{id}/sub-category/change-order', [CategoryController::class, 'subCategoriesReOrder'])->name('sub.category.order.change');
+        Route::get('/bulk-upload', [ListingCategoryController::class, 'showImportForm'])->name('admin.categories.import');
+        Route::post('/bulk-upload', [ListingCategoryController::class, 'importCategories'])->name('admin.categories.import.process');
+        Route::get('/bulk-upload/example', [ListingCategoryController::class, 'downloadImportTemplate'])->name('admin.categories.import.template');
+        Route::post('/bulk-upload/gallery/upload', [ListingCategoryController::class, 'storeGalleryImage'])->name('admin.categories.gallery.store');
+        Route::get('/bulk-upload/gallery/list', [ListingCategoryController::class, 'listGalleryImages'])->name('admin.categories.gallery.list');
+        Route::get('/bulk-update', [ListingCategoryController::class, 'showBulkEditForm'])->name('admin.categories.bulk-edit');
+        Route::get('/bulk-update/download', [ListingCategoryController::class, 'exportCategories'])->name('admin.categories.bulk-edit.export');
+        Route::post('/bulk-update', [ListingCategoryController::class, 'applyBulkEdit'])->name('admin.categories.bulk-edit.process');
+        Route::get('/categories/order', [ListingCategoryController::class, 'showSortPage'])->name('admin.categories.sort');
+        Route::post('categories/change-order', [ListingCategoryController::class, 'saveSortOrder'])->name('admin.categories.sort.save');
+        Route::get('/{id}/subcategories', [ListingCategoryController::class, 'listSubcategories'])->name('admin.categories.subcategories');
+        Route::get('/{id}/custom-fields', [ListingCategoryController::class, 'showCustomFields'])->name('admin.categories.custom-fields');
+        Route::get('/{id}/custom-fields/show', [ListingCategoryController::class, 'listCustomFields'])->name('admin.categories.custom-fields.list');
+        Route::delete('/{id}/custom-fields/{customFieldID}/delete', [ListingCategoryController::class, 'detachCustomField'])->name('admin.categories.custom-fields.detach');
+        Route::get('/{id}/sub-category/change-order', [ListingCategoryController::class, 'showSubcategorySortPage'])->name('admin.categories.subcategories.sort');
     });
-    Route::resource('category', CategoryController::class);
+    Route::resource('category', ListingCategoryController::class)->names('admin.categories');
     /*** Category Module : END ***/
 
     /*** Chat Template Module : START ***/
-    Route::resource('chat-templates', ChatTemplateController::class);
+    Route::resource('chat-templates', QuickReplyController::class)->names('admin.quick-replies');
     /*** Chat Template Module : END ***/
 
     /*** Custom Field Module : START ***/
     Route::group(['prefix' => 'custom-fields'], static function () {
-        Route::post('/{id}/value/add', [CustomFieldController::class, 'addCustomFieldValue'])->name('custom-fields.value.add');
-        Route::get('/{id}/value/show', [CustomFieldController::class, 'getCustomFieldValues'])->name('custom-fields.value.show');
-        Route::put('/{id}/value/edit', [CustomFieldController::class, 'updateCustomFieldValue'])->name('custom-fields.value.update');
-        Route::delete('/{id}/value/{value}/delete', [CustomFieldController::class, 'deleteCustomFieldValue'])->name('custom-fields.value.delete');
-        Route::get('/bulk-upload', [CustomFieldController::class, 'bulkUpload'])->name('custom-fields.bulk-upload');
-        Route::post('/bulk-upload', [CustomFieldController::class, 'processBulkUpload'])->name('custom-fields.bulk-upload.process');
-        Route::get('/bulk-upload/example', [CustomFieldController::class, 'downloadExample'])->name('custom-fields.bulk-upload.example');
-        Route::get('/bulk-upload/instructions-pdf', [CustomFieldController::class, 'downloadInstructionsPdf'])->name('custom-fields.bulk-upload.instructions-pdf');
-        Route::post('/bulk-upload/gallery/upload', [CustomFieldController::class, 'uploadGalleryImage'])->name('custom-fields.bulk-upload.gallery.upload');
-        Route::get('/bulk-upload/gallery/list', [CustomFieldController::class, 'getGalleryImages'])->name('custom-fields.bulk-upload.gallery.list');
-        Route::get('/bulk-update', [CustomFieldController::class, 'bulkUpdate'])->name('custom-fields.bulk-update');
-        Route::get('/bulk-update/download', [CustomFieldController::class, 'downloadCurrentCustomFields'])->name('custom-fields.bulk-update.download');
-        Route::post('/bulk-update', [CustomFieldController::class, 'processBulkUpdate'])->name('custom-fields.bulk-update.process');
+        Route::post('/{id}/value/add', [ListingFieldController::class, 'storeFieldValue'])->name('admin.listing-fields.values.store');
+        Route::get('/{id}/value/show', [ListingFieldController::class, 'listFieldValues'])->name('admin.listing-fields.values.list');
+        Route::put('/{id}/value/edit', [ListingFieldController::class, 'changeFieldValue'])->name('admin.listing-fields.values.update');
+        Route::delete('/{id}/value/{value}/delete', [ListingFieldController::class, 'removeFieldValue'])->name('admin.listing-fields.values.remove');
+        Route::get('/bulk-upload', [ListingFieldController::class, 'showImportForm'])->name('admin.listing-fields.import');
+        Route::post('/bulk-upload', [ListingFieldController::class, 'importFields'])->name('admin.listing-fields.import.process');
+        Route::get('/bulk-upload/example', [ListingFieldController::class, 'downloadImportTemplate'])->name('admin.listing-fields.import.template');
+        Route::get('/bulk-upload/instructions-pdf', [ListingFieldController::class, 'downloadImportGuide'])->name('admin.listing-fields.import.guide');
+        Route::post('/bulk-upload/gallery/upload', [ListingFieldController::class, 'storeGalleryImage'])->name('admin.listing-fields.gallery.store');
+        Route::get('/bulk-upload/gallery/list', [ListingFieldController::class, 'listGalleryImages'])->name('admin.listing-fields.gallery.list');
+        Route::get('/bulk-update', [ListingFieldController::class, 'showBulkEditForm'])->name('admin.listing-fields.bulk-edit');
+        Route::get('/bulk-update/download', [ListingFieldController::class, 'exportFields'])->name('admin.listing-fields.bulk-edit.export');
+        Route::post('/bulk-update', [ListingFieldController::class, 'applyBulkEdit'])->name('admin.listing-fields.bulk-edit.process');
     });
-    Route::resource('custom-fields', CustomFieldController::class);
+    Route::resource('custom-fields', ListingFieldController::class)->names('admin.listing-fields');
     /*** Custom Field Module : END ***/
 
     /* NOTE : Improve this mess of routes */
 
     /** Verification Field Routes */
     Route::group(['prefix' => 'verification-field'], static function () {
-        Route::get('/', [UserVerificationController::class, 'verificationField'])->name('seller-verification.verification-field');
-        Route::get('/list', [UserVerificationController::class, 'showVerificationFields'])->name('verification-field.show');
-        Route::get('/{id}/edit', [UserVerificationController::class, 'edit'])->name('seller-verification.verification-field.edit');
-        Route::put('/{id}', [UserVerificationController::class, 'update'])->name('seller-verification.verification-field.update');
-        Route::delete('/{id}/delete', [UserVerificationController::class, 'destroy'])->name('seller-verification.verification-field.delete');
+        Route::get('/', [SellerVerificationController::class, 'showFields'])->name('admin.seller-verifications.fields.index');
+        Route::get('/list', [SellerVerificationController::class, 'listFields'])->name('admin.seller-verifications.fields.list');
+        Route::get('/{id}/edit', [SellerVerificationController::class, 'edit'])->name('admin.seller-verifications.fields.edit');
+        Route::put('/{id}', [SellerVerificationController::class, 'update'])->name('admin.seller-verifications.fields.update');
+        Route::delete('/{id}/delete', [SellerVerificationController::class, 'destroy'])->name('admin.seller-verifications.fields.remove');
     });
 
     /** Seller Verification Routes */
     Route::group(['prefix' => 'seller-verification'], static function () {
-        Route::put('/{id}/approval', [UserVerificationController::class, 'updateSellerApproval'])->name('seller_verification.approval');
-        Route::get('/verification-requests', [UserVerificationController::class, 'show'])->name('verification_requests.show');
-        Route::get('/verification-details/{id}', [UserVerificationController::class, 'getVerificationDetails']);
-        Route::put('/seller-verification/status-change', [UserVerificationController::class, 'updateStatus'])->name('seller-verification.update_status');
-        Route::post('/{id}/value/add', [UserVerificationController::class, 'addSellerVerificationValue'])->name('seller-verification.value.add');
-        Route::get('/{id}/value/show', [UserVerificationController::class, 'getSellerVerificationValues'])->name('seller-verification.value.show');
-        Route::put('/{id}/value/edit', [UserVerificationController::class, 'updateSellerVerificationValue'])->name('seller-verification.value.update');
-        Route::delete('/{id}/value/{value}/delete', [UserVerificationController::class, 'deleteSellerVerificationValue'])->name('seller-verification.value.delete');
+        Route::put('/{id}/approval', [SellerVerificationController::class, 'reviewSeller'])->name('admin.seller-verifications.review');
+        Route::get('/verification-requests', [SellerVerificationController::class, 'show'])->name('admin.seller-verifications.requests.list');
+        Route::get('/verification-details/{id}', [SellerVerificationController::class, 'showRequestDetails']);
+        Route::put('/seller-verification/status-change', [SellerVerificationController::class, 'updateStatus'])->name('admin.seller-verifications.status');
+        Route::post('/{id}/value/add', [SellerVerificationController::class, 'storeFieldValue'])->name('admin.seller-verifications.values.store');
+        Route::get('/{id}/value/show', [SellerVerificationController::class, 'listFieldValues'])->name('admin.seller-verifications.values.list');
+        Route::put('/{id}/value/edit', [SellerVerificationController::class, 'changeFieldValue'])->name('admin.seller-verifications.values.update');
+        Route::delete('/{id}/value/{value}/delete', [SellerVerificationController::class, 'removeFieldValue'])->name('admin.seller-verifications.values.remove');
     });
-    Route::resource('seller-verification', UserVerificationController::class);
+    Route::resource('seller-verification', SellerVerificationController::class)->names('admin.seller-verifications');
 
     /*** Item Module : START ***/
     Route::group(['prefix' => 'advertisement'], static function () {
-        Route::post('/approval', [ItemController::class, 'updateItemApproval'])->name('advertisement.approval');
-        Route::post('/bulk-approval', [ItemController::class, 'bulkUpdateItemApproval'])->name('advertisement.bulk-approval');
-        Route::get('/{id}/edit', [ItemController::class, 'editForm'])->name('advertisement.edit');
+        Route::post('/approval', [ListingController::class, 'reviewListing'])->name('admin.listings.review');
+        Route::post('/bulk-approval', [ListingController::class, 'reviewListingsInBulk'])->name('admin.listings.review.bulk');
+        Route::get('/{id}/edit', [ListingController::class, 'showEditForm'])->name('admin.listings.edit');
     });
-    Route::get('/get-custom-fields/{categoryId}', [ItemController::class, 'getCustomFields']);
-    Route::resource('advertisement', ItemController::class)->except(['edit']);
-    Route::get('item/create', [ItemController::class, 'create'])->name('item.create');
-    Route::get('item/states/search', [ItemController::class, 'searchState'])->name('state.search');
-    Route::get('item/cities/search', [ItemController::class, 'searchCities'])->name('item.cities.search');
-    Route::get('/get-parent-categories', [ItemController::class, 'getParentCategories'])->name('advertisement.get-parent-categories');
-    Route::get('/get-subcategories', [ItemController::class, 'getSubCategories'])->name('advertisement.get-subcategories');
+    Route::get('/get-custom-fields/{categoryId}', [ListingController::class, 'loadCustomFields']);
+    Route::resource('advertisement', ListingController::class)->except(['edit'])->names('admin.listings');
+    Route::get('item/create', [ListingController::class, 'create'])->name('admin.listings.new');
+    Route::get('item/states/search', [ListingController::class, 'findStates'])->name('admin.listings.states.search');
+    Route::get('item/cities/search', [ListingController::class, 'findCities'])->name('admin.listings.cities.search');
+    Route::get('/get-parent-categories', [ListingController::class, 'listParentCategories'])->name('admin.listings.categories.parents');
+    Route::get('/get-subcategories', [ListingController::class, 'listSubcategories'])->name('admin.listings.categories.children');
     /*** Item Module : END ***/
 
     /*** Admin Chat Module : START ***/
     Route::group(['prefix' => 'admin-chat'], static function () {
-        Route::get('/', [AdminChatController::class, 'index'])->name('admin-chat.index');
-        Route::get('/products', [AdminChatController::class, 'getProducts'])->name('admin-chat.products');
-        Route::get('/chat-list', [AdminChatController::class, 'getChatList'])->name('admin-chat.chat-list');
-        Route::get('/messages', [AdminChatController::class, 'getChatMessages'])->name('admin-chat.messages');
-        Route::get('/link-preview', [AdminChatController::class, 'linkPreview'])->name('admin-chat.link-preview');
-        Route::post('/send-message', [AdminChatController::class, 'sendMessage'])->name('admin-chat.send-message');
-        Route::post('/send-offer', [AdminChatController::class, 'sendOffer'])->name('admin-chat.send-offer');
-        Route::post('/register-fcm-token', [AdminChatController::class, 'registerFcmToken'])->name('admin-chat.register-fcm-token');
-        Route::post('/delete-chat', [AdminChatController::class, 'deleteChat'])->name('admin-chat.delete-chat');
-        Route::post('/delete-messages', [AdminChatController::class, 'deleteChatMessages'])->name('admin-chat.delete-messages');
-        Route::post('/block-user', [AdminChatController::class, 'blockUser'])->name('admin-chat.block-user');
-        Route::post('/unblock-user', [AdminChatController::class, 'unblockUser'])->name('admin-chat.unblock-user');
+        Route::get('/', [ConversationController::class, 'index'])->name('admin.conversations.index');
+        Route::get('/products', [ConversationController::class, 'listChatListings'])->name('admin.conversations.listings');
+        Route::get('/chat-list', [ConversationController::class, 'listConversations'])->name('admin.conversations.list');
+        Route::get('/messages', [ConversationController::class, 'listMessages'])->name('admin.conversations.messages');
+        Route::get('/link-preview', [ConversationController::class, 'showLinkPreview'])->name('admin.conversations.link-preview');
+        Route::post('/send-message', [ConversationController::class, 'postMessage'])->name('admin.conversations.messages.send');
+        Route::post('/send-offer', [ConversationController::class, 'postOffer'])->name('admin.conversations.offers.send');
+        Route::post('/register-fcm-token', [ConversationController::class, 'storeFcmToken'])->name('admin.conversations.push-token.store');
+        Route::post('/delete-chat', [ConversationController::class, 'removeConversation'])->name('admin.conversations.remove');
+        Route::post('/delete-messages', [ConversationController::class, 'removeMessages'])->name('admin.conversations.messages.remove');
+        Route::post('/block-user', [ConversationController::class, 'blockMember'])->name('admin.conversations.members.block');
+        Route::post('/unblock-user', [ConversationController::class, 'unblockMember'])->name('admin.conversations.members.unblock');
     });
     /*** Admin Chat Module : END ***/
 
-    Route::resource('seller-review', SellerController::class);
-    Route::group(['prefix' => 'review-report', 'as' => 'review-report.'], static function () {
-        Route::get('/', [SellerController::class, 'reportsIndex'])->name('index');
-        Route::get('/show', [SellerController::class, 'showReports'])->name('show');
+    Route::resource('seller-review', SellerReviewController::class)->names('admin.seller-reviews');
+    Route::group(['prefix' => 'review-report', 'as' => 'admin.review-reports.'], static function () {
+        Route::get('/', [SellerReviewController::class, 'showReviewReports'])->name('index');
+        Route::get('/show', [SellerReviewController::class, 'listReviewReports'])->name('show');
     });
 
     /*** Setting Module : START ***/
     Route::group(['prefix' => 'settings'], static function () {
-        Route::get('/', [SettingController::class, 'index'])->name('settings.index');
-        Route::post('/store', [SettingController::class, 'store'])->name('settings.store');
-        Route::get('image-cache/stats', [SettingController::class, 'imageCacheStats'])->name('settings.image-cache.stats');
-        Route::post('image-cache/clear', [SettingController::class, 'clearImageCache'])->name('settings.image-cache.clear');
+        Route::get('/', [PlatformSettingController::class, 'index'])->name('admin.preferences.index');
+        Route::post('/store', [PlatformSettingController::class, 'store'])->name('admin.preferences.save');
+        Route::get('image-cache/stats', [PlatformSettingController::class, 'showImageCacheStats'])->name('admin.preferences.image-cache.stats');
+        Route::post('image-cache/clear', [PlatformSettingController::class, 'flushImageCache'])->name('admin.preferences.image-cache.flush');
 
-        Route::get('system', [SettingController::class, 'page'])->name('settings.system');
-        Route::get('about-us', [SettingController::class, 'page'])->name('settings.about-us.index');
-        Route::get('privacy-policy', [SettingController::class, 'page'])->name('settings.privacy-policy.index');
-        Route::get('contact-us', [SettingController::class, 'page'])->name('settings.contact-us.index');
-        Route::get('terms-conditions', [SettingController::class, 'page'])->name('settings.terms-conditions.index');
+        Route::get('system', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.general');
+        Route::get('about-us', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.about-us');
+        Route::get('privacy-policy', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.privacy-policy');
+        Route::get('contact-us', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.contact-us');
+        Route::get('terms-conditions', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.terms-conditions');
 
-        Route::get('firebase', [SettingController::class, 'page'])->name('settings.firebase.index');
-        Route::post('firebase/update', [SettingController::class, 'updateFirebaseSettings'])->name('settings.firebase.update');
+        Route::get('firebase', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.firebase');
+        Route::post('firebase/update', [PlatformSettingController::class, 'saveFirebase'])->name('admin.preferences.firebase.save');
 
-        Route::get('payment-gateway', [SettingController::class, 'paymentSettingsIndex'])->name('settings.payment-gateway.index');
-        Route::post('payment-gateway', [SettingController::class, 'paymentSettingsStore'])->name('settings.payment-gateway.store');
-        Route::get('language', [SettingController::class, 'page'])->name('settings.language.index');
-        Route::get('default-currency', [SettingController::class, 'page'])->name('settings.default-currency.index');
-        Route::get('admob', [SettingController::class, 'page'])->name('settings.admob.index');
-        Route::get('adsense', [SettingController::class, 'page'])->name('settings.adsense.index');
-        Route::get('/system-status', [SettingController::class, 'systemStatus'])->name('settings.system-status.index');
-        Route::post('/toggle-storage-link', [SettingController::class, 'toggleStorageLink'])->name('toggle.storage.link');
-        Route::get('error-logs', [LogViewerController::class, 'index'])->name('settings.error-logs.index');
-        Route::get('seo-setting', [SettingController::class, 'page'])->name('settings.seo-settings.index');
-        Route::get('file-manager', [SettingController::class, 'page'])->name('settings.file-manager.index');
-        Route::get('web-settings', [SettingController::class, 'page'])->name('settings.web-settings');
-        Route::get('notification-setting', [SettingController::class, 'page'])->name('settings.notification-setting');
-        Route::get('login-method', [SettingController::class, 'page'])->name('settings.login-method');
-        Route::post('file-manager-store', [SettingController::class, 'fileManagerSettingStore'])->name('settings.file-manager.store');
-        Route::get('manage-bank-account-details', [SettingController::class, 'page'])->name('settings.bank-details.index');
-        Route::get('refund-policy', [SettingController::class, 'page'])->name('settings.refund-policy.index');
-        Route::get('dummy-data', [SettingController::class, 'dummyDataIndex'])->name('settings.dummy-data.index');
-        Route::get('watermark-settings', [SettingController::class, 'page'])->name('settings.watermark-settings');
-        Route::get('refer-earn', [SettingController::class, 'page'])->name('settings.refer-earn');
-        Route::post('dummy-data/import', [SettingController::class, 'importDummyData'])->name('settings.dummy-data.import');
-        Route::post('dummy-data/delete', [SettingController::class, 'deleteDummyData'])->name('settings.dummy-data.delete');
-        Route::post('watermark-settings/store', [SettingController::class, 'watermarkSettingsStore'])->name('settings.watermark-settings-store');
-        Route::get('email-templates', [SettingController::class, 'emailTemplatesIndex'])->name('settings.email-templates.index');
-        Route::get('email-templates/list', [SettingController::class, 'emailTemplatesList'])->name('settings.email-templates.list');
-        Route::get('email-templates/{template}/edit', [SettingController::class, 'emailTemplateEdit'])->name('settings.email-templates.edit');
-        Route::post('email-templates/{template}/store', [SettingController::class, 'emailTemplateStore'])->name('settings.email-templates.store');
-        Route::get('gemini-settings', [SettingController::class, 'page'])->name('settings.gemini-settings');
-        Route::post('gemini-settings/store', [SettingController::class, 'geminiSettingsStore'])->name('settings.gemini-settings.store');
-        Route::post('gemini-settings/clear-cache', [SettingController::class, 'geminiClearCache'])->name('settings.gemini-settings.clear-cache');
-        Route::post('gemini-settings/fetch-models', [SettingController::class, 'geminiModelsList'])->name('settings.gemini-settings.fetch-models');
-        Route::get('reel-settings', [SettingController::class, 'page'])->name('settings.reel-settings');
-        Route::post('reel-settings/store', [SettingController::class, 'reelSettingsStore'])->name('settings.reel-settings.store');
+        Route::get('payment-gateway', [PlatformSettingController::class, 'showPaymentGateways'])->name('admin.preferences.payment-gateway');
+        Route::post('payment-gateway', [PlatformSettingController::class, 'savePaymentGateways'])->name('admin.preferences.payment-gateway.save');
+        Route::get('language', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.language');
+        Route::get('default-currency', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.default-currency');
+        Route::get('admob', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.admob');
+        Route::get('adsense', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.adsense');
+        Route::get('/system-status', [PlatformSettingController::class, 'showSystemStatus'])->name('admin.preferences.system-status');
+        Route::post('/toggle-storage-link', [PlatformSettingController::class, 'switchStorageLink'])->name('admin.preferences.storage-link.toggle');
+        Route::get('error-logs', [LogViewerController::class, 'index'])->name('admin.preferences.error-logs');
+        Route::get('seo-setting', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.seo');
+        Route::get('file-manager', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.file-manager');
+        Route::get('web-settings', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.website');
+        Route::get('notification-setting', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.notifications');
+        Route::get('login-method', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.login-method');
+        Route::post('file-manager-store', [PlatformSettingController::class, 'saveFileManager'])->name('admin.preferences.file-manager.save');
+        Route::get('manage-bank-account-details', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.bank-details');
+        Route::get('refund-policy', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.refund-policy');
+        Route::get('dummy-data', [PlatformSettingController::class, 'showDemoData'])->name('admin.preferences.demo-data');
+        Route::get('watermark-settings', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.watermark');
+        Route::get('refer-earn', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.refer-earn');
+        Route::post('dummy-data/import', [PlatformSettingController::class, 'loadDemoData'])->name('admin.preferences.demo-data.load');
+        Route::post('dummy-data/delete', [PlatformSettingController::class, 'purgeDemoData'])->name('admin.preferences.demo-data.purge');
+        Route::post('watermark-settings/store', [PlatformSettingController::class, 'saveWatermark'])->name('admin.preferences.watermark.save');
+        Route::get('email-templates', [PlatformSettingController::class, 'showEmailTemplates'])->name('admin.preferences.email-templates');
+        Route::get('email-templates/list', [PlatformSettingController::class, 'listEmailTemplates'])->name('admin.preferences.email-templates.list');
+        Route::get('email-templates/{template}/edit', [PlatformSettingController::class, 'editEmailTemplate'])->name('admin.preferences.email-templates.edit');
+        Route::post('email-templates/{template}/store', [PlatformSettingController::class, 'saveEmailTemplate'])->name('admin.preferences.email-templates.save');
+        Route::get('gemini-settings', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.gemini');
+        Route::post('gemini-settings/store', [PlatformSettingController::class, 'saveGemini'])->name('admin.preferences.gemini.save');
+        Route::post('gemini-settings/clear-cache', [PlatformSettingController::class, 'flushGeminiCache'])->name('admin.preferences.gemini.flush-cache');
+        Route::post('gemini-settings/fetch-models', [PlatformSettingController::class, 'listGeminiModels'])->name('admin.preferences.gemini.models');
+        Route::get('reel-settings', [PlatformSettingController::class, 'showPage'])->name('admin.preferences.reels');
+        Route::post('reel-settings/store', [PlatformSettingController::class, 'saveReels'])->name('admin.preferences.reels.save');
     });
     Route::group(['prefix' => 'system-update'], static function () {
-        Route::get('/', [SystemUpdateController::class, 'index'])->name('system-update.index');
-        Route::post('/', [SystemUpdateController::class, 'update'])->name('system-update.update');
+        Route::get('/', [AppUpdateController::class, 'index'])->name('admin.app-update.index');
+        Route::post('/', [AppUpdateController::class, 'update'])->name('admin.app-update.run');
     });
-    Route::get('reset-purchase-code', [SystemUpdateController::class, 'resetPurchaseCode'])->name('system-update.reset-purchase-code');
-    Route::post('license/update', [LicenseController::class, 'update'])
+    Route::get('reset-purchase-code', [AppUpdateController::class, 'clearLicenseKey'])->name('admin.app-update.clear-license-key');
+    Route::post('license/update', [LicenseKeyController::class, 'update'])
         ->middleware(SuperAdminOnly::class)
-        ->name('license.update');
+        ->name('admin.license.save');
     /*** Setting Module : END ***/
 
     /*** Plugin Manager : START ***/
     Route::group(['prefix' => 'plugin-manager'], static function () {
-        Route::get('/', [PluginManagerController::class, 'index'])->name('plugin-manager.index');
-        Route::get('installed', [PluginManagerController::class, 'installed'])->name('plugin-manager.installed');
-        Route::get('install/{slug?}', [PluginManagerController::class, 'installForm'])->name('plugin-manager.install-form');
-        Route::post('install', [PluginManagerController::class, 'install'])->name('plugin-manager.install');
-        Route::post('{slug}/toggle', [PluginManagerController::class, 'toggleEnabled'])->name('plugin-manager.toggle');
-        Route::get('{slug}/update', [PluginManagerController::class, 'updateForm'])->name('plugin-manager.update-form');
-        Route::post('{slug}/update', [PluginManagerController::class, 'update'])->name('plugin-manager.update');
-        Route::post('refresh-catalog', [PluginManagerController::class, 'refreshCatalog'])
+        Route::get('/', [ExtensionManagerController::class, 'index'])->name('admin.extensions.index');
+        Route::get('installed', [ExtensionManagerController::class, 'listInstalled'])->name('admin.extensions.installed');
+        Route::get('install/{slug?}', [ExtensionManagerController::class, 'showInstallForm'])->name('admin.extensions.install-form');
+        Route::post('install', [ExtensionManagerController::class, 'install'])->name('admin.extensions.install');
+        Route::post('{slug}/toggle', [ExtensionManagerController::class, 'switchEnabled'])->name('admin.extensions.toggle');
+        Route::get('{slug}/update', [ExtensionManagerController::class, 'showUpdateForm'])->name('admin.extensions.update-form');
+        Route::post('{slug}/update', [ExtensionManagerController::class, 'update'])->name('admin.extensions.update');
+        Route::post('refresh-catalog', [ExtensionManagerController::class, 'reloadCatalog'])
             ->middleware('throttle:5,60')
-            ->name('plugin-manager.refresh-catalog');
+            ->name('admin.extensions.refresh-catalog');
     });
     /*** Plugin Manager : END ***/
 
     /*** Modules : START ***/
     Route::group(['prefix' => 'modules'], static function () {
-        Route::get('/', [ModuleController::class, 'index'])->name('modules.index');
-        Route::get('{module}/edit', [ModuleController::class, 'edit'])->name('modules.edit');
-        Route::put('{module}', [ModuleController::class, 'update'])->name('modules.update');
-        Route::delete('{module}', [ModuleController::class, 'destroy'])->name('modules.destroy');
+        Route::get('/', [MarketModuleController::class, 'index'])->name('admin.market-modules.index');
+        Route::get('{module}/edit', [MarketModuleController::class, 'edit'])->name('admin.market-modules.edit');
+        Route::put('{module}', [MarketModuleController::class, 'update'])->name('admin.market-modules.update');
+        Route::delete('{module}', [MarketModuleController::class, 'destroy'])->name('admin.market-modules.destroy');
     });
     // Deliberately no create/store route — modules are install-only
     // (seeded core migration, or a future plugin install). The absent
@@ -415,212 +415,212 @@ Route::group(['middleware' => ['auth', 'language']], static function () {
     /*** Modules : END ***/
 
     /*** Gemini AI Generation : START ***/
-    Route::post('gemini/generate-description', [GeminiAIController::class, 'generateDescription'])->name('gemini.generate-description');
-    Route::post('gemini/generate-meta', [GeminiAIController::class, 'generateMetaDetails'])->name('gemini.generate-meta');
-    Route::post('gemini/auto-translate', [GeminiAIController::class, 'autoTranslate'])->name('gemini.auto-translate');
+    Route::post('gemini/generate-description', [ContentAssistantController::class, 'writeDescription'])->name('admin.assistant.describe');
+    Route::post('gemini/generate-meta', [ContentAssistantController::class, 'writeMetaDetails'])->name('admin.assistant.meta');
+    Route::post('gemini/auto-translate', [ContentAssistantController::class, 'translateContent'])->name('admin.assistant.translate');
     /*** Gemini AI Generation : END ***/
 
     /*** Language Module : START ***/
     Route::group(['prefix' => 'language'], static function () {
-        Route::get('set-language/{lang}', [LanguageController::class, 'setLanguage'])->name('language.set-current');
-        Route::put('/language/update/{id}/{type}', [LanguageController::class, 'updatelanguage'])->name('updatelanguage');
-        Route::get('languageedit/{id}/{type}', [LanguageController::class, 'editLanguage'])->name('languageedit');
+        Route::get('set-language/{lang}', [LocalizationController::class, 'switchLanguage'])->name('admin.languages.switch');
+        Route::put('/language/update/{id}/{type}', [LocalizationController::class, 'saveTranslations'])->name('admin.languages.translations.save');
+        Route::get('languageedit/{id}/{type}', [LocalizationController::class, 'showTranslationEditor'])->name('admin.languages.translations.edit');
     });
-    Route::post('/language/set-default', [LanguageController::class, 'setDefaultLanguage'])
-        ->name('settings.set-default-language');
-    Route::resource('language', LanguageController::class);
-    Route::get('language/{id}/download/{type}', [LanguageController::class, 'downloadJson'])->name('language.download.json');
+    Route::post('/language/set-default', [LocalizationController::class, 'saveDefaultLanguage'])
+        ->name('admin.languages.set-default');
+    Route::resource('language', LocalizationController::class)->names('admin.languages');
+    Route::get('language/{id}/download/{type}', [LocalizationController::class, 'downloadTranslations'])->name('admin.languages.download');
 
     /*** Language Module : END ***/
 
-    Route::resource('seo-setting', SeoSettingController::class);
+    Route::resource('seo-setting', SeoMetaController::class)->names('admin.seo-entries');
 
     /*** User Module : START ***/
     Route::group(['prefix' => 'staff'], static function () {
-        Route::put('/{id}/change-password', [StaffController::class, 'changePassword'])->name('staff.change-password');
+        Route::put('/{id}/change-password', [TeamMemberController::class, 'resetPassword'])->name('admin.team.reset-password');
     });
-    Route::resource('staff', StaffController::class);
+    Route::resource('staff', TeamMemberController::class)->names('admin.team');
 
     /*** User Module : END ***/
 
     /*** Customer Module : START ***/
     Route::group(['prefix' => 'customer'], static function () {
-        Route::post('/assign-package', [CustomersController::class, 'assignPackage'])->name('customer.assign.package');
-        Route::get('/active-packages', [CustomersController::class, 'getActivePackages'])->name('customer.active.packages');
-        Route::post('/cancel-package', [CustomersController::class, 'cancelPackage'])->name('customer.cancel.package');
+        Route::post('/assign-package', [MemberController::class, 'assignPlan'])->name('admin.members.assign-plan');
+        Route::get('/active-packages', [MemberController::class, 'listActivePlans'])->name('admin.members.active-plans');
+        Route::post('/cancel-package', [MemberController::class, 'cancelPlan'])->name('admin.members.cancel-plan');
     });
-    Route::resource('customer', CustomersController::class);
+    Route::resource('customer', MemberController::class)->names('admin.members');
 
     /*** Customer Module : END ***/
 
     /*** Admin Lookups : START ***/
-    // Shared category / item sources for admin form dropdowns — see AdminLookupController for callers.
-    Route::group(['prefix' => 'lookup', 'as' => 'lookup.'], static function () {
-        Route::get('items', [AdminLookupController::class, 'items'])->name('items');
-        Route::get('categories', [AdminLookupController::class, 'categories'])->name('categories');
+    // Shared category / item sources for admin form dropdowns — see OptionLookupController for callers.
+    Route::group(['prefix' => 'lookup', 'as' => 'admin.options.'], static function () {
+        Route::get('items', [OptionLookupController::class, 'listListings'])->name('listings');
+        Route::get('categories', [OptionLookupController::class, 'listCategories'])->name('categories');
     });
     /*** Admin Lookups : END ***/
 
     /*** Slider Module : START ***/
-    // Replaced by lookup.items + client-side category filtering (Slider create). Commented out during the lookup consolidation; delete together with SliderController::itemsAndCategories() once confirmed.
-    // Route::get('slider/items-and-categories', [SliderController::class, 'itemsAndCategories'])->name('slider.items-and-categories');
-    Route::resource('slider', SliderController::class);
+    // Replaced by lookup.items + client-side category filtering (Slider create). Commented out during the lookup consolidation; delete together with CarouselController::loadTargets() once confirmed.
+    // Route::get('slider/items-and-categories', [CarouselController::class, 'loadTargets'])->name('admin.carousels.targets');
+    Route::resource('slider', CarouselController::class)->names('admin.carousels');
     /*** Slider Module : END ***/
 
     /*** Banner Ad Module : START ***/
-    // Replaced by lookup.items (Banner Ad create/edit now calls AdminLookupController::items). Commented out during the lookup consolidation; delete together with its controller method once confirmed.
-    // Route::get('banner-ad/items-by-category', [BannerAdController::class, 'itemsByCategory'])->name('banner-ad.items-by-category');
-    Route::get('banner-ad/existing-banners', [BannerAdController::class, 'existingBanners'])->name('banner-ad.existing-banners');
-    Route::resource('banner-ad', BannerAdController::class);
+    // Replaced by lookup.items (Banner Ad create/edit now calls OptionLookupController::listListings). Commented out during the lookup consolidation; delete together with its controller method once confirmed.
+    // Route::get('banner-ad/items-by-category', [PromoBannerController::class, 'listListingsByCategory'])->name('admin.promo-banners.listings-by-category');
+    Route::get('banner-ad/existing-banners', [PromoBannerController::class, 'listActiveBanners'])->name('admin.promo-banners.active');
+    Route::resource('banner-ad', PromoBannerController::class)->names('admin.promo-banners');
     /*** Banner Ad Module : END ***/
 
     /*** Package Module : STARTS ***/
     Route::group(['prefix' => 'users-packages'], static function () {
-        Route::get('/', [PackageController::class, 'userPackagesIndex'])->name('package.users.index');
-        Route::get('show', [PackageController::class, 'userPackagesShow'])->name('package.users.show');
+        Route::get('/', [PlanController::class, 'showPurchases'])->name('admin.plan-purchases.index');
+        Route::get('show', [PlanController::class, 'listPurchases'])->name('admin.plan-purchases.list');
     });
 
     Route::group(['prefix' => 'payment-transactions'], static function () {
-        Route::get('/', [PackageController::class, 'paymentTransactionIndex'])->name('package.payment-transactions.index');
-        Route::get('show', [PackageController::class, 'paymentTransactionShow'])->name('package.payment-transactions.show');
-        Route::get('/{id}/receipt', [PackageController::class, 'viewReceipt'])->name('package.payment-transactions.receipt');
+        Route::get('/', [PlanController::class, 'showTransactions'])->name('admin.transactions.index');
+        Route::get('show', [PlanController::class, 'listTransactions'])->name('admin.transactions.list');
+        Route::get('/{id}/receipt', [PlanController::class, 'showReceipt'])->name('admin.transactions.receipt');
     });
 
     Route::group(['prefix' => 'bank-transfer'], static function () {
-        Route::get('/', [PackageController::class, 'bankTransferIndex'])->name('package.bank-transfer.index');
-        Route::get('/show', [PackageController::class, 'bankTransferShow'])->name('package.bank-transfer.show');
-        Route::put('/{id}/update', [PackageController::class, 'updateStatus'])->name('package.bank-transfer.update-status');
+        Route::get('/', [PlanController::class, 'showBankTransfers'])->name('admin.bank-transfers.index');
+        Route::get('/show', [PlanController::class, 'listBankTransfers'])->name('admin.bank-transfers.list');
+        Route::put('/{id}/update', [PlanController::class, 'reviewBankTransfer'])->name('admin.bank-transfers.review');
     });
     // Ad Packages (type item_listing) — sidebar Package Management → Ad Packages.
-    Route::put('ad-packages/{id}/discontinue', [AdPackageController::class, 'discontinue'])->name('ad-packages.discontinue');
-    Route::resource('ad-packages', AdPackageController::class)->except(['destroy']);
+    Route::put('ad-packages/{id}/discontinue', [ListingPlanController::class, 'retire'])->name('admin.listing-plans.retire');
+    Route::resource('ad-packages', ListingPlanController::class)->except(['destroy'])->names('admin.listing-plans');
 
     // Featured Packages (type advertisement) — sidebar Package Management → Featured Packages.
-    Route::put('featured-packages/{id}/discontinue', [FeaturedPackageController::class, 'discontinue'])->name('featured-packages.discontinue');
-    Route::resource('featured-packages', FeaturedPackageController::class)->except(['destroy']);
+    Route::put('featured-packages/{id}/discontinue', [PromotionPlanController::class, 'retire'])->name('admin.promotion-plans.retire');
+    Route::resource('featured-packages', PromotionPlanController::class)->except(['destroy'])->names('admin.promotion-plans');
 
     // Legacy URL: /package was the combined Ad + Featured package list before the two were split
     // into their own sidebar entries. Kept only so old bookmarks / links land on Ad Packages.
-    Route::get('package', fn () => to_route('ad-packages.index'))->name('package.index');
+    Route::get('package', fn () => to_route('admin.listing-plans.index'))->name('admin.plans.index');
     /*** Package Module : ENDS ***/
 
     /*** Report Reason Module : START ***/
     // Route::group(['prefix' => 'report-reasons'], static function () {
     // });
-    Route::get('user-report', [ReportReasonController::class, 'usersReports'])->name('report-reasons.user-reports.index');
-    Route::get('user-report/show', [ReportReasonController::class, 'userReportsShow'])->name('report-reasons.user-reports.show');
-    Route::resource('report-reasons', ReportReasonController::class);
+    Route::get('user-report', [AbuseReasonController::class, 'showMemberReports'])->name('admin.member-reports.index');
+    Route::get('user-report/show', [AbuseReasonController::class, 'listMemberReports'])->name('admin.member-reports.list');
+    Route::resource('report-reasons', AbuseReasonController::class)->names('admin.abuse-reasons');
     /*** Report Reason Module : END ***/
 
     /*** Notification Module : START ***/
     Route::group(['prefix' => 'notification'], static function () {
-        Route::delete('/batch-delete', [NotificationController::class, 'batchDelete'])->name('notification.batch.delete');
+        Route::delete('/batch-delete', [AnnouncementController::class, 'removeSelected'])->name('admin.announcements.remove-selected');
     });
-    Route::resource('notification', NotificationController::class);
+    Route::resource('notification', AnnouncementController::class)->names('admin.announcements');
     /*** Notification Module : END ***/
 
     /*** Feature Section Module : START ***/
-    // Replaced by lookup.items (Feature Section form now calls AdminLookupController::items). Commented out during the lookup consolidation; delete together with its controller method once confirmed.
-    // Route::get('feature-section/items-by-category', [FeatureSectionController::class, 'itemsByCategory'])->name('feature-section.items-by-category');
-    // Unused: no view or JS calls it. Commented out during the lookup consolidation; delete together with FeatureSectionController::itemsByIds() once confirmed.
-    // Route::get('feature-section/items-by-ids', [FeatureSectionController::class, 'itemsByIds'])->name('feature-section.items-by-ids');
-    Route::resource('feature-section', FeatureSectionController::class);
+    // Replaced by lookup.items (Feature Section form now calls OptionLookupController::listListings). Commented out during the lookup consolidation; delete together with its controller method once confirmed.
+    // Route::get('feature-section/items-by-category', [SpotlightController::class, 'listListingsByCategory'])->name('admin.spotlights.listings-by-category');
+    // Unused: no view or JS calls it. Commented out during the lookup consolidation; delete together with SpotlightController::listListingsByIds() once confirmed.
+    // Route::get('feature-section/items-by-ids', [SpotlightController::class, 'listListingsByIds'])->name('admin.spotlights.listings-by-ids');
+    Route::resource('feature-section', SpotlightController::class)->names('admin.spotlights');
     /*** Feature Section Module : END ***/
 
     /*** Home Screen Section Module : START ***/
     Route::group(['prefix' => 'home-screen-sections'], static function () {
-        Route::get('/', [HomeScreenSectionController::class, 'index'])->name('home-screen-section.index');
-        Route::get('/popular-categories', [HomeScreenSectionController::class, 'popularCategoriesIndex'])->name('home-screen-section.popular-categories.index');
-        Route::get('/popular-categories/create', [HomeScreenSectionController::class, 'popularCategoriesCreate'])->name('home-screen-section.popular-categories.create');
-        Route::get('/popular-categories/list', [HomeScreenSectionController::class, 'popularCategoriesList'])->name('home-screen-section.popular-categories.list');
-        // Replaced by lookup.categories?exclude_popular=1 (Home Screen popular categories). Commented out during the lookup consolidation; delete together with HomeScreenSectionController::popularCategoryOptionsList() once confirmed.
-        // Route::get('/popular-categories/category-options', [HomeScreenSectionController::class, 'popularCategoryOptionsList'])->name('home-screen-section.popular-categories.category-options');
-        Route::post('/popular-categories', [HomeScreenSectionController::class, 'storePopularCategory'])->name('home-screen-section.popular-categories.store');
-        Route::delete('/popular-categories/{id}', [HomeScreenSectionController::class, 'deletePopularCategory'])->name('home-screen-section.popular-categories.delete');
-        Route::get('/popular-categories/order', [HomeScreenSectionController::class, 'popularCategoriesOrder'])->name('home-screen-section.popular-categories.order');
-        Route::post('/popular-categories/change-order', [HomeScreenSectionController::class, 'updatePopularCategoryOrder'])->name('home-screen-section.popular-categories.change-order');
+        Route::get('/', [HomeLayoutController::class, 'index'])->name('admin.home-layout.index');
+        Route::get('/popular-categories', [HomeLayoutController::class, 'showPopularCategories'])->name('admin.home-layout.popular-categories.index');
+        Route::get('/popular-categories/create', [HomeLayoutController::class, 'showPopularCategoryForm'])->name('admin.home-layout.popular-categories.create');
+        Route::get('/popular-categories/list', [HomeLayoutController::class, 'listPopularCategories'])->name('admin.home-layout.popular-categories.list');
+        // Replaced by lookup.categories?exclude_popular=1 (Home Screen popular categories). Commented out during the lookup consolidation; delete together with HomeLayoutController::listCategoryOptions() once confirmed.
+        // Route::get('/popular-categories/category-options', [HomeLayoutController::class, 'listCategoryOptions'])->name('admin.home-layout.popular-categories.options');
+        Route::post('/popular-categories', [HomeLayoutController::class, 'addPopularCategories'])->name('admin.home-layout.popular-categories.store');
+        Route::delete('/popular-categories/{id}', [HomeLayoutController::class, 'removePopularCategory'])->name('admin.home-layout.popular-categories.remove');
+        Route::get('/popular-categories/order', [HomeLayoutController::class, 'showPopularCategorySort'])->name('admin.home-layout.popular-categories.sort');
+        Route::post('/popular-categories/change-order', [HomeLayoutController::class, 'savePopularCategorySort'])->name('admin.home-layout.popular-categories.sort.save');
     });
     /*** Home Screen Section Module : END ***/
 
     /*** Roles Module : END ***/
-    Route::get('/roles-list', [RoleController::class, 'list'])->name('roles.list');
-    Route::resource('roles', RoleController::class);
+    Route::get('/roles-list', [StaffRoleController::class, 'listRoles'])->name('admin.staff-roles.list');
+    Route::resource('roles', StaffRoleController::class)->names('admin.staff-roles');
     /*** Roles Module : END ***/
 
     /*** Tips Module : END ***/
-    Route::resource('tips', TipController::class);
+    Route::resource('tips', SafetyTipController::class)->names('admin.safety-tips');
     /*** Tips Module : END ***/
 
     /*** Blog Module : END ***/
     // Before the resource route, whose blog/{blog} would otherwise catch this URL.
-    Route::get('blog/categories', [BlogController::class, 'categories'])->name('blog.categories');
-    Route::resource('blog', BlogController::class);
-    Route::resource('blog-category', BlogCategoryController::class);
+    Route::get('blog/categories', [ArticleController::class, 'listCategories'])->name('admin.articles.categories');
+    Route::resource('blog', ArticleController::class)->names('admin.articles');
+    Route::resource('blog-category', ArticleCategoryController::class)->names('admin.article-categories');
     /*** Blog Module : END ***/
 
-    Route::resource('faq', FaqController::class);
+    Route::resource('faq', HelpTopicController::class)->names('admin.help-topics');
 
-    Route::resource('currency', CurrencyController::class);
-    Route::get('currency/country/{country}/data', [CurrencyController::class, 'getCountryCurrencyData'])->name('currency.country-data');
+    Route::resource('currency', CurrencySetupController::class)->names('admin.currencies');
+    Route::get('currency/country/{country}/data', [CurrencySetupController::class, 'showCountryCurrency'])->name('admin.currencies.country-data');
 
     Route::group(['prefix' => 'countries'], static function () {
-        Route::get('/', [PlaceController::class, 'countryIndex'])->name('countries.index');
-        Route::get('/show', [PlaceController::class, 'countryShow'])->name('countries.show');
-        Route::post('/import', [PlaceController::class, 'importCountry'])->name('countries.import');
-        Route::delete('/{id}/delete', [PlaceController::class, 'destroyCountry'])->name('countries.destroy');
-        Route::get('/country-translation', [PlaceController::class, 'showCountryTranslations'])->name('countries.translation');
-        Route::put('/update-country-translation', [PlaceController::class, 'updateCountriesTranslations'])->name('countries.translation.update');
+        Route::get('/', [GeoRegionController::class, 'showCountries'])->name('admin.regions.countries.index');
+        Route::get('/show', [GeoRegionController::class, 'listCountries'])->name('admin.regions.countries.list');
+        Route::post('/import', [GeoRegionController::class, 'importCountries'])->name('admin.regions.countries.import');
+        Route::delete('/{id}/delete', [GeoRegionController::class, 'removeCountry'])->name('admin.regions.countries.remove');
+        Route::get('/country-translation', [GeoRegionController::class, 'showCountryTranslationForm'])->name('admin.regions.countries.translations');
+        Route::put('/update-country-translation', [GeoRegionController::class, 'saveCountryTranslations'])->name('admin.regions.countries.translations.save');
     });
 
     Route::group(['prefix' => 'states'], static function () {
-        Route::get('/', [PlaceController::class, 'stateIndex'])->name('states.index');
-        Route::get('/show', [PlaceController::class, 'stateShow'])->name('states.show');
-        Route::get('/search', [PlaceController::class, 'stateSearch'])->name('states.search');
-        Route::delete('/{id}/delete', [PlaceController::class, 'destroyState'])->name('states.destroy');
-        Route::get('/state-translation', [PlaceController::class, 'showStatesTranslations'])->name('states.translation');
-        Route::put('/update-state-translation', [PlaceController::class, 'updateStatesTranslations'])->name('states.translation.update');
+        Route::get('/', [GeoRegionController::class, 'showStates'])->name('admin.regions.states.index');
+        Route::get('/show', [GeoRegionController::class, 'listStates'])->name('admin.regions.states.list');
+        Route::get('/search', [GeoRegionController::class, 'searchStates'])->name('admin.regions.states.search');
+        Route::delete('/{id}/delete', [GeoRegionController::class, 'removeState'])->name('admin.regions.states.remove');
+        Route::get('/state-translation', [GeoRegionController::class, 'showStateTranslationForm'])->name('admin.regions.states.translations');
+        Route::put('/update-state-translation', [GeoRegionController::class, 'saveStateTranslations'])->name('admin.regions.states.translations.save');
     });
 
     Route::group(['prefix' => 'cities'], static function () {
-        Route::get('/', [PlaceController::class, 'cityIndex'])->name('cities.index');
-        Route::get('/create', [PlaceController::class, 'cityCreate'])->name('cities.create');
-        Route::get('/show', [PlaceController::class, 'cityShow'])->name('cities.show');
-        Route::get('/search', [PlaceController::class, 'citySearch'])->name('cities.search');
-        Route::get('/city-translation', [PlaceController::class, 'showCitiesTranslations'])->name('cities.translation');
-        Route::put('/update-city-translation', [PlaceController::class, 'updateCitiesTranslations'])->name('cities.translation.update');
+        Route::get('/', [GeoRegionController::class, 'showCities'])->name('admin.regions.cities.index');
+        Route::get('/create', [GeoRegionController::class, 'showCityForm'])->name('admin.regions.cities.create');
+        Route::get('/show', [GeoRegionController::class, 'listCities'])->name('admin.regions.cities.list');
+        Route::get('/search', [GeoRegionController::class, 'searchCities'])->name('admin.regions.cities.search');
+        Route::get('/city-translation', [GeoRegionController::class, 'showCityTranslationForm'])->name('admin.regions.cities.translations');
+        Route::put('/update-city-translation', [GeoRegionController::class, 'saveCityTranslations'])->name('admin.regions.cities.translations.save');
     });
-    Route::get('/city-translations/{state}', [PlaceController::class, 'loadStateCities']);
+    Route::get('/city-translations/{state}', [GeoRegionController::class, 'listCitiesForState']);
     /*** Area Module : START ***/
     Route::group(['prefix' => 'area'], static function () {
-        Route::get('/', [PlaceController::class, 'createArea'])->name('area.index');
-        Route::get('/create', [PlaceController::class, 'areaCreate'])->name('area.add');
-        Route::post('/create', [PlaceController::class, 'addArea'])->name('area.create');
-        Route::get('/show/{id}', [PlaceController::class, 'areaShow'])->name('area.show');
-        Route::put('/{id}/update-area', [PlaceController::class, 'updateArea'])->name('area.update');
-        Route::delete('/{id}/delete-area', [PlaceController::class, 'destroyArea'])->name('area.destroy');
-        Route::post('/create-city', [PlaceController::class, 'addCity'])->name('city.create');
-        Route::put('/{id}/update', [PlaceController::class, 'updateCity'])->name('city.update');
-        Route::delete('/{id}/delete', [PlaceController::class, 'destroyCity'])->name('city.destroy');
+        Route::get('/', [GeoRegionController::class, 'showAreas'])->name('admin.regions.areas.index');
+        Route::get('/create', [GeoRegionController::class, 'showAreaForm'])->name('admin.regions.areas.create');
+        Route::post('/create', [GeoRegionController::class, 'storeArea'])->name('admin.regions.areas.store');
+        Route::get('/show/{id}', [GeoRegionController::class, 'listAreas'])->name('admin.regions.areas.list');
+        Route::put('/{id}/update-area', [GeoRegionController::class, 'changeArea'])->name('admin.regions.areas.update');
+        Route::delete('/{id}/delete-area', [GeoRegionController::class, 'removeArea'])->name('admin.regions.areas.remove');
+        Route::post('/create-city', [GeoRegionController::class, 'storeCity'])->name('admin.regions.cities.store');
+        Route::put('/{id}/update', [GeoRegionController::class, 'changeCity'])->name('admin.regions.cities.update');
+        Route::delete('/{id}/delete', [GeoRegionController::class, 'removeCity'])->name('admin.regions.cities.remove');
     });
     // Area Translation Routes
-    Route::get('/area-translations', [PlaceController::class, 'areaTranslation'])->name('areas.translation');
-    Route::get('/area-translations/{city}', [PlaceController::class, 'loadCityAreas']);
-    Route::put('/area-translations/update', [PlaceController::class, 'updateAreasTranslations'])->name('areas.translation.update');
+    Route::get('/area-translations', [GeoRegionController::class, 'showAreaTranslationForm'])->name('admin.regions.areas.translations');
+    Route::get('/area-translations/{city}', [GeoRegionController::class, 'listAreasForCity']);
+    Route::put('/area-translations/update', [GeoRegionController::class, 'saveAreaTranslations'])->name('admin.regions.areas.translations.save');
     Route::group(['prefix' => 'contact-us'], static function () {
-        Route::get('/', [Controller::class, 'contactUsUIndex'])->name('contact-us.index');
-        Route::get('/show', [Controller::class, 'contactUsShow'])->name('contact-us.show');
+        Route::get('/', [Controller::class, 'showContactMessages'])->name('admin.contact-messages.index');
+        Route::get('/show', [Controller::class, 'listContactMessages'])->name('admin.contact-messages.list');
     });
     /*** Area Module : END ***/
 });
 
 // Apache rewrites /storage/{path}?w=..&h=..&q=.. straight to index.php, keeping the original URI.
 // Nginx instead rewrites to /image-resize/{path}, so both prefixes are routed here.
-Route::get('/storage/{path}', [ImageResizeController::class, 'resize'])
+Route::get('/storage/{path}', [MediaResizeController::class, 'renderResized'])
     ->where('path', '.*')
-    ->name('image-resize.storage');
-Route::get('/image-resize/{path}', [ImageResizeController::class, 'resize'])
+    ->name('media.storage');
+Route::get('/image-resize/{path}', [MediaResizeController::class, 'renderResized'])
     ->where('path', '.*')
-    ->name('image-resize');
+    ->name('media.resize');
 
 
 
@@ -687,5 +687,5 @@ Route::get('/run-scheduler', function () {
 });
 
 // Access Restoration Routes
-Route::get('restore-access', [\App\Http\Controllers\AccessRestorationController::class, 'show'])->name('restore.access.show');
-Route::post('restore-access', [\App\Http\Controllers\AccessRestorationController::class, 'recover'])->name('restore.access');
+Route::get('restore-access', [\App\Http\Controllers\AccessRecoveryController::class, 'showRecoveryForm'])->name('admin.recovery.form');
+Route::post('restore-access', [\App\Http\Controllers\AccessRecoveryController::class, 'restoreAccess'])->name('admin.recovery.submit');

@@ -16,10 +16,10 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('tips.index') }}">< {{__("Back to All Tips")}} </a>
+            <a class="btn btn-primary" href="{{ route('admin.safety-tips.index') }}">< {{__("Back to All Tips")}} </a>
         </div>
         <div class="row">
-            <form class="form-redirection" action="{{ route('tips.update',$tip->id) }}" method="POST" data-parsley-validate enctype="multipart/form-data" data-success-function="successFunction">
+            <form class="form-redirection" action="{{ route('admin.safety-tips.update',$tip->id) }}" method="POST" data-parsley-validate enctype="multipart/form-data" data-success-function="successFunction">
                 @csrf
                 <input type="hidden" name="_method" value="PUT">
                 <div class="col-md-12">
@@ -74,7 +74,7 @@
     <script>
         function successFunction() {
             setTimeout(function () {
-                window.location.href = "{{ route('tips.index') }}";
+                window.location.href = "{{ route('admin.safety-tips.index') }}";
             }, 1000)
         }
     </script>

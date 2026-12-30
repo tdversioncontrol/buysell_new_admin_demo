@@ -25,27 +25,27 @@ use Illuminate\Support\Str;
  */
 class DummyDataService
 {
-    public const PLACEHOLDER_IMAGE = 'dummy/placeholder.png';
+    public const FALLBACK_IMAGE = 'dummy/placeholder.png';
 
     /** Storage folder of the per-category images copied from a CSV catalog. */
-    private const CATEGORY_IMAGE_DIR = 'dummy/categories/';
+    private const CATEGORY_IMAGE_FOLDER = 'dummy/categories/';
 
     /**
      * Modules with their own CSV catalog (public_path folder) instead of the generic SQL dump.
      * The folder holds main.csv, sub-cars.csv, sub-others.csv, children.csv (the category
      * bulk-upload format) and images/{slug}.png.
      */
-    private const CSV_CATALOGS = [];
+    private const CATALOG_SOURCES = [];
 
-    private const CSV_FILES = ['main.csv', 'sub-cars.csv', 'sub-others.csv', 'children.csv'];
+    private const CATALOG_FILES = ['main.csv', 'sub-cars.csv', 'sub-others.csv', 'children.csv'];
 
     /**
      * The CSVs reference parents by the ID the rows had in the source database: the
      * files are numbered consecutively in the order above, starting here.
      */
-    private const CSV_FIRST_ID = 674;
+    private const CATALOG_START_ID = 674;
 
-    private const LOCATIONS = [
+    private const SAMPLE_LOCATIONS = [
         ['city' => 'New York', 'state' => 'New York', 'country' => 'United States', 'latitude' => 40.7128, 'longitude' => -74.0060],
         ['city' => 'Los Angeles', 'state' => 'California', 'country' => 'United States', 'latitude' => 34.0522, 'longitude' => -118.2437],
         ['city' => 'London', 'state' => 'England', 'country' => 'United Kingdom', 'latitude' => 51.5074, 'longitude' => -0.1278],
@@ -58,12 +58,12 @@ class DummyDataService
         ['city' => 'Berlin', 'state' => 'Berlin', 'country' => 'Germany', 'latitude' => 52.5200, 'longitude' => 13.4050],
     ];
 
-    private const ADJECTIVES = [
+    private const TITLE_WORDS = [
         'Brand New', 'Barely Used', 'Premium', 'Stylish', 'Reliable', 'Affordable',
         'Top Quality', 'Well Maintained', 'Classic', 'Modern', 'Imported', 'Genuine',
     ];
 
-    private const DESCRIPTION_LINES = [
+    private const SAMPLE_DESCRIPTIONS = [
         'In excellent condition and works perfectly.',
         'Used only for a few months, kept with great care.',
         'Selling because of relocation, price slightly negotiable.',
@@ -74,7 +74,7 @@ class DummyDataService
         'Urgent sale, serious buyers only.',
     ];
 
-    private const TEXT_SAMPLES = ['Standard', 'Premium', 'Original', 'Universal', 'Classic', 'Custom'];
+    private const SAMPLE_TEXTS = ['Standard', 'Premium', 'Original', 'Universal', 'Classic', 'Custom'];
 
     /* ---------------------------------------------------------------------
      | Status
@@ -135,7 +135,7 @@ class DummyDataService
             return false;
         }
 
-        $csvFolder = self::CSV_CATALOGS[Module::whereKey($moduleId)->value('slug')] ?? null;
+        $csvFolder = self::CATALOG_SOURCES[Module::whereKey($moduleId)->value('slug')] ?? null;
         if ($csvFolder !== null) {
             $this->ensurePlaceholderImage();
             DB::transaction(fn () => $this->importCsvCatalog($moduleId, public_path($csvFolder)));
@@ -178,9 +178,9 @@ class DummyDataService
         $languages = Language::where('code', '!=', 'en')->get();
         $idMap = [];
         $sequences = [];
-        $oldId = self::CSV_FIRST_ID;
+        $oldId = self::CATALOG_START_ID;
 
-        foreach (self::CSV_FILES as $file) {
+        foreach (self::CATALOG_FILES as $file) {
             foreach ($this->readCsv("{$folder}/{$file}") as $row) {
                 $parentKey = $row['Parent Category ID'] !== '' ? (int) $row['Parent Category ID'] : 0;
                 if ($parentKey !== 0 && !isset($idMap[$parentKey])) {
@@ -255,10 +255,10 @@ class DummyDataService
         $key = preg_replace('/-\d+$/', '', pathinfo($csvImage, PATHINFO_FILENAME));
         $source = "{$folder}/images/" . Str::slug($key) . '.png';
         if ($key === '' || !is_file($source)) {
-            return self::PLACEHOLDER_IMAGE;
+            return self::FALLBACK_IMAGE;
         }
 
-        $target = self::CATEGORY_IMAGE_DIR . basename($source);
+        $target = self::CATEGORY_IMAGE_FOLDER . basename($source);
         if (!Storage::disk('public')->exists($target)) {
             Storage::disk('public')->put($target, file_get_contents($source));
         }
@@ -272,7 +272,7 @@ class DummyDataService
      */
     private function ensurePlaceholderImage(): void
     {
-        if (Storage::disk('public')->exists(self::PLACEHOLDER_IMAGE)) {
+        if (Storage::disk('public')->exists(self::FALLBACK_IMAGE)) {
             return;
         }
 
@@ -281,7 +281,7 @@ class DummyDataService
             throw new \RuntimeException("Placeholder image not found at: {$source}");
         }
 
-        Storage::disk('public')->put(self::PLACEHOLDER_IMAGE, file_get_contents($source));
+        Storage::disk('public')->put(self::FALLBACK_IMAGE, file_get_contents($source));
     }
 
     /**
@@ -309,7 +309,7 @@ class DummyDataService
                     'module_id'          => $moduleId,
                     'parent_category_id' => $oldParentId !== null ? $idMap[(int) $oldParentId] : null,
                     'sequence'           => $row['sequence'] !== null ? (int) $row['sequence'] : null,
-                    'image'              => self::PLACEHOLDER_IMAGE,
+                    'image'              => self::FALLBACK_IMAGE,
                     'description'        => $row['description'],
                     'status'             => (int) $row['status'],
                     'slug'               => HelperService::generateUniqueSlug(new Category(), (string) $row['slug']),
@@ -348,7 +348,7 @@ class DummyDataService
                 'name'       => $row['name'],
                 'module_id'  => $moduleId,
                 'type'       => $row['type'],
-                'image'      => self::PLACEHOLDER_IMAGE,
+                'image'      => self::FALLBACK_IMAGE,
                 'required'   => (int) ($row['required'] ?? 0),
                 'values'     => $row['values'],
                 'min_length' => $row['min_length'] !== null ? (int) $row['min_length'] : null,
@@ -414,10 +414,10 @@ class DummyDataService
             /** @var Category $category */
             $category = $leafCategories->random();
             $categoryChainIds = $this->categoryChainIds($category);
-            $location = self::LOCATIONS[array_rand(self::LOCATIONS)];
-            $name = self::ADJECTIVES[array_rand(self::ADJECTIVES)] . ' ' . $category->getRawOriginal('name');
+            $location = self::SAMPLE_LOCATIONS[array_rand(self::SAMPLE_LOCATIONS)];
+            $name = self::TITLE_WORDS[array_rand(self::TITLE_WORDS)] . ' ' . $category->getRawOriginal('name');
 
-            $descriptionLines = (array) array_rand(array_flip(self::DESCRIPTION_LINES), 3);
+            $descriptionLines = (array) array_rand(array_flip(self::SAMPLE_DESCRIPTIONS), 3);
             $pricing = $this->randomPricing($pricingModes);
 
             $item = new Item();
@@ -445,7 +445,7 @@ class DummyDataService
 
             ItemImages::insert([
                 'item_id'    => $item->id,
-                'image'      => self::PLACEHOLDER_IMAGE,
+                'image'      => self::FALLBACK_IMAGE,
                 'is_default' => 1,
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -573,7 +573,7 @@ class DummyDataService
                 return [(string) random_int(1, 99)];
             case 'textbox':
             case 'textarea':
-                return [self::TEXT_SAMPLES[array_rand(self::TEXT_SAMPLES)]];
+                return [self::SAMPLE_TEXTS[array_rand(self::SAMPLE_TEXTS)]];
             default: // fileinput and anything unknown
                 return null;
         }
@@ -734,7 +734,7 @@ class DummyDataService
 
         // Per-category images copied from a CSV catalog; the shared placeholder stays.
         $images = $rows->whereIn('id', $removedIds)->pluck('image')
-            ->filter(fn ($image) => str_starts_with((string) $image, self::CATEGORY_IMAGE_DIR))
+            ->filter(fn ($image) => str_starts_with((string) $image, self::CATEGORY_IMAGE_FOLDER))
             ->all();
         Storage::disk('public')->delete($images);
 

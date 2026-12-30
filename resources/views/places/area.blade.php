@@ -18,8 +18,8 @@
         @can('area-create')
             <div class="row m-3">
                 <div class="col-12 text-end">
-                    <a data-side-drawer href="{{ route('area.add') }}" class="btn btn-primary me-2">+ {{ __('Add Area') }}</a>
-                    <a href="{{ route('areas.translation') }}" class="btn btn-primary">
+                    <a data-side-drawer href="{{ route('admin.regions.areas.create') }}" class="btn btn-primary me-2">+ {{ __('Add Area') }}</a>
+                    <a href="{{ route('admin.regions.areas.translations') }}" class="btn btn-primary">
                         <i class="fa fa-language me-2"></i> {{ __('Translate Areas') }}
                     </a>
                 </div>
@@ -55,7 +55,7 @@
 
                         <x-data-table
                             id="table_list"
-                            :url="route('area.show',1)"
+                            :url="route('admin.regions.areas.list',1)"
                             toolbar-id="filters"
                             :toolbar-slot="$filtersHtml"
                             click-to-select

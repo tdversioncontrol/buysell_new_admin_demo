@@ -39,7 +39,7 @@
                                 @endphp
                                 <x-data-table
                                     id="table_list"
-                                    :url="route('package.bank-transfer.show')"
+                                    :url="route('admin.bank-transfers.list')"
                                     click-to-select
                                     fixed-columns
                                     table-name="packages"

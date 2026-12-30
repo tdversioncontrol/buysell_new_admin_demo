@@ -53,8 +53,8 @@ class AppUrlTest extends TestCase
             preg_match('/baseUrl:\s*("[^"\r\n]+")/', $html, $matches);
 
             $this->assertSame($base.'/', json_decode($matches[1], true));
-            $this->assertSame($base.'/category/4/subcategories', route('category.subcategories', 4));
-            $this->assertSame($base.'/category/4/custom-fields', route('category.custom-fields', 4));
+            $this->assertSame($base.'/category/4/subcategories', route('admin.categories.subcategories', 4));
+            $this->assertSame($base.'/category/4/custom-fields', route('admin.categories.custom-fields', 4));
             $this->assertStringContainsString($base.'/assets/js/custom/app-url.js', $html);
         }
     }

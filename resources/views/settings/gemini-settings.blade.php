@@ -16,7 +16,7 @@
 
 @section('content')
     <section class="section">
-        <form method="POST" action="{{ route('settings.gemini-settings.store') }}" data-parsley-validate class="create-form" data-success-function="formSuccessFunction">
+        <form method="POST" action="{{ route('admin.preferences.gemini.save') }}" data-parsley-validate class="create-form" data-success-function="formSuccessFunction">
         @csrf
 
         <div class="row">
@@ -229,7 +229,7 @@
                 loadingDiv.removeClass('d-none');
 
                 $.ajax({
-                    url: '{{ route("settings.gemini-settings.fetch-models") }}',
+                    url: '{{ route("admin.preferences.gemini.models") }}',
                     method: 'POST',
                     headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                     data: { api_key: apiKey },
@@ -279,7 +279,7 @@
                 loadingDiv.removeClass('d-none');
 
                 $.ajax({
-                    url: '{{ route("settings.gemini-settings.clear-cache") }}',
+                    url: '{{ route("admin.preferences.gemini.flush-cache") }}',
                     method: 'POST',
                     headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                     success: function (response) {

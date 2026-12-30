@@ -24,7 +24,7 @@
                             {{ __('Add Options') }}</a>
                     @endif
         </div>
-        <form action="{{ route('custom-fields.update', $custom_field->id) }}" class="edit-form"
+        <form action="{{ route('admin.listing-fields.update', $custom_field->id) }}" class="edit-form"
             data-success-function="afterCustomFieldUpdate" method="POST" data-parsley-validate
             enctype="multipart/form-data">
             @method('PUT')
@@ -252,7 +252,7 @@
                     <div class="card">
                         <div class="card-body">
                             <table class="table table-borderless table-striped" id="table_list"
-                                   data-toggle="table" data-url="{{ route('custom-fields.value.show', $custom_field->id) }}"
+                                   data-toggle="table" data-url="{{ route('admin.listing-fields.values.list', $custom_field->id) }}"
                                    data-click-to-select="true"
                                    data-page-list="[5, 10, 20, 50, 100, 200]" data-search="true" data-search-align="right"
                                    data-toolbar="#toolbar" data-show-columns="true" data-show-refresh="true"
@@ -284,7 +284,7 @@
                                 aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ route('custom-fields.value.add', $custom_field->id) }}"
+                            <form action="{{ route('admin.listing-fields.values.store', $custom_field->id) }}"
                                 class="create-form form-horizontal" enctype="multipart/form-data" method="POST"
                                 data-parsley-validate>
                                 @csrf
@@ -318,7 +318,7 @@
                                 aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ route('custom-fields.value.update', $custom_field->id) }}"
+                            <form action="{{ route('admin.listing-fields.values.update', $custom_field->id) }}"
                                 class="edit-form form-horizontal" enctype="multipart/form-data" method="POST"
                                 data-parsley-validate>
                                 @csrf
@@ -411,7 +411,7 @@
         $(document).on('change', '#module_id', function() {
             const root = document.querySelector('#category_selection_scope');
             if (!root || !window.CategoryScope || !this.value) return;
-            $.get("{{ route('lookup.categories') }}", {module_id: this.value}, function(response) {
+            $.get("{{ route('admin.options.categories') }}", {module_id: this.value}, function(response) {
                 window.CategoryScope.render(root, response.data || []);
             });
         });
@@ -424,7 +424,7 @@
 
         function afterCustomFieldUpdate() {
             setTimeout(function() {
-                window.location.href = "{{ route('custom-fields.index') }}"
+                window.location.href = "{{ route('admin.listing-fields.index') }}"
             }, 1000)
         }
 

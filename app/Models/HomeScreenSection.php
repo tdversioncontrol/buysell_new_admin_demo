@@ -25,7 +25,7 @@ class HomeScreenSection extends Model
 
     // The app's home screen sections and their fixed position (all_ads always last) —
     // every module gets one row per type (unique on module_id + section_type).
-    public const DEFAULTS = [
+    public const SECTION_POSITIONS = [
         'all_categories' => 1,
         'slider' => 2,
         'popular_categories' => 3,
@@ -39,7 +39,7 @@ class HomeScreenSection extends Model
     {
         $existing = static::where('module_id', $moduleId)->pluck('section_type')->all();
 
-        foreach (array_keys(array_diff_key(static::DEFAULTS, array_flip($existing))) as $type) {
+        foreach (array_keys(array_diff_key(static::SECTION_POSITIONS, array_flip($existing))) as $type) {
             static::create([
                 'module_id' => $moduleId,
                 'section_type' => $type,
@@ -48,12 +48,12 @@ class HomeScreenSection extends Model
         }
     }
 
-    // Home screen order: the fixed DEFAULTS positions (not admin-reorderable).
+    // Home screen order: the fixed SECTION_POSITIONS (not admin-reorderable).
     public function scopeOrdered($query)
     {
-        $cases = collect(static::DEFAULTS)->map(fn (int $position) => "WHEN ? THEN {$position}")->implode(' ');
+        $cases = collect(static::SECTION_POSITIONS)->map(fn (int $position) => "WHEN ? THEN {$position}")->implode(' ');
 
-        return $query->orderByRaw("CASE section_type {$cases} ELSE " . (count(static::DEFAULTS) + 1) . ' END', array_keys(static::DEFAULTS));
+        return $query->orderByRaw("CASE section_type {$cases} ELSE " . (count(static::SECTION_POSITIONS) + 1) . ' END', array_keys(static::SECTION_POSITIONS));
     }
 
     public function scopeActive($query)

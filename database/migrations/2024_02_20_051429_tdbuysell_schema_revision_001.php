@@ -40,7 +40,7 @@ return new class extends Migration {
             $table->foreignId('category_id')->references('id')->on('categories')->onDelete('cascade');
             $table->foreignId('custom_field_id')->references('id')->on('custom_fields')->onDelete('cascade');
             $table->timestamps();
-            // CustomFieldController upserts on this pair; PostgreSQL's ON CONFLICT needs a matching unique index
+            // ListingFieldController upserts on this pair; PostgreSQL's ON CONFLICT needs a matching unique index
             $table->unique(['custom_field_id', 'category_id']);
         });
 

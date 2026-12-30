@@ -7,7 +7,7 @@ use App\Http\Requests\Admin\AdminJsonRequest;
 /**
  * GET lookup/categories — active categories for admin pickers, as a flat list with tree levels.
  *
- * Callers (keep in sync with PERMISSIONS when a form starts / stops using it):
+ * Callers (keep in sync with ALLOWED_ABILITIES when a form starts / stops using it):
  *  - Slider create                               (slider-create)
  *  - Banner Ad create / edit                     (banner-ad-create, banner-ad-update)
  *  - Feature Section create / edit               (feature-section-create, feature-section-update)
@@ -17,7 +17,7 @@ use App\Http\Requests\Admin\AdminJsonRequest;
  */
 class LookupCategoriesRequest extends AdminJsonRequest
 {
-    protected const PERMISSIONS = [
+    protected const ALLOWED_ABILITIES = [
         'slider-create',
         'banner-ad-create',
         'banner-ad-update',

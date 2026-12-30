@@ -17,11 +17,11 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('cities.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.regions.cities.index') }}">
                 < {{ __('Back to Cities') }} </a>
         </div>
         <div class="row">
-            <form class="create-form" id="city-create-form" action="{{ route('city.create') }}" method="POST" data-parsley-validate enctype="multipart/form-data">
+            <form class="create-form" id="city-create-form" action="{{ route('admin.regions.cities.store') }}" method="POST" data-parsley-validate enctype="multipart/form-data">
                 @csrf
                 <div class="col-md-12">
                     <div class="card">

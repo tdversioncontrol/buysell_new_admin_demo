@@ -11,7 +11,7 @@
                 const requestId = ++latestRequest;
                 const current = $category.val();
                 $category.prop('disabled', true);
-                $.get("{{ route('blog.categories') }}", {module_id: $module.val() || ''})
+                $.get("{{ route('admin.articles.categories') }}", {module_id: $module.val() || ''})
                     .done(function (response) {
                         if (requestId !== latestRequest) return; // a newer module choice is loading
                         $category.find('option[value!=""]').remove();

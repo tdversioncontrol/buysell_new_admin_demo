@@ -31,7 +31,7 @@
                         @endphp
                         <x-data-table
                             id="table_list"
-                            :url="route('verification_requests.show')"
+                            :url="route('admin.seller-verifications.requests.list')"
                             click-to-select
                             fixed-columns
                             filter-control

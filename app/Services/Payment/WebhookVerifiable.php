@@ -5,7 +5,7 @@ namespace App\Services\Payment;
 use Illuminate\Http\Request;
 
 // Optional — only plugin gateways with a dashboard-configured webhook
-// implement this. See WebhookController::pluginWebhook().
+// implement this. See PaymentCallbackController::handlePlugin().
 interface WebhookVerifiable
 {
     /**

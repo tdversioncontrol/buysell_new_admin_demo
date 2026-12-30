@@ -17,11 +17,11 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('settings.seo-settings.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.preferences.seo') }}">
                 < {{ __('Back to Seo Settings') }} </a>
         </div>
         <div class="row">
-            <form action="{{ route('seo-setting.update', $seoSetting->id) }}" method="POST" enctype="multipart/form-data" data-parsley-validate class="edit-form">
+            <form action="{{ route('admin.seo-entries.update', $seoSetting->id) }}" method="POST" enctype="multipart/form-data" data-parsley-validate class="edit-form">
                 @csrf
                 @method('PUT')
                 <div class="col-12">

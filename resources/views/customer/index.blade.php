@@ -38,7 +38,7 @@
                 @endphp
                 <x-data-table
                     id="table_list"
-                    :url="route('customer.show',1)"
+                    :url="route('admin.members.show',1)"
                     click-to-select
                     fixed-columns
                     show-export
@@ -59,7 +59,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="resetModal()"></button>
                     </div>
                     <div class="modal-body">
-                        <form class="create-form" action="{{ route('customer.assign.package') }}" method="POST" data-parsley-validate data-success-function="assignApprovalSuccess">
+                        <form class="create-form" action="{{ route('admin.members.assign-plan') }}" method="POST" data-parsley-validate data-success-function="assignApprovalSuccess">
                             @csrf
                             <input type="hidden" name="user_id" id='user_id'>
                             <div id="currency-settings" data-symbol="{{ $currency_symbol }}"  data-position="{{ $currency_symbol_position }}" data-free-ad-listing="{{ $free_ad_listing }}"></div>
@@ -160,7 +160,7 @@
                         <h5 class="modal-title">{{ __('Cancel Subscription') }}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <form id="cancel-subscription-form" class="create-form" action="{{ route('customer.cancel.package') }}" method="POST" data-success-function="cancelPackageSuccess">
+                    <form id="cancel-subscription-form" class="create-form" action="{{ route('admin.members.cancel-plan') }}" method="POST" data-success-function="cancelPackageSuccess">
                         @csrf
                         <input type="hidden" id="cancel-package-id" name="package_id" value="">
 
@@ -217,7 +217,7 @@
         
         function loadActivePackages(userId) {
             $.ajax({
-                url: "{{ route('customer.active.packages') }}",
+                url: "{{ route('admin.members.active-plans') }}",
                 type: 'GET',
                 data: { user_id: userId },
                 success: function(response) {

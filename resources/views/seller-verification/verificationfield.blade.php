@@ -11,7 +11,7 @@
             </div>
             <div class="col-12 col-md-6 text-end">
                 @can('seller-verification-field-create')
-                    <a data-side-drawer href="{{ route('seller-verification.create') }}" class="btn btn-primary mb-0">+ {{__("Create Verification Field")}} </a>
+                    <a data-side-drawer href="{{ route('admin.seller-verifications.create') }}" class="btn btn-primary mb-0">+ {{__("Create Verification Field")}} </a>
                 @endcan
             </div>
         </div>
@@ -38,7 +38,7 @@
                         @endphp
                         <x-data-table
                             id="table_list"
-                            :url="route('verification-field.show')"
+                            :url="route('admin.seller-verifications.fields.list')"
                             click-to-select
                             fixed-columns
                             filter-control

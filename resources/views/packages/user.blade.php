@@ -57,7 +57,7 @@
                                 @endphp
                                 <x-data-table
                                     id="table_list"
-                                    :url="route('package.users.show')"
+                                    :url="route('admin.plan-purchases.list')"
                                     click-to-select
                                     fixed-columns
                                     table-name="packages"

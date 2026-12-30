@@ -6,7 +6,7 @@ namespace App\Services\Plugin;
  * Reads a plugin's `module.json` manifest from `app/Modules/{slug}/module.json`.
  *
  * This is the single place that loads plugin manifests. It is used by
- * PluginLicense, PluginManagerController, LicenseInstaller, and
+ * PluginLicense, ExtensionManagerController, LicenseInstaller, and
  * PluginDiscoveryServiceProvider, so any change to how manifests are
  * located or parsed should be made here.
  */

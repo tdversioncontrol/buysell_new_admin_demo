@@ -1005,7 +1005,7 @@ class HelperService
      *  - Firebase / push-notification keys
      *  - Bank & OTP provider secrets
      */
-    public const MASKED_SETTING_KEYS = [
+    public const HIDDEN_SETTING_KEYS = [
         // --- Google Maps / Location ---
         'place_api_key',
         'google_map_key',
@@ -1111,7 +1111,7 @@ class HelperService
             return $settings;
         }
 
-        foreach (self::MASKED_SETTING_KEYS as $key) {
+        foreach (self::HIDDEN_SETTING_KEYS as $key) {
             if (array_key_exists($key, $settings)) {
                 $settings[$key] = self::maskSettingValue($settings[$key]);
             }
@@ -1134,7 +1134,7 @@ class HelperService
      *
      * To add a new gateway field, just append it here.
      */
-    public const MASKED_PAYMENT_CONFIG_KEYS = [
+    public const HIDDEN_PAYMENT_KEYS = [
         'secret_key',           // Stripe secret, Razorpay secret, PayPal secret, etc.
         'webhook_secret_key',   // Stripe / Flutterwave / PayPal webhook signing secret
         'additional_data_1',    // Gateway-specific extra credential (e.g. PhonePe merchant id, PayTabs profile id)
@@ -1161,7 +1161,7 @@ class HelperService
             return $config;
         }
 
-        foreach (self::MASKED_PAYMENT_CONFIG_KEYS as $key) {
+        foreach (self::HIDDEN_PAYMENT_KEYS as $key) {
             if (array_key_exists($key, $config)) {
                 $config[$key] = self::maskSettingValue($config[$key]);
             }

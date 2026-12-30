@@ -13,7 +13,7 @@
                 </div>
             </div>
 
-            <form method="POST" action="{{ route('change-profile.update') }}" class="create-form-without-reset" enctype="multipart/form-data" data-success-function="successFunction">
+            <form method="POST" action="{{ route('admin.account.profile.save') }}" class="create-form-without-reset" enctype="multipart/form-data" data-success-function="successFunction">
             <div class="row mt-1">
                 <div class="card-body">
                     <div class="form-group row">

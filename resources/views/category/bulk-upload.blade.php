@@ -11,7 +11,7 @@
                 <h4 class="mb-0">@yield('title')</h4>
             </div>
             <div class="col-12 col-md-6 text-end">
-                <a href="{{ route('category.index') }}" class="btn btn-secondary mb-0">
+                <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary mb-0">
                     <i class="fas fa-arrow-left"></i> {{__("Back")}}
                 </a>
             </div>
@@ -159,7 +159,7 @@
                                     </div>
                                     <p class="text-muted small mb-3">{{__("Download these files before starting the bulk upload process")}}</p>
                                     <div class="d-grid gap-2 mt-auto">
-                                        <a href="{{ route('category.bulk-upload.example') }}" class="btn btn-success">
+                                        <a href="{{ route('admin.categories.import.template') }}" class="btn btn-success">
                                             <i class="fas fa-file-csv me-2"></i> <span class="d-none d-sm-inline">{{__("Download Example CSV File")}}</span><span class="d-sm-none">{{__("Example CSV")}}</span>
                                         </a>
                                     </div>
@@ -189,7 +189,7 @@
                         </h5>
                     </div>
                     <div class="card-body p-4">
-                        <form action="{{ route('category.bulk-upload.process') }}" method="POST" class="create-form" enctype="multipart/form-data" id="bulkUploadForm" data-pre-submit-function="preBulkUploadFunction" data-success-function="successBulkUploadFunction">
+                        <form action="{{ route('admin.categories.import.process') }}" method="POST" class="create-form" enctype="multipart/form-data" id="bulkUploadForm" data-pre-submit-function="preBulkUploadFunction" data-success-function="successBulkUploadFunction">
                             @csrf
                             <div class="row">
                                 <div class="col-md-12">
@@ -329,7 +329,7 @@
                 }
 
                 $.ajax({
-                    url: '{{ route("category.bulk-upload.gallery.upload") }}',
+                    url: '{{ route("admin.categories.gallery.store") }}',
                     type: 'POST',
                     data: formData,
                     processData: false,
@@ -360,7 +360,7 @@
 
         function loadGalleryImages() {
             $.ajax({
-                url: '{{ route("category.bulk-upload.gallery.list") }}',
+                url: '{{ route("admin.categories.gallery.list") }}',
                 type: 'GET',
                 success: function(response) {
                     if (response.status === 'success' && response.images) {

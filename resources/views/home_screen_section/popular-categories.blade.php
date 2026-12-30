@@ -13,9 +13,9 @@
             <div class="col-12 col-md-5 order-md-2 order-first d-flex justify-content-end align-items-start gap-2">
                 @can('home-screen-section-update')
                     @if ($popularCategoriesCount > 1)
-                        <a href="{{ route('home-screen-section.popular-categories.order') }}" class="btn btn-light border"><i class="ph-bold ph-arrows-down-up"></i> {{ __('Change Order') }}</a>
+                        <a href="{{ route('admin.home-layout.popular-categories.sort') }}" class="btn btn-light border"><i class="ph-bold ph-arrows-down-up"></i> {{ __('Change Order') }}</a>
                     @endif
-                    <a data-side-drawer class="btn btn-primary" href="{{ route('home-screen-section.popular-categories.create') }}"
+                    <a data-side-drawer class="btn btn-primary" href="{{ route('admin.home-layout.popular-categories.create') }}"
                        data-drawer-title="{{ __('Add Popular Categories') }}" data-drawer-subtitle="{{ __('Choose categories and subcategories from the tree view.') }}">+ {{ __('Add Categories') }}</a>
                 @endcan
             </div>
@@ -64,7 +64,7 @@
                 @endphp
                 <x-data-table
                     id="popular_categories_table"
-                    :url="route('home-screen-section.popular-categories.list')"
+                    :url="route('admin.home-layout.popular-categories.list')"
                     sort-name="sequence"
                     sort-order="asc"
                     toolbar-id="pc-toolbar"

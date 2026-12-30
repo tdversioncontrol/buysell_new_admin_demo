@@ -27,7 +27,7 @@ class LicenseInstaller
         return $this->save($slug, $purchaseCode, $domain, $scope);
     }
 
-    // Validator check only — writes nothing. PluginManagerController calls
+    // Validator check only — writes nothing. ExtensionManagerController calls
     // this before touching the zip and save() only after the zip extracted,
     // so a rejected package never leaves a license row behind.
     public function verify(string $slug, string $purchaseCode, ?string $domain = null): void

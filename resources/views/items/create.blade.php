@@ -37,7 +37,7 @@
     <section class="section">
         <div class="card">
             <div class="card-body">
-                <form method="POST" action="{{ route('advertisement.store') }}" class="create-form listing-wizard" data-parsley-validate
+                <form method="POST" action="{{ route('admin.listings.store') }}" class="create-form listing-wizard" data-parsley-validate
                     data-pre-submit-function="validateAdvertisementForm" data-success-function="handleAdvertisementSuccess" enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" name="category_id" id="category_id" value="">
@@ -1611,7 +1611,7 @@
                 spinner.removeClass('d-none');
 
                 $.ajax({
-                    url: '{{ route("gemini.generate-description") }}',
+                    url: '{{ route("admin.assistant.describe") }}',
                     method: 'POST',
                     headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                     data: {
@@ -1668,7 +1668,7 @@
                 spinner.removeClass('d-none');
 
                 $.ajax({
-                    url: '{{ route("gemini.generate-meta") }}',
+                    url: '{{ route("admin.assistant.meta") }}',
                     method: 'POST',
                     headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
                     data: {
@@ -1763,7 +1763,7 @@
                 $('#at-error-alert').addClass('d-none').text('');
 
                 $.ajax({
-                    url: '{{ route("gemini.auto-translate") }}',
+                    url: '{{ route("admin.assistant.translate") }}',
                     method: 'POST',
                     data: formData,
                     processData: false,
@@ -1938,7 +1938,7 @@
             // formAjaxRequest re-enables Save after this callback; keep it off so the ad isn't saved twice.
             setTimeout(() => $('#item-submit-btn').prop('disabled', true));
             setTimeout(function () {
-                window.location.href = '{{ route('advertisement.index') }}';
+                window.location.href = '{{ route('admin.listings.index') }}';
             }, 1000);
         };
 

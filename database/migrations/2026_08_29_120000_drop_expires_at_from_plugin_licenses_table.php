@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 // Licenses are valid-or-revoked, not time-limited — expires_at/grace-days
 // checking has been removed everywhere it was read (PluginLicense::isUsable(),
-// CheckPluginLicense middleware, PluginManagerController, GeneralApiController,
+// CheckPluginLicense middleware, ExtensionManagerController, CommonApiController,
 // LicenseInstaller/LicenseVerifier), so the column itself is dead weight.
 return new class extends Migration {
     public function up(): void

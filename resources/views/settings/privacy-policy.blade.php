@@ -17,12 +17,12 @@
 @section('content')
     <section class="section">
         <div class="card">
-            <form action="{{ route('settings.store')}}" method="post" class="create-form-without-reset">
+            <form action="{{ route('admin.preferences.save')}}" method="post" class="create-form-without-reset">
                 @csrf
                 <div class="card-body">
                     <div class="row form-group">
                         <div class="col-2 d-flex justify-content-end">
-                            <a href="{{ route('public.privacy-policy') }}" target="_blank" class="col-sm-12 col-md-12 d-fluid btn icon btn-primary btn-sm rounded-pill" onclick="" title="Enable">
+                            <a href="{{ route('pages.privacy-policy') }}" target="_blank" class="col-sm-12 col-md-12 d-fluid btn icon btn-primary btn-sm rounded-pill" onclick="" title="Enable">
                                 <i class="bi bi-eye-fill"></i>
                             </a>
                         </div>

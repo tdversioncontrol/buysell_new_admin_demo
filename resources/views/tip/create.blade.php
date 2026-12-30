@@ -16,10 +16,10 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('tips.index') }}">< {{__("Back to All Tips")}} </a>
+            <a class="btn btn-primary" href="{{ route('admin.safety-tips.index') }}">< {{__("Back to All Tips")}} </a>
         </div>
         <div class="row">
-            <form class="form-redirection" action="{{ route('tips.store') }}" method="POST" data-parsley-validate enctype="multipart/form-data">
+            <form class="form-redirection" action="{{ route('admin.safety-tips.store') }}" method="POST" data-parsley-validate enctype="multipart/form-data">
                 @csrf
                 <div class="col-md-12">
                     <div class="card">

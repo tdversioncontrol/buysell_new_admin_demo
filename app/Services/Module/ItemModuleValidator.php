@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Validator;
 //   price_on_request   -> all three NULL
 class ItemModuleValidator
 {
-    protected const PRICE_COLUMNS_BY_MODE = [
+    protected const PRICE_FIELDS_BY_MODE = [
         'fixed' => ['price'],
         'negotiable' => ['price'],
         'range' => ['min_salary', 'max_salary'],
@@ -28,7 +28,7 @@ class ItemModuleValidator
         'free' => [],
     ];
 
-    protected const LINK_VIDEO_TYPES = ['youtube_link', 'vimeo_link', 'other_link'];
+    protected const EXTERNAL_VIDEO_TYPES = ['youtube_link', 'vimeo_link', 'other_link'];
 
     // The X-Module header (when sent) must name the module the category
     // belongs to — settings always come from the category's module.
@@ -68,7 +68,7 @@ class ItemModuleValidator
 
         $mode = $request->input('pricing_mode') ?: $item?->pricing_mode ?: $settings['default_pricing_mode'];
 
-        if (!array_key_exists($mode, self::PRICE_COLUMNS_BY_MODE)) {
+        if (!array_key_exists($mode, self::PRICE_FIELDS_BY_MODE)) {
             return [__('The selected pricing mode is invalid.'), []];
         }
 
@@ -79,10 +79,10 @@ class ItemModuleValidator
         // On update, a field not sent keeps its stored value — but only when
         // the stored mode uses the same columns.
         $sameColumns = $item && $item->pricing_mode
-            && (self::PRICE_COLUMNS_BY_MODE[$item->pricing_mode] ?? null) === self::PRICE_COLUMNS_BY_MODE[$mode];
+            && (self::PRICE_FIELDS_BY_MODE[$item->pricing_mode] ?? null) === self::PRICE_FIELDS_BY_MODE[$mode];
 
         $input = [];
-        foreach (self::PRICE_COLUMNS_BY_MODE[$mode] as $column) {
+        foreach (self::PRICE_FIELDS_BY_MODE[$mode] as $column) {
             // A range bound sent blank clears it (only one bound is required).
             $clearsBound = $mode === 'range' && $request->has($column) && !$request->filled($column);
             $input[$column] = $request->filled($column) ? $request->input($column) : ($sameColumns && !$clearsBound ? $item->{$column} : null);
@@ -156,7 +156,7 @@ class ItemModuleValidator
     {
         $videoType = $request->input('video_type');
 
-        if (in_array($videoType, self::LINK_VIDEO_TYPES, true)) {
+        if (in_array($videoType, self::EXTERNAL_VIDEO_TYPES, true)) {
             return filled($request->input('video_link')) ? $videoType : null;
         }
 

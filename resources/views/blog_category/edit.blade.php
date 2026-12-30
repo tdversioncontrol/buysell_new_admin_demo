@@ -16,11 +16,11 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('blog-category.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.article-categories.index') }}">
                 < {{ __('Back to Blog Categories') }} </a>
         </div>
         <div class="row">
-            <form action="{{ route('blog-category.update', $blogCategory->id) }}" method="POST" data-parsley-validate enctype="multipart/form-data">
+            <form action="{{ route('admin.article-categories.update', $blogCategory->id) }}" method="POST" data-parsley-validate enctype="multipart/form-data">
                 @method('PUT')
                 @csrf
                 <div class="col-md-12">

@@ -11,7 +11,7 @@
             </div>
             <div class="col-12 col-md-6 d-flex justify-content-end">
                 @can('tip-create')
-                    <a data-side-drawer class="btn btn-primary" href="{{ route('tips.create') }}">+ {{__("Add Tip")}} </a>
+                    <a data-side-drawer class="btn btn-primary" href="{{ route('admin.safety-tips.create') }}">+ {{__("Add Tip")}} </a>
                 @endcan
             </div>
         </div>
@@ -51,7 +51,7 @@
                             @endphp
                             <x-data-table
                                 id="table_list"
-                                :url="route('tips.show', 0)"
+                                :url="route('admin.safety-tips.show', 0)"
                                 toolbar-id="toolbar"
                                 click-to-select
                                 sort-name="sequence"

@@ -10,7 +10,7 @@
             <div class="col-12 order-md-1 order-last">
                 <div class="d-flex justify-content-between align-items-center">
                     <h4>{{ __('Edit Banner Ads') }}</h4>
-                    <a href="{{ route('banner-ad.index') }}" class="btn btn-primary">{{ __('Back') }}</a>
+                    <a href="{{ route('admin.promo-banners.index') }}" class="btn btn-primary">{{ __('Back') }}</a>
                 </div>
             </div>
         </div>
@@ -48,7 +48,7 @@
                 {{-- Selection recap — shows choices from previous + current step --}}
                 <div class="wizard-recap d-none mb-4" id="wizard-recap"></div>
 
-                <form id="create-form" method="POST" action="{{ route('banner-ad.update', $editData['id']) }}" enctype="multipart/form-data" data-success-function="successFunction">
+                <form id="create-form" method="POST" action="{{ route('admin.promo-banners.update', $editData['id']) }}" enctype="multipart/form-data" data-success-function="successFunction">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="platform" id="input-platform">
@@ -524,8 +524,8 @@
                 loadCategoryOptionsForModule(selects, $(this).val() || '');
             });
 
-            // Shared admin item lookup (AdminLookupController::items) — approved, non-expired items of one category.
-            const ITEMS_BY_CAT_URL = "{{ route('lookup.items') }}";
+            // Shared admin item lookup (OptionLookupController::listListings) — approved, non-expired items of one category.
+            const ITEMS_BY_CAT_URL = "{{ route('admin.options.listings') }}";
             const CSRF = "{{ csrf_token() }}";
             const bannerState = [];
 
@@ -765,7 +765,7 @@
             const HOMEPAGE_SECTIONS_WEB = @json($homepageSections ?? []);
 
             // Existing banners already saved for the selected platform + page
-            const EXISTING_BANNERS_URL = "{{ route('banner-ad.existing-banners') }}";
+            const EXISTING_BANNERS_URL = "{{ route('admin.promo-banners.active') }}";
             let existingBanners = [];
             let existingSpots = [];
 
@@ -1787,8 +1787,8 @@
                 if (el) el.click();
             }
 
-            const CATEGORY_INDEX_URL = "{{ route('category.index') }}";
-            const ADVERTISEMENT_INDEX_URL = "{{ route('advertisement.index') }}";
+            const CATEGORY_INDEX_URL = "{{ route('admin.categories.index') }}";
+            const ADVERTISEMENT_INDEX_URL = "{{ route('admin.listings.index') }}";
 
             function stateWarningHtml(state, listUrl) {
                 if (!state || state.status === 'ok') return '';
@@ -2048,7 +2048,7 @@
 
         function successFunction(response) {
             setTimeout(() => {
-                window.location.href = "{{ route('banner-ad.index') }}";
+                window.location.href = "{{ route('admin.promo-banners.index') }}";
             }, 500);
         }
     </script>

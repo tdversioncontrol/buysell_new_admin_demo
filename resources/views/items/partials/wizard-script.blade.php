@@ -118,7 +118,7 @@
                 }
 
                 $.ajax({
-                    url: parentId ? '{{ route('advertisement.get-subcategories') }}' : '{{ route('advertisement.get-parent-categories') }}',
+                    url: parentId ? '{{ route('admin.listings.categories.children') }}' : '{{ route('admin.listings.categories.parents') }}',
                     type: 'GET',
                     data: {category_id: parentId, module_id: $('#module_id_input').val(), page: page, per_page: CATEGORY_PAGE_SIZE},
                     success: function (response) {

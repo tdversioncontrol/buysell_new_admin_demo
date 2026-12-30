@@ -1,27 +1,27 @@
 <?php
 
-use App\Http\Controllers\Api\AuthApiController;
-use App\Http\Controllers\Api\ReelApiController;
-use App\Http\Controllers\Api\BlogApiController;
-use App\Http\Controllers\Api\CategoryApiController;
-use App\Http\Controllers\Api\ChatApiController;
-use App\Http\Controllers\Api\FeaturedSectionApiController;
-use App\Http\Controllers\Api\GeneralApiController;
-use App\Http\Controllers\Api\HomeScreenApiController;
-use App\Http\Controllers\Api\ItemApiController;
-use App\Http\Controllers\Api\JobApiController;
-use App\Http\Controllers\Api\LocationApiController;
-use App\Http\Controllers\Api\ModuleApiController;
-use App\Http\Controllers\Api\PackageApiController;
-use App\Http\Controllers\Api\PaymentApiController;
-use App\Http\Controllers\Api\ReferralApiController;
-use App\Http\Controllers\Api\ReviewApiController;
-use App\Http\Controllers\Api\SearchApiController;
-use App\Http\Controllers\Api\SettingsApiController;
-use App\Http\Controllers\Api\SocialApiController;
-use App\Http\Controllers\Api\UserApiController;
-use App\Http\Controllers\Api\VerificationApiController;
-use App\Http\Controllers\GeminiAIController;
+use App\Http\Controllers\Api\AccountAccessApiController;
+use App\Http\Controllers\Api\ShortVideoApiController;
+use App\Http\Controllers\Api\ArticleApiController;
+use App\Http\Controllers\Api\ListingCategoryApiController;
+use App\Http\Controllers\Api\ConversationApiController;
+use App\Http\Controllers\Api\SpotlightApiController;
+use App\Http\Controllers\Api\CommonApiController;
+use App\Http\Controllers\Api\HomeFeedApiController;
+use App\Http\Controllers\Api\ListingApiController;
+use App\Http\Controllers\Api\JobApplicationApiController;
+use App\Http\Controllers\Api\GeoRegionApiController;
+use App\Http\Controllers\Api\MarketModuleApiController;
+use App\Http\Controllers\Api\PlanApiController;
+use App\Http\Controllers\Api\CheckoutApiController;
+use App\Http\Controllers\Api\RewardApiController;
+use App\Http\Controllers\Api\FeedbackApiController;
+use App\Http\Controllers\Api\DiscoveryApiController;
+use App\Http\Controllers\Api\PlatformSettingApiController;
+use App\Http\Controllers\Api\MemberRelationApiController;
+use App\Http\Controllers\Api\MemberApiController;
+use App\Http\Controllers\Api\SellerVerificationApiController;
+use App\Http\Controllers\ContentAssistantController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -39,179 +39,179 @@ use Illuminate\Support\Facades\Route;
 Route::group(['middleware' => ['auth:sanctum']], static function () {
 
     /* Auth Module */
-    Route::post('reset-password', [AuthApiController::class, 'resetPassword']);
-    Route::post('logout', [AuthApiController::class, 'logout']);
-    Route::delete('delete-user', [AuthApiController::class, 'deleteUser']);
+    Route::post('reset-password', [AccountAccessApiController::class, 'changePassword']);
+    Route::post('logout', [AccountAccessApiController::class, 'endSession']);
+    Route::delete('delete-user', [AccountAccessApiController::class, 'closeAccount']);
 
     /* User Module */
-    Route::post('update-profile', [UserApiController::class, 'updateProfile']);
-    Route::get('get-user-info', [UserApiController::class, 'getUser']);
-    Route::get('get-notification-list', [UserApiController::class, 'getNotificationList']);
+    Route::post('update-profile', [MemberApiController::class, 'saveProfile']);
+    Route::get('get-user-info', [MemberApiController::class, 'fetchProfile']);
+    Route::get('get-notification-list', [MemberApiController::class, 'fetchNotifications']);
 
     /* Item Module */
-    Route::get('my-items', [ItemApiController::class, 'getMyItems']);
-    Route::post('add-item', [ItemApiController::class, 'addItem']);
-    Route::post('update-item', [ItemApiController::class, 'updateItem']);
-    Route::post('delete-item', [ItemApiController::class, 'deleteItem']);
-    Route::post('update-item-status', [ItemApiController::class, 'updateItemStatus']);
-    Route::get('item-buyer-list', [ItemApiController::class, 'getItemBuyerList']);
-    Route::post('renew-item', [ItemApiController::class, 'renewItem']);
-    Route::post('make-item-featured', [ItemApiController::class, 'makeFeaturedItem']);
-    Route::post('manage-favourite', [ItemApiController::class, 'manageFavourite']);
-    Route::get('get-favourite-item', [ItemApiController::class, 'getFavouriteItem']);
-    Route::get('get-limits', [ItemApiController::class, 'getLimits']);
-    Route::get('get-item-status', [ItemApiController::class, 'getItemStatus']);
-    Route::post('upload-media', [ItemApiController::class, 'uploadMedia']);
-    Route::get('my-purchased-items', [ItemApiController::class, 'getPurchasedItemsForReview']);
+    Route::get('my-items', [ListingApiController::class, 'fetchMyListings']);
+    Route::post('add-item', [ListingApiController::class, 'createListing']);
+    Route::post('update-item', [ListingApiController::class, 'updateListing']);
+    Route::post('delete-item', [ListingApiController::class, 'removeListing']);
+    Route::post('update-item-status', [ListingApiController::class, 'changeListingStatus']);
+    Route::get('item-buyer-list', [ListingApiController::class, 'fetchListingBuyers']);
+    Route::post('renew-item', [ListingApiController::class, 'renewListing']);
+    Route::post('make-item-featured', [ListingApiController::class, 'featureListing']);
+    Route::post('manage-favourite', [ListingApiController::class, 'toggleFavourite']);
+    Route::get('get-favourite-item', [ListingApiController::class, 'fetchFavouriteListings']);
+    Route::get('get-limits', [ListingApiController::class, 'fetchPostingLimits']);
+    Route::get('get-item-status', [ListingApiController::class, 'fetchListingStatus']);
+    Route::post('upload-media', [ListingApiController::class, 'storeMedia']);
+    Route::get('my-purchased-items', [ListingApiController::class, 'fetchPurchasesForReview']);
 
     /* Review Module */
-    Route::post('add-item-review', [ReviewApiController::class, 'addItemReview']);
-    Route::get('my-review', [ReviewApiController::class, 'getMyReview']);
-    Route::post('add-review-report', [ReviewApiController::class, 'addReviewReport']);
+    Route::post('add-item-review', [FeedbackApiController::class, 'submitReview']);
+    Route::get('my-review', [FeedbackApiController::class, 'fetchMyReviews']);
+    Route::post('add-review-report', [FeedbackApiController::class, 'reportReview']);
 
     /* Package Module */
-    Route::get('get-user-purchased-packages', [PackageApiController::class, 'getUserPurchasedPackages']);
-    Route::post('assign-free-package', [PackageApiController::class, 'assignFreePackage']);
+    Route::get('get-user-purchased-packages', [PlanApiController::class, 'fetchPurchasedPlans']);
+    Route::post('assign-free-package', [PlanApiController::class, 'claimFreePlan']);
 
     /* Payment Module */
-    Route::get('get-payment-settings', [PaymentApiController::class, 'getPaymentSettings']);
-    Route::post('payment-intent', [PaymentApiController::class, 'getPaymentIntent']);
-    Route::get('payment-transactions', [PaymentApiController::class, 'getPaymentTransactions']);
-    Route::post('in-app-purchase', [PaymentApiController::class, 'inAppPurchase']);
-    Route::post('bank-transfer-update', [PaymentApiController::class, 'bankTransferUpdate']);
-    Route::get('get-payment-receipt', [PaymentApiController::class, 'getPaymentReceipt']);
-    Route::post('make-payment-transaction-fail', [PaymentApiController::class, 'makePaymentTransactionFail']);
+    Route::get('get-payment-settings', [CheckoutApiController::class, 'fetchPaymentOptions']);
+    Route::post('payment-intent', [CheckoutApiController::class, 'createPaymentIntent']);
+    Route::get('payment-transactions', [CheckoutApiController::class, 'fetchTransactions']);
+    Route::post('in-app-purchase', [CheckoutApiController::class, 'confirmInAppPurchase']);
+    Route::post('bank-transfer-update', [CheckoutApiController::class, 'submitBankTransfer']);
+    Route::get('get-payment-receipt', [CheckoutApiController::class, 'fetchReceipt']);
+    Route::post('make-payment-transaction-fail', [CheckoutApiController::class, 'failTransaction']);
 
     /* General Module */
-    Route::get('get-enabled-plugins', [GeneralApiController::class, 'getEnabledPlugins']);
+    Route::get('get-enabled-plugins', [CommonApiController::class, 'fetchEnabledPlugins']);
 
     /* Referral Module */
-    // Route::get('calculate-referral-points-for-package', [ReferralApiController::class, 'calculateReferralPointsForPackage']);
-    // Route::get('refer-points-balance', [ReferralApiController::class, 'getReferPointsBalance']);
-    // Route::get('refer-points-history', [ReferralApiController::class, 'getReferPointsHistory']);
-    // Route::get('referral-code', [ReferralApiController::class, 'getReferralCode']);
+    // Route::get('calculate-referral-points-for-package', [RewardApiController::class, 'calculatePlanPoints']);
+    // Route::get('refer-points-balance', [RewardApiController::class, 'fetchPointsBalance']);
+    // Route::get('refer-points-history', [RewardApiController::class, 'fetchPointsHistory']);
+    // Route::get('referral-code', [RewardApiController::class, 'fetchReferralCode']);
 
     /* Chat Module */
-    Route::post('item-offer', [ChatApiController::class, 'createItemOffer']);
-    Route::get('item-offer-list', [ChatApiController::class, 'getItemOfferList']);
-    Route::get('chat-list', [ChatApiController::class, 'getChatList']);
-    Route::post('send-message', [ChatApiController::class, 'sendMessage']);
-    Route::get('chat-messages', [ChatApiController::class, 'getChatMessages']);
-    Route::post('delete-chat', [ChatApiController::class, 'deleteChat']);
-    Route::post('delete-chat-messages', [ChatApiController::class, 'deleteChatMessages']);
-    Route::get('chat-template-questions', [ChatApiController::class, 'getChatTemplateQuestions']);
+    Route::post('item-offer', [ConversationApiController::class, 'submitOffer']);
+    Route::get('item-offer-list', [ConversationApiController::class, 'fetchOffers']);
+    Route::get('chat-list', [ConversationApiController::class, 'fetchConversations']);
+    Route::post('send-message', [ConversationApiController::class, 'postMessage']);
+    Route::get('chat-messages', [ConversationApiController::class, 'fetchMessages']);
+    Route::post('delete-chat', [ConversationApiController::class, 'removeConversation']);
+    Route::post('delete-chat-messages', [ConversationApiController::class, 'removeMessages']);
+    Route::get('chat-template-questions', [ConversationApiController::class, 'fetchQuickReplies']);
 
     /* Social Module (Block + Follow) */
-    Route::post('block-user', [SocialApiController::class, 'blockUser']);
-    Route::post('unblock-user', [SocialApiController::class, 'unblockUser']);
-    Route::get('blocked-users', [SocialApiController::class, 'getBlockedUsers']);
-    Route::post('follow-user', [SocialApiController::class, 'followUser']);
-    Route::post('unfollow-user', [SocialApiController::class, 'unfollowUser']);
+    Route::post('block-user', [MemberRelationApiController::class, 'blockMember']);
+    Route::post('unblock-user', [MemberRelationApiController::class, 'unblockMember']);
+    Route::get('blocked-users', [MemberRelationApiController::class, 'fetchBlockedMembers']);
+    Route::post('follow-user', [MemberRelationApiController::class, 'followMember']);
+    Route::post('unfollow-user', [MemberRelationApiController::class, 'unfollowMember']);
 
     /* Verification Module */
-    Route::get('verification-fields', [VerificationApiController::class, 'getVerificationFields']);
-    Route::post('send-verification-request', [VerificationApiController::class, 'sendVerificationRequest']);
-    Route::get('verification-request', [VerificationApiController::class, 'getVerificationRequest']);
+    Route::get('verification-fields', [SellerVerificationApiController::class, 'fetchFields']);
+    Route::post('send-verification-request', [SellerVerificationApiController::class, 'submitRequest']);
+    Route::get('verification-request', [SellerVerificationApiController::class, 'fetchRequest']);
 
     /* Job Module */
-    Route::post('job-apply', [JobApiController::class, 'applyJob']);
-    Route::get('get-job-applications', [JobApiController::class, 'recruiterApplications']);
-    Route::get('my-job-applications', [JobApiController::class, 'myJobApplications']);
-    Route::post('update-job-applications-status', [JobApiController::class, 'updateJobStatus']);
+    Route::post('job-apply', [JobApplicationApiController::class, 'submitApplication']);
+    Route::get('get-job-applications', [JobApplicationApiController::class, 'fetchReceivedApplications']);
+    Route::get('my-job-applications', [JobApplicationApiController::class, 'fetchMyApplications']);
+    Route::post('update-job-applications-status', [JobApplicationApiController::class, 'changeApplicationStatus']);
 
     /* Settings Module (auth) */
-    Route::post('add-reports', [SettingsApiController::class, 'addReports']);
+    Route::post('add-reports', [PlatformSettingApiController::class, 'submitReport']);
 
     /* Blog Feedback Module */
-    Route::post('set-blog-feedback', [BlogApiController::class, 'setBlogFeedback']);
+    Route::post('set-blog-feedback', [ArticleApiController::class, 'submitFeedback']);
 
     /* Reel Module */
-    Route::post('manage-reel-like', [ReelApiController::class, 'manageReelLike']);
-    Route::get('get-liked-reels', [ReelApiController::class, 'getLikedReels']);
-    Route::get('get-my-reels', [ReelApiController::class, 'getMyReels']);
+    Route::post('manage-reel-like', [ShortVideoApiController::class, 'toggleVideoLike']);
+    Route::get('get-liked-reels', [ShortVideoApiController::class, 'fetchLikedVideos']);
+    Route::get('get-my-reels', [ShortVideoApiController::class, 'fetchMyVideos']);
 
     /** Gemini AI */
     Route::group(['prefix' => 'gemini'], function () {
-        Route::post('generate-description', [GeminiAIController::class, 'generateDescription']);
-        Route::post('generate-meta', [GeminiAIController::class, 'generateMetaDetails']);
+        Route::post('generate-description', [ContentAssistantController::class, 'writeDescription']);
+        Route::post('generate-meta', [ContentAssistantController::class, 'writeMetaDetails']);
     });
 });
 
 /* Non-Authenticated Routes */
 
 /* Auth Module */
-Route::post('user-signup', [AuthApiController::class, 'userSignup']);
-Route::get('user-exists', [AuthApiController::class, 'userExists']);
-Route::get('get-otp', [AuthApiController::class, 'getOtp']);
-Route::get('verify-otp', [AuthApiController::class, 'verifyOtp']);
+Route::post('user-signup', [AccountAccessApiController::class, 'registerMember']);
+Route::get('user-exists', [AccountAccessApiController::class, 'checkMemberExists']);
+Route::get('get-otp', [AccountAccessApiController::class, 'issueOtp']);
+Route::get('verify-otp', [AccountAccessApiController::class, 'confirmOtp']);
 
 /* User Module */
-Route::get('get-seller', [UserApiController::class, 'getSeller']);
-Route::get('get-seller-slug', [UserApiController::class, 'getSellerSlug']);
+Route::get('get-seller', [MemberApiController::class, 'fetchSeller']);
+Route::get('get-seller-slug', [MemberApiController::class, 'fetchSellerSlugs']);
 
 /* Social Module */
-Route::get('followers', [SocialApiController::class, 'getFollowers']);
-Route::get('following', [SocialApiController::class, 'getFollowing']);
+Route::get('followers', [MemberRelationApiController::class, 'fetchFollowers']);
+Route::get('following', [MemberRelationApiController::class, 'fetchFollowing']);
 
 /* Module Module */
-Route::get('get-modules', [ModuleApiController::class, 'getModules']);
+Route::get('get-modules', [MarketModuleApiController::class, 'fetchModules']);
 
 /* Category Module */
-Route::get('get-parent-categories', [CategoryApiController::class, 'getParentCategoryTree']);
-Route::get('get-categories', [CategoryApiController::class, 'getSubCategories']);
-Route::get('get-categories-slug', [CategoryApiController::class, 'getCategoriesSlug']);
-Route::get('get-customfields', [CategoryApiController::class, 'getCustomFields']);
+Route::get('get-parent-categories', [ListingCategoryApiController::class, 'fetchParentTree']);
+Route::get('get-categories', [ListingCategoryApiController::class, 'fetchSubcategories']);
+Route::get('get-categories-slug', [ListingCategoryApiController::class, 'fetchCategorySlugs']);
+Route::get('get-customfields', [ListingCategoryApiController::class, 'fetchCustomFields']);
 
 /* Settings Module */
-Route::get('get-system-settings', [SettingsApiController::class, 'getSystemSettings']);
-Route::get('seo-settings', [SettingsApiController::class, 'seoSettings']);
-Route::get('get-currencies', [SettingsApiController::class, 'getCurrencies']);
-Route::get('get-languages', [SettingsApiController::class, 'getLanguages']);
-Route::get('get-site-config', [SettingsApiController::class, 'getSiteConfig']);
-Route::get('get-slider', [SettingsApiController::class, 'getSlider']);
-Route::get('get-report-reasons', [SettingsApiController::class, 'getReportReasons']);
-Route::get('faq', [SettingsApiController::class, 'getFaqs']);
-Route::get('tips', [SettingsApiController::class, 'getTips']);
-Route::post('contact-us', [SettingsApiController::class, 'storeContactUs']);
+Route::get('get-system-settings', [PlatformSettingApiController::class, 'fetchSystemSettings']);
+Route::get('seo-settings', [PlatformSettingApiController::class, 'fetchSeoSettings']);
+Route::get('get-currencies', [PlatformSettingApiController::class, 'fetchCurrencies']);
+Route::get('get-languages', [PlatformSettingApiController::class, 'fetchLanguages']);
+Route::get('get-site-config', [PlatformSettingApiController::class, 'fetchSiteConfig']);
+Route::get('get-slider', [PlatformSettingApiController::class, 'fetchSliders']);
+Route::get('get-report-reasons', [PlatformSettingApiController::class, 'fetchReportReasons']);
+Route::get('faq', [PlatformSettingApiController::class, 'fetchFaqs']);
+Route::get('tips', [PlatformSettingApiController::class, 'fetchTips']);
+Route::post('contact-us', [PlatformSettingApiController::class, 'submitContactMessage']);
 
 /* Package Module */
-Route::get('get-package', [PackageApiController::class, 'getPackage']);
-// Route::get('app-payment-status', [PackageApiController::class, 'appPaymentStatus']);
+Route::get('get-package', [PlanApiController::class, 'fetchPlans']);
+// Route::get('app-payment-status', [PlanApiController::class, 'checkAppPaymentStatus']);
 
 /* Reel Module (public) */
-Route::get('get-reels', [ReelApiController::class, 'getReels']);
+Route::get('get-reels', [ShortVideoApiController::class, 'fetchVideos']);
 
 /* Item Module */
-Route::get('get-item-list', [ItemApiController::class, 'getItemList']);
-Route::get('global-search', [SearchApiController::class, 'globalSearch']);
-Route::get('get-item-slug', [ItemApiController::class, 'getItemSlugs']);
-Route::get('get-item-details', [ItemApiController::class, 'getItemDetails']);
+Route::get('get-item-list', [ListingApiController::class, 'fetchListings']);
+Route::get('global-search', [DiscoveryApiController::class, 'searchEverything']);
+Route::get('get-item-slug', [ListingApiController::class, 'fetchListingSlugs']);
+Route::get('get-item-details', [ListingApiController::class, 'fetchListingDetails']);
 
 /* Blog Module */
-Route::get('blogs', [BlogApiController::class, 'getBlog']);
-Route::get('blog-tags', [BlogApiController::class, 'getAllBlogTags']);
-Route::get('get-blogs-slug', [BlogApiController::class, 'getBlogsSlug']);
-Route::get('get-blog-categories', [BlogApiController::class, 'getBlogCategories']);
-Route::get('get-blog-categories-slug', [BlogApiController::class, 'getBlogCategoriesSlug']);
-Route::get('get-popular-blogs', [BlogApiController::class, 'getPopularBlogs']);
+Route::get('blogs', [ArticleApiController::class, 'fetchArticles']);
+Route::get('blog-tags', [ArticleApiController::class, 'fetchTags']);
+Route::get('get-blogs-slug', [ArticleApiController::class, 'fetchArticleSlugs']);
+Route::get('get-blog-categories', [ArticleApiController::class, 'fetchCategories']);
+Route::get('get-blog-categories-slug', [ArticleApiController::class, 'fetchCategorySlugs']);
+Route::get('get-popular-blogs', [ArticleApiController::class, 'fetchPopularArticles']);
 
 /* Location Module */
-Route::get('countries', [LocationApiController::class, 'getCountries']);
-Route::get('states', [LocationApiController::class, 'getStates']);
-Route::get('cities', [LocationApiController::class, 'getCities']);
-Route::get('areas', [LocationApiController::class, 'getAreas']);
-Route::get('get-location', [LocationApiController::class, 'getLocationFromCoordinates']);
+Route::get('countries', [GeoRegionApiController::class, 'fetchCountries']);
+Route::get('states', [GeoRegionApiController::class, 'fetchStates']);
+Route::get('cities', [GeoRegionApiController::class, 'fetchCities']);
+Route::get('areas', [GeoRegionApiController::class, 'fetchAreas']);
+Route::get('get-location', [GeoRegionApiController::class, 'resolveLocation']);
 
 /* Featured Section Module */
-Route::get('get-featured-section', [FeaturedSectionApiController::class, 'getFeaturedSection']);
-Route::get('get-featured-section-slug', [FeaturedSectionApiController::class, 'getFeatureSectionSlug']);
-Route::get('get-featured-categories', [FeaturedSectionApiController::class, 'getFeaturedCategories']);
+Route::get('get-featured-section', [SpotlightApiController::class, 'fetchSpotlights']);
+Route::get('get-featured-section-slug', [SpotlightApiController::class, 'fetchSpotlightSlugs']);
+Route::get('get-featured-categories', [SpotlightApiController::class, 'fetchSpotlightCategories']);
 
 /* Home Screen Module */
-Route::get('get-home-screen', [HomeScreenApiController::class, 'getHomeScreen']);
-Route::get('get-popular-categories', [HomeScreenApiController::class, 'getPopularCategories']);
+Route::get('get-home-screen', [HomeFeedApiController::class, 'fetchHomeFeed']);
+Route::get('get-popular-categories', [HomeFeedApiController::class, 'fetchPopularCategories']);
 
 
 /** General APIs */
 // Banner API
-Route::get('get-banner-ads', [GeneralApiController::class, 'getBannerAds']);
+Route::get('get-banner-ads', [CommonApiController::class, 'fetchPromoBanners']);

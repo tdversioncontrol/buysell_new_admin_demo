@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\SettingController;
+use App\Http\Controllers\PlatformSettingController;
 use App\Models\Setting;
 use App\Services\HelperService;
 use Illuminate\Contracts\Console\Kernel;
@@ -160,7 +160,7 @@ class SettingsEnvironmentTest extends TestCase
         $this->assertSame('/admin', $request->getBaseUrl());
         $route = $this->app['router']->getRoutes()->match($request);
         $this->assertSame('store', $route->getActionMethod());
-        $this->assertInstanceOf(SettingController::class, $route->getController());
+        $this->assertInstanceOf(PlatformSettingController::class, $route->getController());
         $request->setRouteResolver(fn () => $route);
         $route->getController()->store($request);
     }

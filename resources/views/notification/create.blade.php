@@ -17,11 +17,11 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('notification.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.announcements.index') }}">
                 < {{ __('Back to Notifications') }} </a>
         </div>
         <div class="row">
-            <form action="{{ route('notification.store') }}" id="notification-form" class="create-form needs-validation" method="post" data-parsley-validate enctype="multipart/form-data">
+            <form action="{{ route('admin.announcements.store') }}" id="notification-form" class="create-form needs-validation" method="post" data-parsley-validate enctype="multipart/form-data">
                 @csrf
                 {{-- Comma separated ids of the users ticked in the table below. --}}
                 <textarea id="notif_user_id" name="user_id" style="visibility: hidden; position: absolute;" aria-label="user_id"></textarea>
@@ -100,7 +100,7 @@
                             @endphp
                             <x-data-table
                                 id="user_notification_list"
-                                :url="route('customer.show',1)"
+                                :url="route('admin.members.show',1)"
                                 click-to-select
                                 :extra="['data-query-params'=>'notificationUserList']"
                                 :columns="$userCols"
@@ -129,7 +129,7 @@
             const moduleId = $(this).val();
             if (!moduleId) return;
 
-            $.get("{{ route('lookup.items') }}", {module_id: moduleId}, function (response) {
+            $.get("{{ route('admin.options.listings') }}", {module_id: moduleId}, function (response) {
                 // The module was switched again while this request was running.
                 if ($('#notification-form #module_id').val() !== moduleId) return;
                 if (response.error) {

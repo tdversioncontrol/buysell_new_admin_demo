@@ -8,11 +8,11 @@ use App\Services\Module\ModuleService;
 
 // Pre-extraction checks for a `type: "module"` plugin zip — everything that
 // would make ModuleInstaller fail after the files are already in place.
-// Runs from PluginManagerController::extractPluginZip(), so a rejected zip
+// Runs from ExtensionManagerController::unpackArchive(), so a rejected zip
 // never touches app/Modules. See docs/module-plugin-contract.md §2.
 class ModulePackageValidator
 {
-    public const SLUG_PATTERN = '/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/';
+    public const SLUG_REGEX = '/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/';
 
     /**
      * @param  array<string, mixed>  $manifest  The zip's decoded module.json.
@@ -29,7 +29,7 @@ class ModulePackageValidator
 
         $moduleSlug = $module['slug'] ?? null;
 
-        if (!is_string($moduleSlug) || strlen($moduleSlug) > 64 || !preg_match(self::SLUG_PATTERN, $moduleSlug)) {
+        if (!is_string($moduleSlug) || strlen($moduleSlug) > 64 || !preg_match(self::SLUG_REGEX, $moduleSlug)) {
             return 'module.slug must be kebab-case (a-z, 0-9, hyphens), at most 64 characters.';
         }
 
@@ -37,7 +37,7 @@ class ModulePackageValidator
             return 'module.name is required.';
         }
 
-        if (isset($module['path_prefix']) && (!is_string($module['path_prefix']) || !preg_match(self::SLUG_PATTERN, $module['path_prefix']))) {
+        if (isset($module['path_prefix']) && (!is_string($module['path_prefix']) || !preg_match(self::SLUG_REGEX, $module['path_prefix']))) {
             return 'module.path_prefix must be kebab-case.';
         }
 

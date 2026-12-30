@@ -19,7 +19,7 @@ class PayTabsPayment implements PaymentInterface
      * endpoint. The region is configured per profile in Payment Settings and mapped to the
      * correct base URL here.
      */
-    private const REGION_ENDPOINTS = [
+    private const REGION_URLS = [
         'global' => 'https://secure-global.paytabs.com',
         'uae'    => 'https://secure.paytabs.com',
         'ksa'    => 'https://secure.paytabs.sa',
@@ -39,10 +39,10 @@ class PayTabsPayment implements PaymentInterface
         // Note: PayTabs has no separate sandbox URL — test vs live is set on the profile,
         // so $isLive does not change the endpoint.
         $regionKey = strtolower(trim((string) $region));
-        $this->baseUrl = self::REGION_ENDPOINTS[$regionKey] ?? self::REGION_ENDPOINTS['global'];
+        $this->baseUrl = self::REGION_URLS[$regionKey] ?? self::REGION_URLS['global'];
 
         // Safely resolves the named route for your IPN webhook
-        $this->callbackUrl = route('paytabs.webhook');
+        $this->callbackUrl = route('payments.paytabs.webhook');
 
         Log::info('PayTabs initialized', [
             'profileId' => $this->profileId,
@@ -57,8 +57,8 @@ class PayTabsPayment implements PaymentInterface
     public function createPaymentIntent($amount, $customMetaData)
     {
         $redirectUrl = (($customMetaData['platform_type'] ?? 'web') === 'app')
-            ? route('paytabs.success')
-            : route('paytabs.success.web');
+            ? route('payments.paytabs.return')
+            : route('payments.paytabs.return.web');
 
         $validatedAmount = $this->minimumAmountValidation(
             $customMetaData['currency_code'] ?? 'USD',

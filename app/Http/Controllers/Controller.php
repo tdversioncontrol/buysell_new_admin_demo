@@ -25,7 +25,7 @@ class Controller extends BaseController
 {
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
 
-    public function changeRowOrder(Request $request)
+    public function saveRowOrder(Request $request)
     {
         try {
             $request->validate([
@@ -47,7 +47,7 @@ class Controller extends BaseController
         }
     }
 
-    public function changeStatus(Request $request)
+    public function toggleStatus(Request $request)
     {
         try {
             $request->validate([
@@ -177,7 +177,7 @@ class Controller extends BaseController
 
                 // If status = 0, recursively deactivate all subcategories
                 if (!$request->status) {
-                    $this->deactivateSubcategories($request->id, $column);
+                    $this->disableSubcategories($request->id, $column);
                 }
 
 
@@ -215,7 +215,7 @@ class Controller extends BaseController
         }
     }
 
-    //     public function readLanguageFile() {
+    //     public function serveTranslations() {
     //         try {
     //             //    https://medium.com/@serhii.matrunchyk/using-laravel-localization-with-javascript-and-vuejs-23064d0c210e
     //             header('Content-Type: text/javascript');
@@ -235,7 +235,7 @@ class Controller extends BaseController
     //         }
     //     }
 
-    public function readLanguageFile()
+    public function serveTranslations()
     {
         try {
             header('Content-Type: text/javascript');
@@ -267,13 +267,13 @@ class Controller extends BaseController
         }
     }
 
-    public function contactUsUIndex()
+    public function showContactMessages()
     {
         ResponseService::noPermissionThenSendJson('user-queries-list');
         return view('contact-us');
     }
 
-    public function contactUsShow(Request $request)
+    public function listContactMessages(Request $request)
     {
         ResponseService::noPermissionThenSendJson('user-queries-list');
         $offset = $request->offset ?? 0;
@@ -307,13 +307,13 @@ class Controller extends BaseController
         $bulkData['rows'] = $rows;
         return response()->json($bulkData);
     }
-    private function deactivateSubcategories($parentId, $column = 'status')
+    private function disableSubcategories($parentId, $column = 'status')
     {
         $subcategories = DB::table('categories')->where('parent_category_id', $parentId)->get();
 
         foreach ($subcategories as $sub) {
             DB::table('categories')->where('id', $sub->id)->update([$column => 0]);
-            $this->deactivateSubcategories($sub->id, $column); // recursive call
+            $this->disableSubcategories($sub->id, $column); // recursive call
         }
     }
 }

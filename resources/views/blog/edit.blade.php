@@ -16,10 +16,10 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('blog.index') }}">< {{__("Back to All Blogs")}} </a>
+            <a class="btn btn-primary" href="{{ route('admin.articles.index') }}">< {{__("Back to All Blogs")}} </a>
         </div>
         <div class="row">
-            <form action="{{ route('blog.update', $blog->id) }}" id="blog-ajax-form" method="POST" data-parsley-validate enctype="multipart/form-data">
+            <form action="{{ route('admin.articles.update', $blog->id) }}" id="blog-ajax-form" method="POST" data-parsley-validate enctype="multipart/form-data">
                 @method('PUT')
                 @csrf
                 <input type="hidden" name="edit_data" value="{{ $blog->id }}">
@@ -212,7 +212,7 @@
         function successCallback(response) {
             if (window.SideDrawer && SideDrawer.finish(formElement)) return;
             setTimeout(function () {
-                let url = (response && response.data && response.data.redirect_url) ? response.data.redirect_url : "{{ route('blog.index') }}";
+                let url = (response && response.data && response.data.redirect_url) ? response.data.redirect_url : "{{ route('admin.articles.index') }}";
                 window.location.href = url;
             }, 800);
         }

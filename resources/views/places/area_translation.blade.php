@@ -16,7 +16,7 @@
 
 @section('content')
 <section class="section">
-    <form class="edit-form" action="{{ route('areas.translation.update') }}" method="POST" data-parsley-validate>
+    <form class="edit-form" action="{{ route('admin.regions.areas.translations.save') }}" method="POST" data-parsley-validate>
         @csrf
         <div class="card">
             <div class="card-header">

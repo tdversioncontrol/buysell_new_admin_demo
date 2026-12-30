@@ -35,7 +35,7 @@ return new class extends Migration {
                 $blueprint->id();
                 $blueprint->foreignId('chat_template_id')->constrained('chat_templates')->cascadeOnDelete();
                 $blueprint->foreignId('category_id')->constrained('categories')->cascadeOnDelete();
-                // ChatTemplateController upserts on this pair; PostgreSQL's ON CONFLICT needs a matching unique index
+                // QuickReplyController upserts on this pair; PostgreSQL's ON CONFLICT needs a matching unique index
                 $blueprint->unique(['chat_template_id', 'category_id']);
             });
         }

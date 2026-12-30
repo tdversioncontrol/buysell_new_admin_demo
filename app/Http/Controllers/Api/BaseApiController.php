@@ -23,7 +23,7 @@ class BaseApiController extends Controller
     }
 
     // Set by ResolveApiModule from the X-Module header; null = no module filter.
-    protected function currentModuleId(): ?int
+    protected function activeModuleId(): ?int
     {
         return ModuleService::currentId();
     }
@@ -32,7 +32,7 @@ class BaseApiController extends Controller
      * Extract a single file path from a raw value.
      * Handles both old JSON-encoded data and plain path strings.
      */
-    protected function extractFilePath($rawValue)
+    protected function resolveStoredFilePath($rawValue)
     {
         if (empty($rawValue)) {
             return '';
@@ -49,7 +49,7 @@ class BaseApiController extends Controller
         return $rawValue;
     }
 
-    protected function awardReferralPointsForUser($userId, $package)
+    protected function grantReferralPoints($userId, $package)
     {
         try {
             $referEarnEnabled = CachingService::getSystemSettings('refer_earn_enabled');

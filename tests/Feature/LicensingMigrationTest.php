@@ -108,7 +108,7 @@ class LicensingMigrationTest extends TestCase
 
         $request = Request::create('/license/update', 'POST', ['purchase_code' => 'test-code']);
         $request->setLaravelSession(app('session.store'));
-        $response = app(App\Http\Controllers\LicenseController::class)->update(
+        $response = app(App\Http\Controllers\LicenseKeyController::class)->update(
             $request,
             app(LicenseValidatorService::class),
         );
@@ -224,7 +224,7 @@ class LicensingMigrationTest extends TestCase
         dacoto\EnvSet\Facades\EnvSet::shouldReceive('save')->once();
         Illuminate\Support\Facades\Artisan::shouldReceive('call')->once()->with('config:clear')->andReturn(0);
         $request = Request::create('/restore-access', 'POST', ['purchase_code' => 'TEST-CODE']);
-        $response = app(App\Http\Controllers\AccessRestorationController::class)->recover($request);
+        $response = app(App\Http\Controllers\AccessRecoveryController::class)->restoreAccess($request);
         $this->assertSame(302, $response->getStatusCode());
         Http::assertSent(fn ($request) => $request['domain_url'] === 'https://shop.example.test/admin'
             && $request['item_id'] === '51588129');
@@ -236,7 +236,7 @@ class LicensingMigrationTest extends TestCase
         dacoto\EnvSet\Facades\EnvSet::shouldReceive('setKey')->never();
         dacoto\EnvSet\Facades\EnvSet::shouldReceive('save')->never();
         $request = Request::create('/restore-access', 'POST', ['purchase_code' => 'TEST-CODE']);
-        $response = app(App\Http\Controllers\AccessRestorationController::class)->recover($request);
+        $response = app(App\Http\Controllers\AccessRecoveryController::class)->restoreAccess($request);
         $this->assertStringContainsString('restore-access', $response->getTargetUrl());
         $this->assertTrue(session('errors')->has('purchase_code'));
     }
@@ -246,7 +246,7 @@ class LicensingMigrationTest extends TestCase
         Http::fake(['*' => Http::response(['error' => true, 'message' => 'Invalid key.'])]);
         dacoto\EnvSet\Facades\EnvSet::shouldReceive('save')->never();
         $request = Request::create('/install/purchase-code', 'POST', ['purchase_code' => 'TEST-CODE']);
-        $view = app(App\Http\Controllers\InstallerController::class)->checkPurchaseCode($request);
+        $view = app(App\Http\Controllers\SetupWizardController::class)->verifyLicenseKey($request);
         $this->assertSame('Invalid key.', $view->getData()['error']);
         Http::assertSent(fn ($request) => $request['item_id'] === '51588129');
     }

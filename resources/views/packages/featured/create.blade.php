@@ -1,4 +1,4 @@
-{{-- Featured Packages → Create (FeaturedPackageController::create, side drawer). No video ads or category scope: featured packages are global. --}}
+{{-- Featured Packages → Create (PromotionPlanController::create, side drawer). No video ads or category scope: featured packages are global. --}}
 @extends('packages.partials.form-page', [
     'title' => __('Create Featured Package'),
     'limitsTitle' => __('Featured Limits'),

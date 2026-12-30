@@ -17,14 +17,14 @@
 @section('content')
 <section class="section">
     <div class="card">
-        <form action="{{ route('settings.store')}}" method="post" class="create-form-without-reset">
+        <form action="{{ route('admin.preferences.save')}}" method="post" class="create-form-without-reset">
             @csrf
             <div class="card-body">
 
                 <!-- Preview Button -->
                 <div class="row form-group">
                     <div class="col-2 d-flex justify-content-end">
-                        <a href="{{ route('public.refund-policy') }}" target="_blank"
+                        <a href="{{ route('pages.refund-policy') }}" target="_blank"
                            class="btn icon btn-primary btn-sm rounded-pill"
                            title="{{ __('View Page') }}">
                             <i class="bi bi-eye-fill"></i>

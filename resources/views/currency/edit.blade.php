@@ -16,11 +16,11 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('currency.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.currencies.index') }}">
                 < {{ __('Back to All Currencies') }} </a>
         </div>
         <div class="row">
-            <form action="{{ route('currency.update', $currency->id) }}" method="POST" data-parsley-validate
+            <form action="{{ route('admin.currencies.update', $currency->id) }}" method="POST" data-parsley-validate
                 enctype="multipart/form-data">
                 @method('PUT')
                 @csrf
@@ -135,7 +135,7 @@
     <script>
         function afterCustomFieldUpdate() {
         setTimeout(function () {
-            window.location.href = "{{ route('currency.index') }}";
+            window.location.href = "{{ route('admin.currencies.index') }}";
         }, 1000)
      }
     </script>

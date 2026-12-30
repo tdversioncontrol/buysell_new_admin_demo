@@ -17,11 +17,11 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('report-reasons.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.abuse-reasons.index') }}">
                 < {{ __('Back to Report Reasons') }} </a>
         </div>
         <div class="row">
-            <form action="{{ route('report-reasons.store') }}" class="needs-validation create-form" method="post" data-parsley-validate enctype="multipart/form-data">
+            <form action="{{ route('admin.abuse-reasons.store') }}" class="needs-validation create-form" method="post" data-parsley-validate enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="type" value="0">
                 <div class="col-md-12">

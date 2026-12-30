@@ -9,7 +9,7 @@ return new class extends Migration {
     {
         Schema::table('plugin_licenses', function (Blueprint $table) {
             // 'payment', 'sms', 'plugin' (default/unknown). Read from the
-            // plugin's module.json at install time — see PluginManagerController.
+            // plugin's module.json at install time — see ExtensionManagerController.
             $table->string('type')->default('plugin')->after('plugin_slug');
         });
     }

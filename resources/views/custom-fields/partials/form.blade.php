@@ -14,7 +14,7 @@
         'fileinput' => ['icon' => 'ph-paperclip', 'label' => __('File Input'), 'text' => __('Upload an image or document')],
     ];
 @endphp
-<form action="{{ route('custom-fields.store') }}" method="POST" id="custom-field-create-form" class="create-form category-form custom-field-form"
+<form action="{{ route('admin.listing-fields.store') }}" method="POST" id="custom-field-create-form" class="create-form category-form custom-field-form"
     data-success-function="afterCustomFieldCreationSuccess" data-parsley-validate enctype="multipart/form-data">
     @csrf
     @foreach ($languages as $lang)
@@ -147,7 +147,7 @@
     @endif
 
     <div class="form-actions d-flex justify-content-end gap-2 mt-4">
-        <a href="{{ route('custom-fields.index') }}" class="btn btn-light border cf-cancel-btn">{{ __('Cancel') }}</a>
+        <a href="{{ route('admin.listing-fields.index') }}" class="btn btn-light border cf-cancel-btn">{{ __('Cancel') }}</a>
         <button type="submit" class="btn btn-primary">{{ __('Save Changes') }}</button>
     </div>
 </form>
@@ -250,7 +250,7 @@
             $form.on('change', '#module_id', function () {
                 var root = $form.find('.cs-scope-root')[0];
                 if (!root || !window.CategoryScope || !this.value) return;
-                $.get("{{ route('lookup.categories') }}", {module_id: this.value}, function (response) {
+                $.get("{{ route('admin.options.categories') }}", {module_id: this.value}, function (response) {
                     window.CategoryScope.render(root, response.data || []);
                 });
             });
@@ -277,7 +277,7 @@
     // Full page: back to the list after saving (the drawer refreshes the list itself).
     function afterCustomFieldCreationSuccess() {
         setTimeout(function () {
-            window.location.href = "{{ route('custom-fields.index') }}";
+            window.location.href = "{{ route('admin.listing-fields.index') }}";
         }, 1000);
     }
 </script>

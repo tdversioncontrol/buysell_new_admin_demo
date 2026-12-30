@@ -11,9 +11,9 @@
                 <h4>@yield('title')</h4>
             </div>
             <div class="buttons col-12 col-md-6 d-flex justify-content-end">
-                <a data-side-drawer class="btn btn-primary" href="{{ route('currency.create') }}">{{ __('Create Currency') }}</a>
+                <a data-side-drawer class="btn btn-primary" href="{{ route('admin.currencies.create') }}">{{ __('Create Currency') }}</a>
                 {{-- <div class="col-12 col-md-6 d-flex justify-content-end">
-                <a data-side-drawer class="btn btn-primary me-2" href="{{ route('currency.create') }}">{{ __('Create Currency') }}</a>
+                <a data-side-drawer class="btn btn-primary me-2" href="{{ route('admin.currencies.create') }}">{{ __('Create Currency') }}</a>
             </div> --}}
             </div>
         </div>
@@ -45,7 +45,7 @@
                             @endphp
                             <x-data-table
                                 id="table_list"
-                                :url="route('currency.show', 1)"
+                                :url="route('admin.currencies.show', 1)"
                                 click-to-select
                                 fixed-columns
                                 filter-control

@@ -19,15 +19,15 @@
         // Per section type: icon (Phosphor), description and the admin page that configures it.
         $sectionMeta = [
             'all_categories' => ['label' => __('All Categories'), 'icon' => 'ph-squares-four', 'description' => __('Category grid'),
-                'route' => 'category.index', 'can' => ['category-list', 'category-create', 'category-update', 'category-delete']],
+                'route' => 'admin.categories.index', 'can' => ['category-list', 'category-create', 'category-update', 'category-delete']],
             'slider' => ['label' => __('Slider'), 'icon' => 'ph-images', 'description' => __('Promotional homepage carousel'),
-                'route' => 'slider.index', 'can' => ['slider-list', 'slider-create', 'slider-update', 'slider-delete']],
+                'route' => 'admin.carousels.index', 'can' => ['slider-list', 'slider-create', 'slider-update', 'slider-delete']],
             'popular_categories' => ['label' => __('Popular Categories'), 'icon' => 'ph-stack', 'description' => __('Highlighted categories'),
-                'route' => 'home-screen-section.popular-categories.index', 'can' => ['home-screen-section-list', 'home-screen-section-update']],
+                'route' => 'admin.home-layout.popular-categories.index', 'can' => ['home-screen-section-list', 'home-screen-section-update']],
             'featured_section' => ['label' => __('Feature Sections'), 'icon' => 'ph-sparkle', 'description' => __('Dynamic content sections'),
-                'route' => 'feature-section.index', 'can' => ['feature-section-list', 'feature-section-create', 'feature-section-update', 'feature-section-delete']],
+                'route' => 'admin.spotlights.index', 'can' => ['feature-section-list', 'feature-section-create', 'feature-section-update', 'feature-section-delete']],
             'all_ads' => ['label' => __('All Advertisements'), 'icon' => 'ph-list-bullets', 'description' => __('Latest listings feed'),
-                'route' => 'advertisement.index', 'can' => ['advertisement-list', 'advertisement-update']],
+                'route' => 'admin.listings.index', 'can' => ['advertisement-list', 'advertisement-update']],
         ];
         $canUpdate = auth()->user()->can('home-screen-section-update');
         $moduleName = $modules->firstWhere('id', $sectionModuleId)?->name;
@@ -87,7 +87,7 @@
 
             // Module switch: reload with that module's sections.
             $('#section_module_filter').on('change', function () {
-                window.location.href = '{{ route('home-screen-section.index') }}?module_id=' + encodeURIComponent($(this).val());
+                window.location.href = '{{ route('admin.home-layout.index') }}?module_id=' + encodeURIComponent($(this).val());
             });
 
             @if ($canUpdate)
@@ -102,7 +102,7 @@
                     const $toggle = $(this).prop('disabled', true);
                     const $row = $toggle.closest('.hs-section-row');
                     const active = this.checked;
-                    ajaxRequest('PUT', '{{ route('common.status.change') }}', {
+                    ajaxRequest('PUT', '{{ route('admin.common.status.toggle') }}', {
                         id: $row.data('id'), table: 'home_screen_sections', column: 'is_active', status: active ? 1 : 0,
                     }, null, response => {
                         setBadge($row, active);

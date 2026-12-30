@@ -106,7 +106,7 @@ class Category extends Model
 
             // module_id is included here because a root category's module
             // can now change directly via the admin form (once count() > 1
-            // — see CategoryController::update()); without this, a
+            // — see ListingCategoryController::update()); without this, a
             // subcategory's own module_id would only catch up the next time
             // that subcategory itself is saved, leaving it briefly
             // inconsistent with its (new) parent's module.

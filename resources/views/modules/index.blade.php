@@ -16,7 +16,7 @@
                      links to Plugin Manager, which is where a module actually gets
                      installed once it ships as a licensed plugin. --}}
                 @can('module-update')
-                    <a href="{{ route('plugin-manager.index') }}" class="btn btn-primary">
+                    <a href="{{ route('admin.extensions.index') }}" class="btn btn-primary">
                         <i class="ph-bold ph-plus me-1"></i>{{ __('Add Module') }}
                     </a>
                 @endcan
@@ -107,7 +107,7 @@
                                     <ul class="dropdown-menu dropdown-menu-end">
                                         @can('module-update')
                                             <li>
-                                                <a class="dropdown-item" data-side-drawer href="{{ route('modules.edit', $module->id) }}">
+                                                <a class="dropdown-item" data-side-drawer href="{{ route('admin.market-modules.edit', $module->id) }}">
                                                     <i class="ph ph-pencil-simple me-2"></i>{{ __('Edit') }}
                                                 </a>
                                             </li>
@@ -127,7 +127,7 @@
                                         @endcan
                                         @if ($license)
                                             <li>
-                                                <a class="dropdown-item" href="{{ route('plugin-manager.index') }}">
+                                                <a class="dropdown-item" href="{{ route('admin.extensions.index') }}">
                                                     <i class="ph ph-key me-2"></i>{{ __('Manage License') }}
                                                 </a>
                                             </li>

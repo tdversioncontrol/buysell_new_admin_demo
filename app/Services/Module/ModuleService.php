@@ -20,11 +20,11 @@ use Illuminate\Support\Facades\DB;
  */
 class ModuleService
 {
-    protected const CATEGORY_IDS_TTL = 300;
+    protected const CATEGORY_IDS_LIFETIME = 300;
 
-    protected const STATS_CACHE_KEY = 'module_stats';
+    protected const STATS_KEY = 'module_stats';
 
-    protected const STATS_TTL = 300;
+    protected const STATS_LIFETIME = 300;
 
     /*
     |--------------------------------------------------------------------------
@@ -81,7 +81,7 @@ class ModuleService
         return CachingService::cacheRemember(
             "category_ids_for_module_{$moduleId}",
             fn () => Category::where('module_id', $moduleId)->pluck('id')->all(),
-            self::CATEGORY_IDS_TTL
+            self::CATEGORY_IDS_LIFETIME
         );
     }
 
@@ -369,7 +369,7 @@ class ModuleService
     // every module present even when a count is zero. Computed, cached briefly.
     public static function stats(): array
     {
-        return CachingService::cacheRemember(self::STATS_CACHE_KEY, function () {
+        return CachingService::cacheRemember(self::STATS_KEY, function () {
             $countBy = fn ($query, string $column = 'module_id') => $query
                 ->select($column, DB::raw('COUNT(*) as aggregate'))
                 ->groupBy($column)
@@ -391,11 +391,11 @@ class ModuleService
                 'listings' => (int) ($listings[$moduleId] ?? 0),
                 'packages' => (int) ($packages[$moduleId] ?? 0),
             ]])->all();
-        }, self::STATS_TTL);
+        }, self::STATS_LIFETIME);
     }
 
     public static function clearStatsCache(): void
     {
-        CachingService::removeCache(self::STATS_CACHE_KEY);
+        CachingService::removeCache(self::STATS_KEY);
     }
 }

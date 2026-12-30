@@ -17,12 +17,12 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('settings.language.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.preferences.language') }}">
                 < {{ __('Back to Languages') }} </a>
         </div>
         <div class="row">
             {{-- New languages show up in the language switcher, so reload after saving. --}}
-            <form method="POST" action="{{ route('language.store') }}" enctype="multipart/form-data" data-parsley-validate class="create-form" data-success-function="languageSaved" data-drawer-reload>
+            <form method="POST" action="{{ route('admin.languages.store') }}" enctype="multipart/form-data" data-parsley-validate class="create-form" data-success-function="languageSaved" data-drawer-reload>
                 @csrf
                 <div class="col-12">
                     <div class="card">
@@ -68,7 +68,7 @@
                                     </div>
                                     @foreach (['panel' => __('Admin Panel'), 'app' => __('App'), 'web' => __('Web')] as $type => $label)
                                         <div class="col-sm-4 text-center mb-2">
-                                            <a class="btn btn-outline-primary btn-sm w-100" href="{{ route('language.download.json', [$enLanguage->id, $type]) }}">
+                                            <a class="btn btn-outline-primary btn-sm w-100" href="{{ route('admin.languages.download', [$enLanguage->id, $type]) }}">
                                                 <i class="bi bi-download me-1"></i> {{ $label }}
                                             </a>
                                         </div>
@@ -113,7 +113,7 @@
         // Full-page submit (common.js): back to the list, which picks up the new language.
         function languageSaved() {
             setTimeout(function () {
-                window.location.href = "{{ route('settings.language.index') }}";
+                window.location.href = "{{ route('admin.preferences.language') }}";
             }, 500);
         }
     </script>

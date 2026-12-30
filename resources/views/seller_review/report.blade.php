@@ -40,7 +40,7 @@
                         @endphp
                         <x-data-table
                             id="table_list"
-                            :url="route('review-report.show',1)"
+                            :url="route('admin.review-reports.show',1)"
                             toolbar-id="filters"
                             click-to-select
                             filter-control

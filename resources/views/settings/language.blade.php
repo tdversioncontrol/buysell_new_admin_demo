@@ -11,7 +11,7 @@
                 <h4>@yield('title')</h4>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first d-flex justify-content-end">
-                <a data-side-drawer class="btn btn-primary" href="{{ route('language.create') }}">
+                <a data-side-drawer class="btn btn-primary" href="{{ route('admin.languages.create') }}">
                     <i class="bi bi-plus-lg me-1"></i> {{ __('Add New Language') }}
                 </a>
             </div>
@@ -41,7 +41,7 @@
                                 @endphp
                                 <x-data-table
                                     id="table_list"
-                                    :url="route('language.show', 1)"
+                                    :url="route('admin.languages.show', 1)"
                                     table-name="languages"
                                     click-to-select
                                     fixed-columns

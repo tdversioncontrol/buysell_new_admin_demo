@@ -34,7 +34,7 @@
                         @endphp
                         <x-data-table
                             id="table_list"
-                            :url="route('seller-review.show',1)"
+                            :url="route('admin.seller-reviews.show',1)"
                             click-to-select
                             fixed-columns
                             filter-control

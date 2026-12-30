@@ -101,11 +101,11 @@
         });
 
         // Module change (create): reload the category scope with that module's categories from the
-        // shared lookup (AdminLookupController::categories) — only the first module is rendered server-side.
+        // shared lookup (OptionLookupController::listCategories) — only the first module is rendered server-side.
         $(document).on('change', FORM + ' #module_id', function () {
             const root = $(this).closest(FORM).find('.cs-scope-root')[0];
             if (!root || !window.CategoryScope) return;
-            $.get("{{ route('lookup.categories') }}", {module_id: $(this).val()}, function (response) {
+            $.get("{{ route('admin.options.categories') }}", {module_id: $(this).val()}, function (response) {
                 window.CategoryScope.render(root, response.data || []);
             });
         });

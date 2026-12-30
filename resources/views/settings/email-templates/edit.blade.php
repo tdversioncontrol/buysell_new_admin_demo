@@ -18,7 +18,7 @@
 @section('content')
     <section class="section">
         <div class="card">
-            <form action="{{ route('settings.email-templates.store', $template) }}" method="post" class="create-form-without-reset">
+            <form action="{{ route('admin.preferences.email-templates.save', $template) }}" method="post" class="create-form-without-reset">
                 @csrf
                 <div class="card-body">
                     @if($template === 'email_template_new_login')
@@ -179,7 +179,7 @@
                     </div>
 
                     <div class="col-12 mt-3 d-flex justify-content-end">
-                        <a href="{{ route('settings.email-templates.index') }}" class="btn btn-secondary me-2">
+                        <a href="{{ route('admin.preferences.email-templates') }}" class="btn btn-secondary me-2">
                             {{ __('Cancel') }}
                         </a>
                         <button class="btn btn-primary" type="submit">{{ __('Save') }}</button>

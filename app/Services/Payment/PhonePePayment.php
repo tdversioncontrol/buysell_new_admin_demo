@@ -110,7 +110,7 @@ class PhonePePayment implements PaymentInterface
                     'type' => 'PG_CHECKOUT',
                     'message' => 'Payment message used for collect requests',
                     'merchantUrls' => [
-                        'redirectUrl' => route('phonepe.success.web'),
+                        'redirectUrl' => route('payments.phonepe.return.web'),
                     ],
                 ],
             ];
@@ -143,7 +143,7 @@ class PhonePePayment implements PaymentInterface
             }
             curl_close($payCUrl);
         } else {
-            $redirectUrl = route('phonepe.success');
+            $redirectUrl = route('payments.phonepe.return');
             $orderId = 'TX' . time(); // unique order ID
             $amount = (int) round($amount * 100); // amount in INR (not multiplied)
             $expireAfter = 1200; // in seconds (20 mins)

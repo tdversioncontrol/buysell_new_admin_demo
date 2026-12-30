@@ -38,7 +38,7 @@
                 </div>
 
                 <div id="login-reset-email-section" class="{{ empty($otpResetState['sent']) ? '' : 'd-none' }}">
-                    <form method="POST" action="{{ route('change-password.send-reset-otp') }}" id="send-reset-otp-form">
+                    <form method="POST" action="{{ route('admin.account.reset.send-code') }}" id="send-reset-otp-form">
                         @csrf
                         <div class="form-group mb-3">
                             <label for="admin_reset_email" class="form-label">{{ __('Admin Email') }}</label>
@@ -49,7 +49,7 @@
                 </div>
 
                 <div id="login-reset-otp-section" class="mt-4 {{ !empty($otpResetState['sent']) && empty($otpResetState['verified']) ? '' : 'd-none' }}">
-                    <form method="POST" action="{{ route('change-password.verify-reset-otp') }}" id="verify-reset-otp-form">
+                    <form method="POST" action="{{ route('admin.account.reset.verify-code') }}" id="verify-reset-otp-form">
                         @csrf
                         <div class="form-group mb-3">
                             <label for="admin_reset_otp" class="form-label">{{ __('OTP') }}</label>
@@ -60,7 +60,7 @@
                 </div>
 
                 <div id="login-reset-password-section" class="mt-4 {{ !empty($otpResetState['verified']) ? '' : 'd-none' }}">
-                    <form method="POST" action="{{ route('change-password.update-with-otp') }}" id="update-reset-password-form" data-parsley-validate>
+                    <form method="POST" action="{{ route('admin.account.reset.save') }}" id="update-reset-password-form" data-parsley-validate>
                         @csrf
                         <div class="form-group position-relative has-icon-right mb-3">
                             <label for="reset_new_password" class="form-label">{{ __('New Password') }}</label>

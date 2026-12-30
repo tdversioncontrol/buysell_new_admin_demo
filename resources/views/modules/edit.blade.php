@@ -17,11 +17,11 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('modules.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.market-modules.index') }}">
                 < {{ __('Back to All Modules') }} </a>
         </div>
         <div class="row">
-            <form class="edit-form" action="{{ route('modules.update', $module->id) }}" method="POST"
+            <form class="edit-form" action="{{ route('admin.market-modules.update', $module->id) }}" method="POST"
                 data-parsley-validate data-success-function="afterModuleUpdate">
                 @method('PUT')
                 @csrf
@@ -183,7 +183,7 @@
     <script>
         function afterModuleUpdate() {
             setTimeout(function () {
-                window.location.href = "{{ route('modules.index') }}";
+                window.location.href = "{{ route('admin.market-modules.index') }}";
             }, 1000)
         }
 

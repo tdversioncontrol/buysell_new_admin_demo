@@ -11,16 +11,16 @@ use Illuminate\Http\Exceptions\HttpResponseException;
  * ResponseService envelope ({error, message, data, code}, HTTP 200) instead of
  * Laravel's 422 / 403, so the existing ajaxRequest() / $.get handlers can read them.
  *
- * Subclasses list the permissions that may call them in PERMISSIONS (any one is enough).
+ * Subclasses list the permissions that may call them in ALLOWED_ABILITIES (any one is enough).
  */
 abstract class AdminJsonRequest extends FormRequest
 {
     /** @var string[] */
-    protected const PERMISSIONS = [];
+    protected const ALLOWED_ABILITIES = [];
 
     public function authorize(): bool
     {
-        return static::PERMISSIONS === [] || (bool) $this->user()?->canany(static::PERMISSIONS);
+        return static::ALLOWED_ABILITIES === [] || (bool) $this->user()?->canany(static::ALLOWED_ABILITIES);
     }
 
     protected function failedAuthorization(): void

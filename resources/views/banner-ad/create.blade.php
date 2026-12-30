@@ -10,7 +10,7 @@
             <div class="col-12 order-md-1 order-last">
                 <div class="d-flex justify-content-between align-items-center">
                     <h4>{{ __('Create Banner Ads') }}</h4>
-                    <a href="{{ route('banner-ad.index') }}" class="btn btn-primary">{{ __('Back') }}</a>
+                    <a href="{{ route('admin.promo-banners.index') }}" class="btn btn-primary">{{ __('Back') }}</a>
                 </div>
             </div>
         </div>
@@ -48,7 +48,7 @@
                 {{-- Selection recap — shows choices from previous + current step --}}
                 <div class="wizard-recap d-none mb-4" id="wizard-recap"></div>
 
-                <form id="create-form" method="POST" action="{{ route('banner-ad.store') }}" enctype="multipart/form-data" data-success-function="successFunction">
+                <form id="create-form" method="POST" action="{{ route('admin.promo-banners.store') }}" enctype="multipart/form-data" data-success-function="successFunction">
                     @csrf
                     <input type="hidden" name="platform" id="input-platform">
                     <input type="hidden" name="page" id="input-page">
@@ -522,8 +522,8 @@
                 loadCategoryOptionsForModule(selects, $(this).val() || '');
             });
 
-            // Shared admin item lookup (AdminLookupController::items) — approved, non-expired items of one category.
-            const ITEMS_BY_CAT_URL = "{{ route('lookup.items') }}";
+            // Shared admin item lookup (OptionLookupController::listListings) — approved, non-expired items of one category.
+            const ITEMS_BY_CAT_URL = "{{ route('admin.options.listings') }}";
             const CSRF = "{{ csrf_token() }}";
             const bannerState = [];
 
@@ -762,7 +762,7 @@
             const HOMEPAGE_SECTIONS_WEB = @json($homepageSections ?? []);
 
             // Existing banners already saved for the selected platform + page
-            const EXISTING_BANNERS_URL = "{{ route('banner-ad.existing-banners') }}";
+            const EXISTING_BANNERS_URL = "{{ route('admin.promo-banners.active') }}";
             let existingBanners = [];
             let existingSpots = [];
 

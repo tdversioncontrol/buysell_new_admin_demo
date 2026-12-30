@@ -46,7 +46,7 @@
                             <div class="d-flex align-items-center">
                                 <i class="bi {{ $isLinked ? 'bi-check-circle text-success' : 'bi-x-circle text-danger' }} me-2" aria-label="{{ $isLinked ? 'Linked' : 'Unlinked' }}"></i>
 
-                                <form action="{{ route('toggle.storage.link') }}" method="POST" class="m-0">
+                                <form action="{{ route('admin.preferences.storage-link.toggle') }}" method="POST" class="m-0">
                                     @csrf
                                     <button type="submit" class="btn btn-link text-primary" style="font-size: 0.875rem; padding: 0; text-decoration: underline;">
                                         {{ __('Link') }}

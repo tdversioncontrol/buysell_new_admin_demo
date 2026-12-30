@@ -60,10 +60,10 @@
                                         </span>
                                     </div>
                                     <div class="plugin-row-action d-flex align-items-center gap-3">
-                                            <a href="{{ route('plugin-manager.update-form', $installedPlugin['plugin_slug']) }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                                            <a href="{{ route('admin.extensions.update-form', $installedPlugin['plugin_slug']) }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
                                                 <i class="ph-bold ph-arrow-circle-up me-1"></i>{{ __('Update') }}
                                             </a>
-                                            <form class="plugin-toggle-form" action="{{ route('plugin-manager.toggle', $installedPlugin['plugin_slug']) }}" method="POST">
+                                            <form class="plugin-toggle-form" action="{{ route('admin.extensions.toggle', $installedPlugin['plugin_slug']) }}" method="POST">
                                                 {{ csrf_field() }}
                                                 <div class="form-check form-switch mb-0">
                                                     <input class="form-check-input plugin-toggle-input" type="checkbox" role="switch"
@@ -96,7 +96,7 @@
                                 </span>
                             </div>
                             <div>
-                                <form class="create-form mt-3 mt-sm-0" action="{{ route('plugin-manager.refresh-catalog') }}" method="POST" data-success-function="successFunction">
+                                <form class="create-form mt-3 mt-sm-0" action="{{ route('admin.extensions.refresh-catalog') }}" method="POST" data-success-function="successFunction">
                                     {{ csrf_field() }}
                                     <button type="submit" class="marketplace-plugin-refresh">
                                         <i class="ph-bold ph-arrows-counter-clockwise me-2"></i>{{ __('Sync Plugin') }}
@@ -118,7 +118,7 @@
                                         </span>
                                     </div>
                                     <div class="plugin-row-action">
-                                        <a href="{{ route('plugin-manager.install-form', $item['slug']) }}" class="btn btn-primary btn-sm rounded-pill px-3">
+                                        <a href="{{ route('admin.extensions.install-form', $item['slug']) }}" class="btn btn-primary btn-sm rounded-pill px-3">
                                             {{ __('Install Plugin') }}
                                         </a>
                                     </div>
@@ -152,7 +152,7 @@
 
 @section('script')
     <script>
-        const marketplaceInstallFormBaseUrl = "{{ route('plugin-manager.install-form') }}";
+        const marketplaceInstallFormBaseUrl = "{{ route('admin.extensions.install-form') }}";
 
         function escapeHtml(value) {
             return $('<div>').text(value ?? '').html();

@@ -62,7 +62,7 @@ class ResponseService
     public static function noPermissionThenRedirect($permission)
     {
         if (! Auth::user()->can($permission)) {
-            return redirect(route('home'))->withErrors([
+            return redirect(route('admin.dashboard'))->withErrors([
                 'message' => trans("You Don't have enough permissions"),
             ])->send();
         }
@@ -89,7 +89,7 @@ class ResponseService
     public static function noRoleThenRedirect($role)
     {
         if (! Auth::user()->hasRole($role)) {
-            return redirect(route('home'))->withErrors([
+            return redirect(route('admin.dashboard'))->withErrors([
                 'message' => trans("You Don't have enough permissions"),
             ])->send();
         }
@@ -103,7 +103,7 @@ class ResponseService
     public static function noAnyRoleThenRedirect(array $role)
     {
         if (! Auth::user()->hasAnyRole($role)) {
-            return redirect(route('home'))->withErrors([
+            return redirect(route('admin.dashboard'))->withErrors([
                 'message' => trans("You Don't have enough permissions"),
             ])->send();
         }
@@ -285,7 +285,7 @@ class ResponseService
      */
     public static function validationErrorRedirect(string $message = 'Error Occurred')
     {
-        self::errorRedirectResponse(route('custom-fields.create'), $message);
+        self::errorRedirectResponse(route('admin.listing-fields.create'), $message);
         exit();
     }
 

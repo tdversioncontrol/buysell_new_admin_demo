@@ -12,7 +12,7 @@
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 @can('banner-ad-create')
-                    <a data-side-drawer href="{{ route('banner-ad.create') }}" class="btn btn-primary float-end">
+                    <a data-side-drawer href="{{ route('admin.promo-banners.create') }}" class="btn btn-primary float-end">
                         {{ __('Create Banner Ad') }}
                     </a>
                 @endcan
@@ -89,7 +89,7 @@
                 @endphp
                 <x-data-table
                     id="table_list"
-                    :url="route('banner-ad.show', 'list')"
+                    :url="route('admin.promo-banners.show', 'list')"
                     sort-name="id"
                     sort-order="desc"
                     :extra="['data-query-params' => 'bannerAdQueryParams']"
