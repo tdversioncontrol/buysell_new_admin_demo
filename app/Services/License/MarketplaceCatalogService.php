@@ -14,7 +14,7 @@ use Throwable;
 // doesn't hit the validator on every load; refresh() busts that cache.
 class MarketplaceCatalogService
 {
-    protected const CACHE_KEY = 'plugin_catalog';
+    protected const CACHE_KEY = 'plugin_catalog_v2';
 
     protected const CACHE_TTL_SECONDS = 3600;
 
@@ -81,7 +81,6 @@ class MarketplaceCatalogService
                 'scope' => $plugin['scope'] ?? 'universal',
                 'description' => $plugin['description'] ?? '',
                 'marketplace_url' => $plugin['marketplace_url'] ?? null,
-                'codecanyon_url' => $plugin['codecanyon_url'] ?? null,
                 'latest_version' => $plugin['latest_version'] ?? null,
             ])
             ->values()
