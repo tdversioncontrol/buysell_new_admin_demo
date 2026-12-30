@@ -12,7 +12,7 @@
             </div>
             <div class="col-12 col-md-5 order-md-2 order-first d-flex justify-content-end align-items-start">
                 @can('feature-section-create')
-                    <a data-side-drawer class="btn btn-primary" href="{{ route('feature-section.create') }}"
+                    <a data-side-drawer class="btn btn-primary" href="{{ route('admin.spotlights.create') }}"
                         data-drawer-title="{{ __('Create Feature Section') }}" data-drawer-subtitle="{{ __('Configure a reusable dynamic section for your marketplace.') }}">+ {{ __('Create Section') }}</a>
                 @endcan
             </div>
@@ -71,7 +71,7 @@
                 @endphp
                 <x-data-table
                     id="table_list"
-                    :url="route('feature-section.show',1)"
+                    :url="route('admin.spotlights.show',1)"
                     click-to-select
                     fixed-columns
                     table-name="feature_sections"

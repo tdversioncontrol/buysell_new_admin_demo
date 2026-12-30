@@ -6,14 +6,14 @@ use Illuminate\Validation\Validator;
 use App\Services\Module\ModuleService;
 
 /**
- * Ad Packages (type item_listing) create / edit — Packages\AdPackageController.
+ * Ad Packages (type item_listing) create / edit — Packages\ListingPlanController.
  * Adds video ads and the category scope on top of the shared package rules.
  */
 class AdPackageRequest extends PackageRequest
 {
-    public const TYPE = 'item_listing';
+    public const PACKAGE_KIND = 'item_listing';
 
-    public const PERMISSION_PREFIX = 'advertisement-listing-package';
+    public const ABILITY_PREFIX = 'advertisement-listing-package';
 
     public function rules(): array
     {

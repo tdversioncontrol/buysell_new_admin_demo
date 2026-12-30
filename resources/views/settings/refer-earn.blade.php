@@ -16,7 +16,7 @@
 
 @section('content')
     <section class="section">
-        <form class="create-form-without-reset" action="{{ route('settings.store') }}" method="post"
+        <form class="create-form-without-reset" action="{{ route('admin.preferences.save') }}" method="post"
             data-parsley-validate data-success-function="successFunction">
             @csrf
             <div class="row">

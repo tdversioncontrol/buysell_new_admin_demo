@@ -42,11 +42,11 @@
                                 <li class="d-flex justify-content-between align-items-center px-2 py-1" data-language-code="{{ $language->code }}">
 
                                     <a class="dropdown-item d-flex align-items-center flex-grow-1"
-                                        href="{{ route('language.set-current', $language->code) }}">
+                                        href="{{ route('admin.languages.switch', $language->code) }}">
                                         <img src="{{ $language->image }}" class="flag me-2">
                                         {{ $language->name }}
                                     </a>
-                                    <form action="{{ route('settings.set-default-language') }}" method="POST"
+                                    <form action="{{ route('admin.languages.set-default') }}" method="POST"
                                         class="ms-2">
                                         @csrf
                                         <input type="hidden" name="default_language" value="{{ $language->code }}">
@@ -96,9 +96,9 @@
                                 <span class="user-menu-name">{{ Auth::user()->name }}</span>
                                 <span class="user-menu-email" dir="ltr">{{ Auth::user()->email }}</span>
                             </li>
-                            <li><a class="dropdown-item" href="{{ route('change-password.index') }}"><i
+                            <li><a class="dropdown-item" href="{{ route('admin.account.password') }}"><i
                                         class="ph-fill ph-lock-key"></i>{{ __('Change Password') }}</a></li>
-                            <li><a class="dropdown-item" href="{{ route('change-profile.index') }}"><i
+                            <li><a class="dropdown-item" href="{{ route('admin.account.profile') }}"><i
                                         class="ph-fill ph-user"></i>{{ __('Change Profile') }}</a></li>
                             <li class="user-menu-logout"><a class="dropdown-item" href="{{ route('logout') }} "
                                     onclick="event.preventDefault(); document.getElementById('logout-form').submit();"><i

@@ -29,7 +29,7 @@
                 @endphp
                 <x-data-table
                     id="table_list"
-                    :url="route('settings.email-templates.list')"
+                    :url="route('admin.preferences.email-templates.list')"
                     sort-name="display_name"
                     sort-order="asc"
                     :columns="$cols"

@@ -16,7 +16,7 @@
 
 @section('content')
     <section class="section">
-        <form method="POST" action="{{ route('settings.reel-settings.store') }}" data-parsley-validate class="create-form" data-success-function="formSuccessFunction">
+        <form method="POST" action="{{ route('admin.preferences.reels.save') }}" data-parsley-validate class="create-form" data-success-function="formSuccessFunction">
             @csrf
             <div class="row">
                 <div class="col-12">

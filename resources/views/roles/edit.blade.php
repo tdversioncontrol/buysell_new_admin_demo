@@ -16,9 +16,9 @@
                 <div class="card">
                     <div class="card-body">
                         <div class="d-flex justify-content-end">
-                            <a class="btn btn-primary" href="{{ route('roles.index') }}">{{ __('Back') }}</a>
+                            <a class="btn btn-primary" href="{{ route('admin.staff-roles.index') }}">{{ __('Back') }}</a>
                         </div>
-                        <form method="POST" action="{{ route('roles.update', $role->id) }}" class="edit-form">
+                        <form method="POST" action="{{ route('admin.staff-roles.update', $role->id) }}" class="edit-form">
                         @csrf
                         @method('PATCH')
                         <div class="row">

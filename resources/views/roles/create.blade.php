@@ -14,12 +14,12 @@
         <div class="row grid-margin">
             <div class="col-lg-12">
                 <div class="mb-2">
-                    <a class="btn btn-primary" href="{{ route('roles.index') }}"> {{ __('Back') }}</a>
+                    <a class="btn btn-primary" href="{{ route('admin.staff-roles.index') }}"> {{ __('Back') }}</a>
                 </div>
                 <div class="card">
                     <div class="card-body">
                         <div class="row">
-                            <form method="POST" action="{{ route('roles.store') }}" class="create-form" data-success-function="successFunction">
+                            <form method="POST" action="{{ route('admin.staff-roles.store') }}" class="create-form" data-success-function="successFunction">
                             @csrf
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12 col-md-12">

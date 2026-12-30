@@ -13,7 +13,7 @@
             </div>
             <div class="col-12 col-md-5 d-flex justify-content-end align-items-start">
                 @can('advertisement-create')
-                    <a data-side-drawer class="btn btn-primary" href="{{ route('advertisement.create') }}"
+                    <a data-side-drawer class="btn btn-primary" href="{{ route('admin.listings.create') }}"
                         data-drawer-title="{{ __('Create Listing') }}" data-drawer-subtitle="{{ __('Update configuration and save your changes.') }}">
                         + {{ __('Create Listing') }}
                     </a>
@@ -245,7 +245,7 @@
                             @endphp
                             <x-data-table
                                 id="table_list"
-                                :url="route('advertisement.show', 'approved')"
+                                :url="route('admin.listings.show', 'approved')"
                                 click-to-select
                                 fixed-columns
                                 :fixed-number="2"
@@ -382,7 +382,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form class="create-form" action="{{ route('advertisement.approval') }}" method="POST" data-success-function="updateApprovalSuccess">
+                        <form class="create-form" action="{{ route('admin.listings.review') }}" method="POST" data-success-function="updateApprovalSuccess">
                             @csrf
                             <div class="row">
                                 <div class="col-md-12">
@@ -607,7 +607,7 @@
             let actionsHtml = '';
             if (!row.is_user_deleted) {
                 @can('advertisement-update')
-                    actionsHtml += `<a data-side-drawer href="${"{{ route('advertisement.edit', ':id') }}".replace(':id', row.id)}" class="btn btn-primary flex-fill">{{ __('Edit') }}</a>`;
+                    actionsHtml += `<a data-side-drawer href="${"{{ route('admin.listings.edit', ':id') }}".replace(':id', row.id)}" class="btn btn-primary flex-fill">{{ __('Edit') }}</a>`;
                 @endcan
             }
             @can('advertisement-delete')
@@ -878,7 +878,7 @@
             $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>{{ __('Saving...') }}');
             let formData = $form.serialize();
             $.ajax({
-                url: "{{ route('advertisement.approval') }}",
+                url: "{{ route('admin.listings.review') }}",
                 method: 'POST',
                 data: formData,
                 success: function(response) {
@@ -1051,7 +1051,7 @@
             const ids = rows.map(r => r.id);
 
             $.ajax({
-                url: '{{ route("advertisement.bulk-approval") }}',
+                url: '{{ route("admin.listings.review.bulk") }}',
                 method: 'POST',
                 data: {
                     _token: '{{ csrf_token() }}',
@@ -1762,7 +1762,7 @@
                 $('.ads-tab[data-count-filter]').each(function () {
                     const $count = $(this).find('.ads-tab-count');
                     const filter = $(this).attr('data-count-filter');
-                    $.get('{{ route('advertisement.show', 'approved') }}', Object.assign({offset: 0, limit: 1}, filter ? {filter: filter} : {}, moduleId ? {module_id: moduleId} : {}))
+                    $.get('{{ route('admin.listings.show', 'approved') }}', Object.assign({offset: 0, limit: 1}, filter ? {filter: filter} : {}, moduleId ? {module_id: moduleId} : {}))
                         .done(response => $count.text('(' + Number(response.total || 0).toLocaleString() + ')'))
                         .fail(() => $count.text(''));
                 });

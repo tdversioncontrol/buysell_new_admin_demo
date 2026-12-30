@@ -31,7 +31,7 @@
                         @endphp
                         <x-data-table
                             id="table_list"
-                            :url="route('contact-us.show')"
+                            :url="route('admin.contact-messages.list')"
                             click-to-select
                             show-export
                             export-file-name="contact-us-list"

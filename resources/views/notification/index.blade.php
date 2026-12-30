@@ -12,7 +12,7 @@
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first d-flex justify-content-end">
                 @can('notification-create')
-                    <a data-side-drawer class="btn btn-primary" href="{{ route('notification.create') }}">+ {{ __('Send Notification') }}</a>
+                    <a data-side-drawer class="btn btn-primary" href="{{ route('admin.announcements.create') }}">+ {{ __('Send Notification') }}</a>
                 @endcan
             </div>
         </div>
@@ -29,7 +29,7 @@
                         <div class="col-12">
                             <div id="toolbar">
                                 @can('notification-delete')
-                                    <a href="{{route('notification.batch.delete')}}" class="btn btn-danger btn-sm btn-icon text-white" id="delete_multiple" title="Delete Notification"><em class='fa fa-trash'></em></a>
+                                    <a href="{{route('admin.announcements.remove-selected')}}" class="btn btn-danger btn-sm btn-icon text-white" id="delete_multiple" title="Delete Notification"><em class='fa fa-trash'></em></a>
                                 @endcan
                             </div>
                             @php
@@ -48,7 +48,7 @@
                             @endphp
                             <x-data-table
                                 id="table_list"
-                                :url="route('notification.show',1)"
+                                :url="route('admin.announcements.show',1)"
                                 toolbar-id="toolbar"
                                 click-to-select
                                 fixed-columns

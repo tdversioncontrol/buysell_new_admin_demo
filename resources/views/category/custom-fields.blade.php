@@ -19,8 +19,8 @@
         <div class="row">
             <div class="col-md-10">
                 <div class="buttons text-start">
-                    <a href="{{ route('category.index', $p_id) }}" class="btn btn-primary">< {{__("Back To Category")}} </a>
-                    <a data-side-drawer href="{{ route('custom-fields.create', ['id' => $cat_id]) }}" class="btn btn-primary"
+                    <a href="{{ route('admin.categories.index', $p_id) }}" class="btn btn-primary">< {{__("Back To Category")}} </a>
+                    <a data-side-drawer href="{{ route('admin.listing-fields.create', ['id' => $cat_id]) }}" class="btn btn-primary"
                         data-drawer-title="{{ __('Add Custom Field') }}" data-drawer-subtitle="{{ $category_name }}">+ {{__("Create Custom Field")}} / {{ $category_name }}</a>
                 </div>
             </div>
@@ -40,7 +40,7 @@
                     @endphp
                     <x-data-table
                         id="table_list"
-                        :url="route('category.custom-fields.show', $cat_id)"
+                        :url="route('admin.categories.custom-fields.list', $cat_id)"
                         click-to-select
                         fixed-columns
                         :extra="['data-search-align'=>'right','data-query-params'=>'queryParams']"

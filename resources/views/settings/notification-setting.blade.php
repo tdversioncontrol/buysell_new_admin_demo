@@ -17,7 +17,7 @@
 
 @section('content')
     <section class="section">
-        <form class="create-form-without-reset" action="{{route('settings.store') }}" method="post" enctype="multipart/form-data" data-success-function="successFunction" data-parsley-validate>
+        <form class="create-form-without-reset" action="{{route('admin.preferences.save') }}" method="post" enctype="multipart/form-data" data-success-function="successFunction" data-parsley-validate>
             @csrf
             <div class="row d-flex mb-3">
                 <div class="card mb-0">

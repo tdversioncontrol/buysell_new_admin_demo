@@ -16,7 +16,7 @@
 
 @section('content')
     <section class="section">
-        <form method="POST" action="{{ route('settings.watermark-settings-store') }}" data-parsley-validate class="create-form" data-success-function="formSuccessFunction" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('admin.preferences.watermark.save') }}" data-parsley-validate class="create-form" data-success-function="formSuccessFunction" enctype="multipart/form-data">
             @csrf
             <div class="row">
                 <div class="col-md-6">

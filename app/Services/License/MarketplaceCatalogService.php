@@ -14,18 +14,18 @@ use Throwable;
 // doesn't hit the validator on every load; refresh() busts that cache.
 class MarketplaceCatalogService
 {
-    protected const CACHE_KEY = 'plugin_catalog_v2';
+    protected const CATALOG_CACHE_KEY = 'plugin_catalog_v2';
 
-    protected const CACHE_TTL_SECONDS = 3600;
+    protected const CATALOG_LIFETIME = 3600;
 
-    protected const LAST_FETCHED_SETTING = 'plugin_catalog_last_fetched';
+    protected const FETCHED_AT_SETTING = 'plugin_catalog_last_fetched';
 
     // Cached catalog; an unreachable validator yields an empty list rather
     // than breaking the page.
     public function all(): array
     {
         try {
-            return Cache::remember(self::CACHE_KEY, self::CACHE_TTL_SECONDS, fn () => $this->fetch());
+            return Cache::remember(self::CATALOG_CACHE_KEY, self::CATALOG_LIFETIME, fn () => $this->fetch());
         } catch (Throwable $e) {
             logger()->warning('Plugin catalog fetch failed: '.$e->getMessage());
 
@@ -43,7 +43,7 @@ class MarketplaceCatalogService
     public function refresh(): array
     {
         $plugins = $this->fetch();
-        Cache::put(self::CACHE_KEY, $plugins, self::CACHE_TTL_SECONDS);
+        Cache::put(self::CATALOG_CACHE_KEY, $plugins, self::CATALOG_LIFETIME);
 
         return ['count' => count($plugins)];
     }
@@ -71,7 +71,7 @@ class MarketplaceCatalogService
             throw new Exception("Marketplace catalog fetch failed (HTTP {$response->status()}).");
         }
 
-        Setting::updateOrCreate(['name' => self::LAST_FETCHED_SETTING], ['value' => now()->toIso8601String()]);
+        Setting::updateOrCreate(['name' => self::FETCHED_AT_SETTING], ['value' => now()->toIso8601String()]);
 
         return collect($response->json('plugins') ?? [])
             ->filter(fn ($plugin) => is_array($plugin) && !empty($plugin['slug']))

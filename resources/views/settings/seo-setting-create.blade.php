@@ -17,11 +17,11 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('settings.seo-settings.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.preferences.seo') }}">
                 < {{ __('Back to Seo Settings') }} </a>
         </div>
         <div class="row">
-            <form action="{{ route('seo-setting.store') }}" method="POST" enctype="multipart/form-data" data-parsley-validate class="create-form">
+            <form action="{{ route('admin.seo-entries.store') }}" method="POST" enctype="multipart/form-data" data-parsley-validate class="create-form">
                 @csrf
                 <div class="col-12">
                     <div class="card">
@@ -32,7 +32,7 @@
                                 <label for="page" class="form-label">{{ __('Page') }}</label>
                                 <select class="form-control" name="page" id="page" required>
                                     <option value="">{{ __('Select Page') }}</option>
-                                    @foreach (\App\Models\SeoSetting::PAGES as $value => $label)
+                                    @foreach (\App\Models\SeoSetting::PAGE_LABELS as $value => $label)
                                         <option value="{{ $value }}">{{ __($label) }}</option>
                                     @endforeach
                                 </select>

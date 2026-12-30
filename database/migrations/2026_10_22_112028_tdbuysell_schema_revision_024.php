@@ -38,7 +38,7 @@ return new class extends Migration
             });
         }
 
-        // Section order is fixed (HomeScreenSection::DEFAULTS), no longer admin-set.
+        // Section order is fixed (HomeScreenSection::SECTION_POSITIONS), no longer admin-set.
         if (Schema::hasColumn('home_screen_sections', 'sequence')) {
             Schema::table('home_screen_sections', function (Blueprint $blueprint) {
                 $blueprint->dropColumn('sequence');

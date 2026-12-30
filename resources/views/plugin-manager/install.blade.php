@@ -34,7 +34,7 @@
                 </div>
                 <hr class="hr-subtle mb-4">
 
-                <form class="create-form" action="{{ $isUpdate ? route('plugin-manager.update', $slug) : route('plugin-manager.install') }}" method="POST" enctype="multipart/form-data" data-success-function="installSuccess">
+                <form class="create-form" action="{{ $isUpdate ? route('admin.extensions.update', $slug) : route('admin.extensions.install') }}" method="POST" enctype="multipart/form-data" data-success-function="installSuccess">
                     {{ csrf_field() }}
 
                     <div class="row g-3 mb-3">
@@ -75,7 +75,7 @@
                     </div>
 
                     <div class="d-flex justify-content-end gap-2">
-                        <a href="{{ route('plugin-manager.index') }}" class="btn btn-outline-secondary rounded-pill px-4">
+                        <a href="{{ route('admin.extensions.index') }}" class="btn btn-outline-secondary rounded-pill px-4">
                             {{ __('Cancel') }}
                         </a>
                         <button type="submit" class="btn btn-primary rounded-pill px-4 d-flex align-items-center fw-bold">
@@ -154,7 +154,7 @@
     <script>
         function installSuccess() {
             setTimeout(() => {
-                window.location.href = "{{ route('plugin-manager.index') }}";
+                window.location.href = "{{ route('admin.extensions.index') }}";
             }, 1200);
         }
 

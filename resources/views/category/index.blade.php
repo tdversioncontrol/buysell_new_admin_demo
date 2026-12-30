@@ -12,20 +12,20 @@
             </div>
             <div class="col-12 col-md-6 d-flex justify-content-end">
                 @if (!empty($category))
-                    <a class="btn btn-primary me-2" href="{{ route('category.index') }}">< {{__("Back to All Categories")}} </a>
+                    <a class="btn btn-primary me-2" href="{{ route('admin.categories.index') }}">< {{__("Back to All Categories")}} </a>
                     @can('category-create')
-                        <a class="btn btn-primary me-2" href="{{ route('category.create', ['id' => $category->id]) }}" data-side-drawer data-drawer-title="{{ __('Add Subcategory') }}" data-drawer-subtitle="{{ __('Fill in the details and save your changes.') }}">+ {{__("Add Subcategory")}} - /{{ $category->name }} </a>
+                        <a class="btn btn-primary me-2" href="{{ route('admin.categories.create', ['id' => $category->id]) }}" data-side-drawer data-drawer-title="{{ __('Add Subcategory') }}" data-drawer-subtitle="{{ __('Fill in the details and save your changes.') }}">+ {{__("Add Subcategory")}} - /{{ $category->name }} </a>
                     @endcanany
                 @else
                     <div class="d-flex flex-wrap gap-2">
                         @can('category-create')
-                            <a class="btn btn-primary" href="{{ route('category.create') }}" data-side-drawer data-drawer-title="{{ __('Add Category') }}" data-drawer-subtitle="{{ __('Fill in the details and save your changes.') }}">+ {{__("Add Category")}} </a>
-                            <a href="{{ route('category.bulk-upload') }}" class="btn btn-light border">
+                            <a class="btn btn-primary" href="{{ route('admin.categories.create') }}" data-side-drawer data-drawer-title="{{ __('Add Category') }}" data-drawer-subtitle="{{ __('Fill in the details and save your changes.') }}">+ {{__("Add Category")}} </a>
+                            <a href="{{ route('admin.categories.import') }}" class="btn btn-light border">
                                 <i class="ph-bold ph-upload-simple"></i> <span class="d-none d-sm-inline">{{__("Bulk Upload")}}</span><span class="d-sm-none">{{__("Upload")}}</span>
                             </a>
                         @endcan
                         @can('category-update')
-                            <a href="{{ route('category.bulk-update') }}" class="btn btn-light border">
+                            <a href="{{ route('admin.categories.bulk-edit') }}" class="btn btn-light border">
                                 <i class="ph-bold ph-note-pencil"></i> <span class="d-none d-sm-inline">{{__("Bulk Update")}}</span><span class="d-sm-none">{{__("Update")}}</span>
                             </a>
                         @endcan
@@ -50,9 +50,9 @@
         @if ($modules->count() > 1)
             {{-- Module tabs: All Modules overview or one module's table (?module_id=). --}}
             <nav class="cat-module-tabs" role="tablist">
-                <a href="{{ route('category.index') }}" class="cat-module-tab {{ $selectedModule ? '' : 'active' }}"><i class="ph-fill ph-stack"></i> {{ __('All Modules') }}</a>
+                <a href="{{ route('admin.categories.index') }}" class="cat-module-tab {{ $selectedModule ? '' : 'active' }}"><i class="ph-fill ph-stack"></i> {{ __('All Modules') }}</a>
                 @foreach ($modules as $module)
-                    <a href="{{ route('category.index', ['module_id' => $module->id]) }}" class="cat-module-tab {{ $selectedModule?->id === $module->id ? 'active' : '' }}">
+                    <a href="{{ route('admin.categories.index', ['module_id' => $module->id]) }}" class="cat-module-tab {{ $selectedModule?->id === $module->id ? 'active' : '' }}">
                         <span class="cat-module-tab-icon">{!! $moduleIcon($module) !!}</span> {{ $module->name }}
                     </a>
                 @endforeach
@@ -63,7 +63,7 @@
             {{-- ALL MODULES: one card per module with its first categories. --}}
             @foreach ($overview as $group)
                 <div class="card cat-overview-card">
-                    <a class="cat-module-head" href="{{ route('category.index', ['module_id' => $group['module']->id]) }}">
+                    <a class="cat-module-head" href="{{ route('admin.categories.index', ['module_id' => $group['module']->id]) }}">
                         <span class="cat-module-icon">{!! $moduleIcon($group['module']) !!}</span>
                         <span class="flex-grow-1">
                             <strong class="d-block">{{ $group['module']->name }}</strong>
@@ -82,7 +82,7 @@
                         <div class="cat-overview-row text-muted">{{ __('No categories yet.') }}</div>
                     @endforelse
                     @if ($group['stats']['categories'] > 0)
-                        <a class="cat-overview-more" href="{{ route('category.index', ['module_id' => $group['module']->id]) }}">
+                        <a class="cat-overview-more" href="{{ route('admin.categories.index', ['module_id' => $group['module']->id]) }}">
                             {{ __('View all :count categories', ['count' => $group['stats']['categories']]) }} <i class="ph-bold ph-arrow-right"></i>
                         </a>
                     @endif
@@ -97,7 +97,7 @@
                         <strong class="d-block">{{ $selectedModule->name }}</strong>
                         <small class="text-muted cat-stat-categories">{{ $statLine($stats[$selectedModule->id] ?? ['categories' => 0, 'subcategories' => 0, 'listings' => 0]) }}</small>
                     </span>
-                    <a href="{{ route('category.order') }}" class="btn btn-light border btn-sm"><i class="ph-bold ph-arrows-down-up"></i> {{ __('Set Order of Categories') }}</a>
+                    <a href="{{ route('admin.categories.sort') }}" class="btn btn-light border btn-sm"><i class="ph-bold ph-arrows-down-up"></i> {{ __('Set Order of Categories') }}</a>
                 </div>
                 <div class="card-body">
                     <input type="hidden" id="filter_module_id" value="{{ $modules->count() > 1 ? $selectedModule->id : '' }}">
@@ -120,7 +120,7 @@
                     @endphp
                     <x-data-table
                         id="table_list"
-                        :url="route('category.show', 0)"
+                        :url="route('admin.categories.show', 0)"
                         click-to-select
                         sort-name="sequence"
                         sort-order="asc"

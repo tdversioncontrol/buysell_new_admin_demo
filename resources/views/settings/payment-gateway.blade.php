@@ -6,7 +6,7 @@
 
 @section('content')
     <section class="section pg-page">
-        <form id="pgForm" class="create-form-without-reset" action="{{ route('settings.payment-gateway.store') }}" method="post"
+        <form id="pgForm" class="create-form-without-reset" action="{{ route('admin.preferences.payment-gateway.save') }}" method="post"
             enctype="multipart/form-data" data-success-function="pgReloadAfterSave">
             <div class="row d-flex mb-3 pg-page-inner">
 @php
@@ -1160,7 +1160,7 @@ foreach ($pluginGateways ?? [] as $plugin) {
                                             role="switch" name="op"
                                             data-plugin-slug="{{ $plugin->plugin_slug }}"
                                             data-plugin-enabled="{{ $plugin->is_enabled ? 1 : 0 }}"
-                                            data-plugin-toggle-url="{{ route('plugin-manager.toggle', $plugin->plugin_slug) }}"
+                                            data-plugin-toggle-url="{{ route('admin.extensions.toggle', $plugin->plugin_slug) }}"
                                             {{ isset($paymentGateway[$plugin->plugin_slug]['status']) && $paymentGateway[$plugin->plugin_slug]['status'] == '1' ? 'checked' : '' }}
                                             aria-label="switch_{{ strtolower($plugin->plugin_slug) }}_gateway">
                                     </div>

@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class NetworkAdaptiveImages
 {
-    private const PRESETS = [
+    private const NETWORK_PROFILES = [
         'good'   => ['w' => 800, 'h' => 800, 'q' => 85],  // WiFi / 4G / 5G
         'medium' => ['w' => 300, 'h' => 300, 'q' => 50],  // 3G
         'poor'   => ['w' => 150, 'h' => 150, 'q' => 10],  // 2G / EDGE / Offline
@@ -21,7 +21,7 @@ class NetworkAdaptiveImages
     {
         $type = strtolower(trim($request->header('X-Network-Type', '')));
 
-        return self::PRESETS[$type] ?? null;
+        return self::NETWORK_PROFILES[$type] ?? null;
     }
 
     public function handle(Request $request, Closure $next): Response

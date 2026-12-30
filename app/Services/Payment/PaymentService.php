@@ -53,7 +53,7 @@ class PaymentService
     }
 
     // Plugin gateways name their own payment class via module.json's
-    // "main_class" — the same field PluginManagerController's install-time
+    // "main_class" — the same field ExtensionManagerController's install-time
     // check reads, so both agree on where the class actually lives.
     protected static function resolvePluginGateway(string $paymentGateway, PaymentConfiguration $payment, array $context = [])
     {
@@ -101,8 +101,8 @@ class PaymentService
         $isApp = ($context['platform_type'] ?? null) === 'app';
 
         return [
-            route($isApp ? 'plugin-payment.success' : 'plugin-payment.success.web', $paymentTransactionId),
-            route($isApp ? 'plugin-payment.failed' : 'plugin-payment.failed.web', $paymentTransactionId),
+            route($isApp ? 'payments.plugin.return' : 'payments.plugin.return.web', $paymentTransactionId),
+            route($isApp ? 'payments.plugin.failed' : 'payments.plugin.failed.web', $paymentTransactionId),
         ];
     }
 

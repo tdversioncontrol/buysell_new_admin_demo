@@ -11,7 +11,7 @@
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first d-flex justify-content-end">
                 @can('faq-create')
-                    <a data-side-drawer class="btn btn-primary" href="{{ route('faq.create') }}">+ {{ __('Add FAQ') }}</a>
+                    <a data-side-drawer class="btn btn-primary" href="{{ route('admin.help-topics.create') }}">+ {{ __('Add FAQ') }}</a>
                 @endcan
             </div>
         </div>
@@ -36,7 +36,7 @@
                                 @endphp
                                 <x-data-table
                                     id="table_list"
-                                    :url="route('faq.show',1)"
+                                    :url="route('admin.help-topics.show',1)"
                                     click-to-select
                                     fixed-columns
                                     :extra="['data-query-params'=>'queryParams']"

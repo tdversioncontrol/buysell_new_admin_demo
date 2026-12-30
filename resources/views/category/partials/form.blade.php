@@ -17,7 +17,7 @@
     $currentImage = $isEdit ? $category->image : null;
     $formId = $isEdit ? 'category-edit-form' : 'category-create-form';
 @endphp
-<form action="{{ $isEdit ? route('category.update', $category->id) : route('category.store') }}" method="POST" id="{{ $formId }}"
+<form action="{{ $isEdit ? route('admin.categories.update', $category->id) : route('admin.categories.store') }}" method="POST" id="{{ $formId }}"
     class="category-form" data-parsley-validate enctype="multipart/form-data">
     @csrf
     @if ($isEdit)
@@ -181,7 +181,7 @@
     @endforeach
 
     <div class="form-actions d-flex justify-content-end gap-2 mt-4">
-        <a href="{{ route('category.index') }}" class="btn btn-light border cat-cancel-btn">{{ __('Cancel') }}</a>
+        <a href="{{ route('admin.categories.index') }}" class="btn btn-light border cat-cancel-btn">{{ __('Cancel') }}</a>
         <button type="submit" class="btn btn-primary">{{ __('Save Changes') }}</button>
     </div>
 </form>

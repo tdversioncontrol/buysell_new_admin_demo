@@ -11,7 +11,7 @@
                 <h4 class="mb-0">@yield('title')</h4>
             </div>
             <div class="col-12 col-md-6 text-end">
-                <a href="{{ route('category.index') }}" class="btn btn-secondary mb-0">
+                <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary mb-0">
                     <i class="fas fa-arrow-left"></i> {{__("Back")}}
                 </a>
             </div>
@@ -155,7 +155,7 @@
                                     </div>
                                     <p class="text-muted small mb-3">{{__("Download all existing categories to edit and update them")}}</p>
                                     <div class="d-grid gap-2">
-                                        <a href="{{ route('category.bulk-update.download') }}" class="btn btn-warning">
+                                        <a href="{{ route('admin.categories.bulk-edit.export') }}" class="btn btn-warning">
                                             <i class="fas fa-file-csv me-2"></i> <span class="d-none d-sm-inline">{{__("Download Current Categories")}}</span><span class="d-sm-none">{{__("Download CSV")}}</span>
                                         </a>
                                     </div>
@@ -185,7 +185,7 @@
                         </h5>
                     </div>
                     <div class="card-body p-4">
-                        <form action="{{ route('category.bulk-update.process') }}" method="POST" enctype="multipart/form-data" id="bulkUpdateForm">
+                        <form action="{{ route('admin.categories.bulk-edit.process') }}" method="POST" enctype="multipart/form-data" id="bulkUpdateForm">
                             @csrf
                             <div class="row">
                                 <div class="col-md-12">
@@ -354,7 +354,7 @@
                 }
 
                 $.ajax({
-                    url: '{{ route("category.bulk-upload.gallery.upload") }}',
+                    url: '{{ route("admin.categories.gallery.store") }}',
                     type: 'POST',
                     data: formData,
                     processData: false,
@@ -385,7 +385,7 @@
 
         function loadGalleryImages() {
             $.ajax({
-                url: '{{ route("category.bulk-upload.gallery.list") }}',
+                url: '{{ route("admin.categories.gallery.list") }}',
                 type: 'GET',
                 success: function(response) {
                     if (response.status === 'success' && response.images) {

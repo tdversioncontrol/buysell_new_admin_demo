@@ -40,7 +40,7 @@
                                 @endphp
                                 <x-data-table
                                     id="table_list"
-                                    :url="route('package.payment-transactions.show')"
+                                    :url="route('admin.transactions.list')"
                                     click-to-select
                                     fixed-columns
                                     table-name="packages"

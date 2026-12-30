@@ -18,13 +18,13 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('staff.index') }}"> {{ __('Back') }}</a>
+            <a class="btn btn-primary" href="{{ route('admin.team.index') }}"> {{ __('Back') }}</a>
 
         </div>
         <div class="card">
             <div class="card-body">
                 <div class="row">
-                    <form action="{{ route('staff.store') }}" class="form-horizontal create-form" method="POST" data-parsley-validate>
+                    <form action="{{ route('admin.team.store') }}" class="form-horizontal create-form" method="POST" data-parsley-validate>
                         <div class="col-md-12 col-12">
                             <div class="row">
                                 <div class="form-group mandatory col-md-6 col-sm-12">

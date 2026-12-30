@@ -178,7 +178,7 @@
         <div class="col sidebar mb-3">
             <h1><i class="fa fa-calendar" aria-hidden="true"></i> {{ __('log viewer') }}</h1>
             <div class="my-2">
-                <a href="{{route('settings.index')}}" class="btn btn-primary">{{ __('Back to Settings') }}</a>
+                <a href="{{route('admin.preferences.index')}}" class="btn btn-primary">{{ __('Back to Settings') }}</a>
             </div>
             <div class="custom-control custom-switch" style="padding-bottom:20px;">
 

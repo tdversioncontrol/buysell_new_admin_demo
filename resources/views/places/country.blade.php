@@ -24,7 +24,7 @@
             </a>
             @endcan
             @can('country-update')
-            <a class="btn btn-primary ms-2" href="{{ route('countries.translation') }}">
+            <a class="btn btn-primary ms-2" href="{{ route('admin.regions.countries.translations') }}">
                  <i class="fa fa-language me-2"></i> {{ __("Translate Countries") }}</a>
             @endcan
         </div>
@@ -44,7 +44,7 @@
                         @endphp
                         <x-data-table
                             id="table_list"
-                            :url="route('countries.show',1)"
+                            :url="route('admin.regions.countries.list',1)"
                             click-to-select
                             fixed-columns
                             filter-control
@@ -68,7 +68,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form class="create-form" action="{{route('countries.import')}}" method="POST" data-success-function="successFunction">
+                        <form class="create-form" action="{{route('admin.regions.countries.import')}}" method="POST" data-success-function="successFunction">
                             @csrf
 
                             <div class="row">

@@ -11,7 +11,7 @@
             </div>
             <div class="col-12 col-md-6 d-flex justify-content-end">
                 @can('blog-create')
-                    <a data-side-drawer class="btn btn-primary" href="{{ route('blog.create') }}">+ {{__("Add blog")}} </a>
+                    <a data-side-drawer class="btn btn-primary" href="{{ route('admin.articles.create') }}">+ {{__("Add blog")}} </a>
                 @endcan
             </div>
         </div>
@@ -70,7 +70,7 @@
                         @endphp
                         <x-data-table
                             id="table_list"
-                            :url="route('blog.show', 0)"
+                            :url="route('admin.articles.show', 0)"
                             toolbar-id="filters"
                             click-to-select
                             table-name="blogs"
@@ -105,7 +105,7 @@
         $category.val('').trigger('change.select2');
         $('#table_list').bootstrapTable('refresh');
 
-        $.get("{{ route('blog.categories') }}", {module_id: $(this).val() || ''})
+        $.get("{{ route('admin.articles.categories') }}", {module_id: $(this).val() || ''})
             .done(function (response) {
                 if (requestId !== latestCategoryRequest) return; // a newer module choice is loading
                 $category.find('option[value!=""]').remove();

@@ -234,7 +234,7 @@ $('#confirmDiscontinueBtn').on('click', function () {
                     @endphp
                     <x-data-table
                         id="subscribers_table"
-                        :url="route('package.users.show')"
+                        :url="route('admin.plan-purchases.list')"
                         :columns="$subCols"
                         table-name="subscribers"
                         :show-columns="false"

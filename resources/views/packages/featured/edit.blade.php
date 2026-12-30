@@ -1,4 +1,4 @@
-{{-- Featured Packages → Edit (FeaturedPackageController::edit, side drawer). No video ads or category scope: featured packages are global. --}}
+{{-- Featured Packages → Edit (PromotionPlanController::edit, side drawer). No video ads or category scope: featured packages are global. --}}
 @extends('packages.partials.form-page', [
     'title' => __('Edit Featured Package'),
     'limitsTitle' => __('Featured Limits'),

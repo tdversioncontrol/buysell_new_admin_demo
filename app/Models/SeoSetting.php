@@ -13,7 +13,7 @@ class SeoSetting extends Model
 
     // Website pages an SEO setting can target (value => admin label). Used by the
     // admin dropdown, its validation and the seo-settings API docs.
-    public const PAGES = [
+    public const PAGE_LABELS = [
         'home'                 => 'Home',
         'subscription'         => 'Subscription',
         'blogs'                => 'Blogs',

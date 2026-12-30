@@ -17,13 +17,13 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('seller-verification.verification-field') }}">< {{__("Back to Verification Fields")}} </a>
+            <a class="btn btn-primary" href="{{ route('admin.seller-verifications.fields.index') }}">< {{__("Back to Verification Fields")}} </a>
             @if(in_array($verification_field->type,['radio','checkbox','dropdown']))
                 <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target='#addModal'>+ {{__("Add Options")}}</a>
             @endif
         </div>
         <div class="row">
-            <form action="{{ route('seller-verification.update', $verification_field->id) }}" method="POST" id="verification-field-form" data-success-function="afterCustomFieldCreation" enctype="multipart/form-data" class="edit-form">
+            <form action="{{ route('admin.seller-verifications.update', $verification_field->id) }}" method="POST" id="verification-field-form" data-success-function="afterCustomFieldCreation" enctype="multipart/form-data" class="edit-form">
                 @csrf
                 @method('PUT')
                 <div class="row">
@@ -210,7 +210,7 @@
                         @endphp
                         <x-data-table
                             id="verification_values_table"
-                            :url="route('seller-verification.value.show', $verification_field->id)"
+                            :url="route('admin.seller-verifications.values.list', $verification_field->id)"
                             click-to-select
                             :extra="['data-search-align'=>'right','data-query-params'=>'queryParams','data-use-row-attr-func'=>'true']"
                             :columns="$cols"
@@ -230,7 +230,7 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ route('seller-verification.value.add',$verification_field->id) }}" class="create-form form-horizontal" enctype="multipart/form-data" method="POST" data-parsley-validate>
+                            <form action="{{ route('admin.seller-verifications.values.store',$verification_field->id) }}" class="create-form form-horizontal" enctype="multipart/form-data" method="POST" data-parsley-validate>
                                 @csrf
                                 <div class="col-md-12 form-group mandatory">
                                     <label for="values" class="mandatory form-label">{{ __('Field Values') }}</label>
@@ -257,7 +257,7 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ route('seller-verification.value.update',$verification_field->id) }}" class="edit-form form-horizontal" enctype="multipart/form-data" method="POST" data-parsley-validate>
+                            <form action="{{ route('admin.seller-verifications.values.update',$verification_field->id) }}" class="edit-form form-horizontal" enctype="multipart/form-data" method="POST" data-parsley-validate>
                                 @csrf
                                 @method('PUT')
                                 <input type="hidden" name="old_verification_field_value" id="old_verification_field_value"/>
@@ -310,7 +310,7 @@
 
         function afterCustomFieldCreation() {
             setTimeout(function () {
-                window.location.href = "{{route('seller-verification.verification-field')}}";
+                window.location.href = "{{route('admin.seller-verifications.fields.index')}}";
             }, 1000)
         }
     </script>

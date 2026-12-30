@@ -17,7 +17,7 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('package.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.plans.index') }}">
                 < {{ __('Back to Packages') }} </a>
         </div>
         <form action="{{ route('package.store') }}" method="POST" class="create-form"
@@ -589,7 +589,7 @@
 
         function afterPackageCreationSuccess() {
             setTimeout(function() {
-                window.location.href = "{{ route('package.index') }}";
+                window.location.href = "{{ route('admin.plans.index') }}";
             }, 1000)
         }
 

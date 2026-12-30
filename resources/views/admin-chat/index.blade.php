@@ -87,7 +87,7 @@
                                     <i class="fas fa-info-circle me-2"></i>
                                     <strong>{{ __('Live Chat Setup Required') }}:</strong> 
                                     {{ __('To enable real-time chat refresh, please configure Firebase web settings.') }}
-                                    <a href="{{ route('settings.firebase.index') }}" class="alert-link ms-1">{{ __('Go to Firebase Settings') }}</a>
+                                    <a href="{{ route('admin.preferences.firebase') }}" class="alert-link ms-1">{{ __('Go to Firebase Settings') }}</a>
                                     <div class="small mt-2">
                                         {{ __('Required fields: Api Key, Auth Domain, Project Id, Storage Bucket, Messaging Sender Id, App Id, VAPID Key') }}
                                     </div>
@@ -97,7 +97,7 @@
                                     <i class="fas fa-exclamation-triangle me-2"></i>
                                     <strong>{{ __('VAPID Key Missing') }}:</strong> 
                                     {{ __('VAPID key is required for FCM token. Please add it in Firebase Settings.') }}
-                                    <a href="{{ route('settings.firebase.index') }}" class="alert-link ms-1">{{ __('Go to Firebase Settings') }}</a>
+                                    <a href="{{ route('admin.preferences.firebase') }}" class="alert-link ms-1">{{ __('Go to Firebase Settings') }}</a>
                                     <div class="small mt-2">
                                         {{ __('Get VAPID key from: Firebase Console → Project Settings → Cloud Messaging → Web Push certificates') }}
                                     </div>
@@ -279,16 +279,16 @@
                 currentUserId: {{ $adminUser->id ?? Auth::id() }},
                 placeholderImage: '{{ asset("assets/images/logo/placeholder.png") }}',
                 routes: {
-                    products: '{{ route("admin-chat.products") }}',
-                    chatList: '{{ route("admin-chat.chat-list") }}',
-                    messages: '{{ route("admin-chat.messages") }}',
-                    sendMessage: '{{ route("admin-chat.send-message") }}',
-                    sendOffer: '{{ route("admin-chat.send-offer") }}',
-                    deleteChat: '{{ route("admin-chat.delete-chat") }}',
-                    deleteMessages: '{{ route("admin-chat.delete-messages") }}',
-                    blockUser: '{{ route("admin-chat.block-user") }}',
-                    unblockUser: '{{ route("admin-chat.unblock-user") }}',
-                    linkPreview: '{{ route("admin-chat.link-preview") }}'
+                    products: '{{ route("admin.conversations.listings") }}',
+                    chatList: '{{ route("admin.conversations.list") }}',
+                    messages: '{{ route("admin.conversations.messages") }}',
+                    sendMessage: '{{ route("admin.conversations.messages.send") }}',
+                    sendOffer: '{{ route("admin.conversations.offers.send") }}',
+                    deleteChat: '{{ route("admin.conversations.remove") }}',
+                    deleteMessages: '{{ route("admin.conversations.messages.remove") }}',
+                    blockUser: '{{ route("admin.conversations.members.block") }}',
+                    unblockUser: '{{ route("admin.conversations.members.unblock") }}',
+                    linkPreview: '{{ route("admin.conversations.link-preview") }}'
                 },
                 translations: {
                     noProducts: '{{ __("No products found") }}',

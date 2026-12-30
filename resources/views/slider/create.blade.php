@@ -17,13 +17,13 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('slider.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.carousels.index') }}">
                 < {{ __('Back to Slider') }} </a>
         </div>
         <div class="card">
             <div class="card-body">
                 {{-- Same building blocks as the category form (.category-form cat-* + ec-*). --}}
-                <form method="POST" action="{{ route('slider.store') }}" enctype="multipart/form-data" class="create-form category-form slider-form"
+                <form method="POST" action="{{ route('admin.carousels.store') }}" enctype="multipart/form-data" class="create-form category-form slider-form"
                     id="slider-form" data-pre-submit-function="sliderValidateForm" data-parsley-validate>
                     @csrf
 
@@ -183,7 +183,7 @@
                     </div>
 
                     <div class="form-actions d-flex justify-content-end gap-2 mt-4">
-                        <a href="{{ route('slider.index') }}" class="btn btn-light border slider-cancel-btn">{{ __('Cancel') }}</a>
+                        <a href="{{ route('admin.carousels.index') }}" class="btn btn-light border slider-cancel-btn">{{ __('Cancel') }}</a>
                         <button type="submit" class="btn btn-primary">{{ __('Save Slider') }}</button>
                     </div>
                 </form>
@@ -222,7 +222,7 @@
                 placeholder: $items.data('placeholder'),
                 minimumInputLength: 0,
                 ajax: {
-                    url: "{{ route('lookup.items') }}",
+                    url: "{{ route('admin.options.listings') }}",
                     dataType: 'json',
                     delay: 250,
                     data: params => Object.assign({search: params.term || '', limit: 20}, $module.val() ? {module_id: $module.val()} : {}),

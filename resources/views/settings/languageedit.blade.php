@@ -7,7 +7,7 @@
 @section('content')
     <section class="section">
         <div class="row">
-            <form action="{{ route('updatelanguage', ['id' => $language->id, 'type' => $type]) }}" method="POST" enctype="multipart/form-data" class="editlanguage-form">
+            <form action="{{ route('admin.languages.translations.save', ['id' => $language->id, 'type' => $type]) }}" method="POST" enctype="multipart/form-data" class="editlanguage-form">
                 @csrf
                 @method('PUT')
                 <input type="hidden" name="labels" id="languageLabels">

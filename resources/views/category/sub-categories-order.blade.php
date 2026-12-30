@@ -17,13 +17,13 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('category.index') }}">< {{__("Back to All Categories")}} </a>
+            <a class="btn btn-primary" href="{{ route('admin.categories.index') }}">< {{__("Back to All Categories")}} </a>
         </div>
         <div class="row">
             <div class="col-md-12 grid-margin stretch-card">
                 <div class="card">
                     <div class="card-body">
-                        <form class="pt-3" id="update-team-member-rank-form" action="{{ route('category.order.change')}}" novalidate="novalidate">
+                        <form class="pt-3" id="update-team-member-rank-form" action="{{ route('admin.categories.sort.save')}}" novalidate="novalidate">
                             <ul class="sortable row col-12 d-flex justify-content-center">
                                 <div class="row bg-light pt-2 rounded mb-2 col-12 d-flex justify-content-center">
                                     @foreach( $categories as $row)

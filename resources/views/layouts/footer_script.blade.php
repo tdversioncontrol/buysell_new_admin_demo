@@ -31,7 +31,7 @@
 <script type="text/javascript" src="{{ \App\Support\AppUrl::asset('assets/js/pages/parsley.js') }}"></script>
 
 {{--Language Translation--}}
-<script src="{{route('common.language.read')}}"></script>
+<script src="{{route('admin.common.translations')}}"></script>
 
 
 {{--Magnific Popup--}}
@@ -384,7 +384,7 @@
         function registerFcmToken(token) {
             if (!token) return;
             $.ajax({
-                url: '{{ route("admin-chat.register-fcm-token") }}',
+                url: '{{ route("admin.conversations.push-token.store") }}',
                 method: 'POST',
                 data: { fcm_token: token, platform_type: 'web' },
                 headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },

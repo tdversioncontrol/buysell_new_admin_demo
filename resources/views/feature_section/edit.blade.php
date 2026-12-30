@@ -17,12 +17,12 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('feature-section.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.spotlights.index') }}">
                 < {{ __('Back to Feature Sections') }} </a>
         </div>
         <div class="card">
             <div class="card-body">
-                <form action="{{ route('feature-section.update', $featureSection->id) }}" id="feature-section-form" class="edit-form category-form feature-section-form" method="POST" enctype="multipart/form-data" data-parsley-validate>
+                <form action="{{ route('admin.spotlights.update', $featureSection->id) }}" id="feature-section-form" class="edit-form category-form feature-section-form" method="POST" enctype="multipart/form-data" data-parsley-validate>
                     @csrf
                     @method('PUT')
                     @include('feature_section.form')

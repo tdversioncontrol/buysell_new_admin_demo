@@ -15,7 +15,7 @@ use App\Services\Module\ModuleService;
 // Turns an extracted `type: "module"` plugin into a live module: runs the
 // plugin's own migrations, then creates (install) or refreshes (update) its
 // `modules` row and seeds its module_setting_values. Called by
-// PluginManagerController after the zip passed ModulePackageValidator.
+// ExtensionManagerController after the zip passed ModulePackageValidator.
 class ModuleInstaller
 {
     public function install(string $pluginSlug): Module
@@ -94,7 +94,7 @@ class ModuleInstaller
 
     // Insert-only: a key the module already has a value for was set by the
     // admin (or an earlier install) and is never overwritten. Same storage
-    // rule as ModuleController::saveModuleSettings — a value equal to the
+    // rule as MarketModuleController::storeModuleSettings — a value equal to the
     // default gets no row.
     protected function seedSettingValues(Module $module, array $values): void
     {

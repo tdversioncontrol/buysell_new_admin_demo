@@ -22,9 +22,9 @@
     <link rel="shortcut icon" href="{{ $favicon ?? url('assets/images/logo/favicon.png') }}" type="image/x-icon">
     <title>@yield('title') || {{ config('app.name') }}</title>
     <meta name="csrf-token" content="{{ csrf_token() }}"/>
-    <meta name="license-renewal-plans-url" content="{{ route('license.renewal.plans') }}">
-    <meta name="license-renewal-order-url" content="{{ route('license.renewal.order') }}">
-    <meta name="license-renewal-verify-url" content="{{ route('license.renewal.verify') }}">
+    <meta name="license-renewal-plans-url" content="{{ route('admin.license.extend.plans') }}">
+    <meta name="license-renewal-order-url" content="{{ route('admin.license.extend.order') }}">
+    <meta name="license-renewal-verify-url" content="{{ route('admin.license.extend.verify') }}">
     @include('layouts.include')
     <link rel="stylesheet" href="{{ \App\Support\AppUrl::asset('assets/css/license-renewal.css') }}">
     @yield('css')

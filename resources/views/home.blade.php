@@ -14,11 +14,11 @@
     <div class="row g-3 mb-3 top-cards-row">
         @php
             $topCards = [
-                ['label' => __('Total Ads'), 'value' => $total_advertisement, 'icon' => 'ph-squares-four',            'cls' => 'ic-bg-1', 'link' => route('advertisement.index')],
-                ['label' => __('Featured Ads'),    'value' => $featured_listing,    'icon' => 'ph-rocket-launch',           'cls' => 'ic-bg-2', 'link' => route('advertisement.index', ['featured' => 1])],
-                ['label' => __('Active Ads'),      'value' => $active_listing,      'icon' => 'ph-seal-check',              'cls' => 'ic-bg-3', 'link' => route('advertisement.index', ['status' => 'approved'])],
-                ['label' => __('Expired Ads'),     'value' => $expired_listing,     'icon' => 'ph-hourglass-high',          'cls' => 'ic-bg-4', 'link' => route('advertisement.index', ['status' => 'expired'])],
-                ['label' => __('Sold Ads'),                'value' => $sold_listing,        'icon' => 'ph-handshake',               'cls' => 'ic-bg-5', 'link' => route('advertisement.index', ['status' => 'sold out'])],
+                ['label' => __('Total Ads'), 'value' => $total_advertisement, 'icon' => 'ph-squares-four',            'cls' => 'ic-bg-1', 'link' => route('admin.listings.index')],
+                ['label' => __('Featured Ads'),    'value' => $featured_listing,    'icon' => 'ph-rocket-launch',           'cls' => 'ic-bg-2', 'link' => route('admin.listings.index', ['featured' => 1])],
+                ['label' => __('Active Ads'),      'value' => $active_listing,      'icon' => 'ph-seal-check',              'cls' => 'ic-bg-3', 'link' => route('admin.listings.index', ['status' => 'approved'])],
+                ['label' => __('Expired Ads'),     'value' => $expired_listing,     'icon' => 'ph-hourglass-high',          'cls' => 'ic-bg-4', 'link' => route('admin.listings.index', ['status' => 'expired'])],
+                ['label' => __('Sold Ads'),                'value' => $sold_listing,        'icon' => 'ph-handshake',               'cls' => 'ic-bg-5', 'link' => route('admin.listings.index', ['status' => 'sold out'])],
             ];
         @endphp
         @foreach($topCards as $c)
@@ -41,10 +41,10 @@
         <div class="col-lg-4">
             @php
                 $sideCards = [
-                    ['label' => __('All Users'),        'value' => $user_count,         'icon' => 'ph-users-three',     'cls' => 'ic-bg-side-1', 'link' => route('customer.index')],
-                    ['label' => __('Subscriptions'),    'value' => $subscription_count, 'icon' => 'ph-sketch-logo',     'cls' => 'ic-bg-side-2', 'link' => route('package.users.index', ['status' => 'active'])],
-                    ['label' => __('Favorite Ads'),     'value' => $favorite_count,     'icon' => 'ph-bookmark-simple', 'cls' => 'ic-bg-side-3', 'link' => route('advertisement.index', ['filter' => 'favorite'])],
-                    ['label' => __('Total Reviews'),    'value' => $reviews_count,      'icon' => 'ph-user-gear',       'cls' => 'ic-bg-side-4', 'link' => route('seller-review.index')],
+                    ['label' => __('All Users'),        'value' => $user_count,         'icon' => 'ph-users-three',     'cls' => 'ic-bg-side-1', 'link' => route('admin.members.index')],
+                    ['label' => __('Subscriptions'),    'value' => $subscription_count, 'icon' => 'ph-sketch-logo',     'cls' => 'ic-bg-side-2', 'link' => route('admin.plan-purchases.index', ['status' => 'active'])],
+                    ['label' => __('Favorite Ads'),     'value' => $favorite_count,     'icon' => 'ph-bookmark-simple', 'cls' => 'ic-bg-side-3', 'link' => route('admin.listings.index', ['filter' => 'favorite'])],
+                    ['label' => __('Total Reviews'),    'value' => $reviews_count,      'icon' => 'ph-user-gear',       'cls' => 'ic-bg-side-4', 'link' => route('admin.seller-reviews.index')],
                 ];
             @endphp
             <div class="side-grid">
@@ -93,7 +93,7 @@
         <div class="table-responsive">
             <x-data-table
                 id="dash_recent_ads_table"
-                :url="route('home.recent-ads')"
+                :url="route('admin.dashboard.recent-listings')"
                 :pagination="false"
                 :page-size="5"
                 page-list="[5,10,20,50]"
@@ -126,13 +126,13 @@
             <div class="dash-card">
                 <div class="dash-card-head">
                     <div class="dash-card-title mb-0">{{ __('Recent Reports') }}</div>
-                    <a href="{{ route('report-reasons.user-reports.index') }}" class="view-all-btn">{{ __('View All') }}</a>
+                    <a href="{{ route('admin.member-reports.index') }}" class="view-all-btn">{{ __('View All') }}</a>
                 </div>
                 <hr class="dash-title-bottom-line">
                 <div class="table-responsive">
                     <x-data-table
                         id="dash_recent_reports_table"
-                        :url="route('home.recent-reports')"
+                        :url="route('admin.dashboard.recent-reports')"
                         :pagination="false"
                         :page-size="5"
                         page-list="[5,10,20,50]"
@@ -161,14 +161,14 @@
             <div class="dash-card">
                 <div class="dash-card-head">
                     <div class="dash-card-title mb-0">{{ __('Recent Chats') }}</div>
-                    <a href="{{ route('admin-chat.index') }}" class="view-all-btn">{{ __('View All') }}</a>
+                    <a href="{{ route('admin.conversations.index') }}" class="view-all-btn">{{ __('View All') }}</a>
                 </div>
                 <hr class="dash-title-bottom-line">
                 @forelse($new_messages as $m)
                     @php
                         $item = optional($m->itemOffer)->item;
                         $chatUser = optional($m->itemOffer)->buyer ?? $m->sender;
-                        $chatUrl = route('admin-chat.index');
+                        $chatUrl = route('admin.conversations.index');
                         if ($item && $m->item_offer_id) {
                             $chatUrl .= '?product_id=' . $item->id . '&chat_id=' . $m->item_offer_id;
                         }
@@ -254,7 +254,7 @@
                 <div class="table-responsive">
                     <x-data-table
                         id="dash_top_customers_table"
-                        :url="route('home.top-customers')"
+                        :url="route('admin.dashboard.top-customers')"
                         :pagination="false"
                         :page-size="5"
                         page-list="[5,10,20,50]"
@@ -369,7 +369,7 @@
         <div class="table-responsive">
             <x-data-table
                 id="dash_most_viewed_table"
-                :url="route('home.most-viewed')"
+                :url="route('admin.dashboard.most-viewed')"
                 :pagination="false"
                 :page-size="5"
                 page-list="[5,10,20,50]"
@@ -854,7 +854,7 @@ $(document).on('submit', '#rapStatusForm', function (e) {
     let originalHtml = $btn.html();
     $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>{{ __('Saving...') }}');
     $.ajax({
-        url: "{{ route('advertisement.approval') }}",
+        url: "{{ route('admin.listings.review') }}",
         method: 'POST',
         data: $form.serialize(),
         success: function (response) {

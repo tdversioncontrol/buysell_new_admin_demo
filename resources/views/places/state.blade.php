@@ -20,7 +20,7 @@
         <div class="row m-3">
             <div class="col-12 text-end">
                 @can('state-update')
-                    <a href="{{ route('states.translation') }}" class="btn btn-primary">
+                    <a href="{{ route('admin.regions.states.translations') }}" class="btn btn-primary">
                         <i class="fa fa-language me-2"></i> {{ __('Translate States') }}
                     </a>
                 @endcan
@@ -43,7 +43,7 @@
 
                         <x-data-table
                             id="table_list"
-                            :url="route('states.show',1)"
+                            :url="route('admin.regions.states.list',1)"
                             toolbar-id="filters"
                             :toolbar-slot="$filtersHtml"
                             click-to-select

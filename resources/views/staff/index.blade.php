@@ -11,7 +11,7 @@
         </h3>
         @can('role-create')
             <div class="buttons">
-                <a data-side-drawer class="btn btn-primary" href="{{ route('staff.create') }}"> {{ __('Create New Staff') }}</a>
+                <a data-side-drawer class="btn btn-primary" href="{{ route('admin.team.create') }}"> {{ __('Create New Staff') }}</a>
             </div>
         @endcan
     </div>
@@ -36,7 +36,7 @@
                         @endphp
                         <x-data-table
                             id="table_list"
-                            :url="route('staff.show',1)"
+                            :url="route('admin.team.show',1)"
                             click-to-select
                             fixed-columns
                             table-name="users"

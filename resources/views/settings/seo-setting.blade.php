@@ -11,7 +11,7 @@
                 <h4>@yield('title')</h4>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first d-flex justify-content-end">
-                <a data-side-drawer class="btn btn-primary" href="{{ route('seo-setting.create') }}">+ {{ __('Add Seo Setting') }}</a>
+                <a data-side-drawer class="btn btn-primary" href="{{ route('admin.seo-entries.create') }}">+ {{ __('Add Seo Setting') }}</a>
             </div>
         </div>
     </div>
@@ -39,7 +39,7 @@
                                 @endphp
                                 <x-data-table
                                     id="table_list"
-                                    :url="route('seo-setting.show',1)"
+                                    :url="route('admin.seo-entries.show',1)"
                                     click-to-select
                                     fixed-columns
                                     :extra="['data-query-params'=>'queryParams']"

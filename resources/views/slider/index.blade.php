@@ -13,7 +13,7 @@
             </div>
             <div class="col-12 col-md-5 order-md-2 order-first d-flex justify-content-end align-items-start">
                 @can('slider-create')
-                    <a data-side-drawer class="btn btn-primary" href="{{ route('slider.create') }}"
+                    <a data-side-drawer class="btn btn-primary" href="{{ route('admin.carousels.create') }}"
                         data-drawer-title="{{ __('Create Slider') }}" data-drawer-subtitle="{{ __('Update configuration and save your changes.') }}">+ {{ __('Create Slider') }}</a>
                 @endcan
             </div>
@@ -75,7 +75,7 @@
                 @endphp
                 <x-data-table
                     id="table_list"
-                    :url="route('slider.show',1)"
+                    :url="route('admin.carousels.show',1)"
                     click-to-select
                     fixed-columns
                     show-export

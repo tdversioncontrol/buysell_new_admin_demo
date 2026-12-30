@@ -334,7 +334,7 @@ class ItemApiResource extends ResourceCollection
 
             if ($field->type === 'fileinput') {
                 $tempRow['value'] = ! empty($active->value)
-                    ? url(Storage::url($this->extractFilePath($active->getRawOriginal('value'))))
+                    ? url(Storage::url($this->resolveStoredFilePath($active->getRawOriginal('value'))))
                     : '';
             } else {
                 $tempRow['value'] = is_array($active->value) ? $active->value : json_decode($active->value, true);
@@ -363,7 +363,7 @@ class ItemApiResource extends ResourceCollection
 
             if ($field->type === 'fileinput') {
                 $value = ! empty($fieldValue->value)
-                    ? url(Storage::url($this->extractFilePath($fieldValue->getRawOriginal('value'))))
+                    ? url(Storage::url($this->resolveStoredFilePath($fieldValue->getRawOriginal('value'))))
                     : '';
                 $translatedValue = $value;
             } else {
@@ -413,7 +413,7 @@ class ItemApiResource extends ResourceCollection
         return $map[$value] ?? $value;
     }
 
-    protected function extractFilePath($rawValue)
+    protected function resolveStoredFilePath($rawValue)
     {
         if (empty($rawValue)) {
             return '';

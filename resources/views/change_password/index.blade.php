@@ -16,7 +16,7 @@
                     </div>
                 </div>
                 <div class="card-content">
-                    <form method="POST" action="{{ route('change-password.update') }}" class="create-form" data-parsley-validate>
+                    <form method="POST" action="{{ route('admin.account.password.save') }}" class="create-form" data-parsley-validate>
                     @csrf
                     <div class="card-body">
                         <label for="old_password" class="form-label">{{ __('Current Password')}}</label>
@@ -69,7 +69,7 @@
                         </div>
 
                         <div id="admin-reset-email-section" class="{{ $otpResetState['sent'] ? 'd-none' : '' }}">
-                            <form method="POST" action="{{ route('change-password.send-reset-otp') }}" class="create-form-without-reset" data-parsley-validate data-success-function="handleAdminResetOtpSent">
+                            <form method="POST" action="{{ route('admin.account.reset.send-code') }}" class="create-form-without-reset" data-parsley-validate data-success-function="handleAdminResetOtpSent">
                             @csrf
                             <label for="admin_reset_email" class="form-label">{{ __('Admin Email') }}</label>
                             <div class="form-group mb-4 mandatory">
@@ -93,7 +93,7 @@
                             <hr>
                             <h6>{{ __('Verify OTP') }}</h6>
                             <p class="text-muted mb-3">{{ __('Enter the OTP sent to your valid admin email to continue with password reset.') }}</p>
-                            <form method="POST" action="{{ route('change-password.verify-reset-otp') }}" class="create-form-without-reset" data-parsley-validate data-success-function="handleAdminResetOtpVerified">
+                            <form method="POST" action="{{ route('admin.account.reset.verify-code') }}" class="create-form-without-reset" data-parsley-validate data-success-function="handleAdminResetOtpVerified">
                             @csrf
                             <div class="form-group mb-4 mandatory">
                                 <label for="admin_reset_otp" class="form-label">{{ __('OTP') }}</label>
@@ -118,7 +118,7 @@
                         <div id="admin-reset-password-section" class="{{ $otpResetState['verified'] ? '' : 'd-none' }}">
                             <hr>
                             <h6>{{ __('Set New Password') }}</h6>
-                            <form method="POST" action="{{ route('change-password.update-with-otp') }}" class="create-form-without-reset" data-parsley-validate data-success-function="handleAdminResetPasswordUpdated">
+                            <form method="POST" action="{{ route('admin.account.reset.save') }}" class="create-form-without-reset" data-parsley-validate data-success-function="handleAdminResetPasswordUpdated">
                             @csrf
                             <label for="reset_new_password" class="form-label">{{ __('New Password')}}</label>
                             <div class="form-group position-relative has-icon-right mb-4 mandatory">

@@ -20,10 +20,10 @@
         <div class="row m-3">
             <div class="col-12 text-end">
                 @can('city-create')
-                    <a data-side-drawer href="{{ route('cities.create') }}" class="btn btn-primary me-2">+ {{ __('Add City') }}</a>
+                    <a data-side-drawer href="{{ route('admin.regions.cities.create') }}" class="btn btn-primary me-2">+ {{ __('Add City') }}</a>
                 @endcan
                 @can('city-update')
-                    <a href="{{ route('cities.translation') }}" class="btn btn-primary">
+                    <a href="{{ route('admin.regions.cities.translations') }}" class="btn btn-primary">
                         <i class="fa fa-language me-2"></i> {{ __('Translate Cities') }}
                     </a>
                 @endcan
@@ -53,7 +53,7 @@
 
                         <x-data-table
                             id="table_list"
-                            :url="route('cities.show',1)"
+                            :url="route('admin.regions.cities.list',1)"
                             toolbar-id="filters"
                             :toolbar-slot="$filtersHtml"
                             click-to-select

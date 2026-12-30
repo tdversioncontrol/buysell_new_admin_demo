@@ -15,7 +15,7 @@
 
 @section('content')
     <section class="section">
-        <form id="chat_template_form" action="{{ route('chat-templates.store') }}" method="POST">
+        <form id="chat_template_form" action="{{ route('admin.quick-replies.store') }}" method="POST">
             @csrf
             <div class="row">
                 <div class="col-md-6 col-sm-12">
@@ -91,7 +91,7 @@
             </div>
 
             <div class="col-md-12 text-end mb-3">
-                <a href="{{ route('chat-templates.index') }}" class="btn btn-secondary">{{ __('Cancel') }}</a>
+                <a href="{{ route('admin.quick-replies.index') }}" class="btn btn-secondary">{{ __('Cancel') }}</a>
                 <button type="submit" class="btn btn-primary">{{ __('Save') }}</button>
             </div>
         </form>
@@ -132,7 +132,7 @@
                 showSuccessToast(response.message);
                 if (window.SideDrawer && SideDrawer.finish($form)) return;
                 setTimeout(function () {
-                    window.location.href = "{{ route('chat-templates.index') }}";
+                    window.location.href = "{{ route('admin.quick-replies.index') }}";
                 }, 1000);
             }, function (error) {
                 $submitBtn.prop('disabled', false).html(originalBtnHtml);

@@ -17,7 +17,7 @@
 @section('content')
     <section class="section">
         <div class="card">
-    <form action="{{ route('settings.store') }}" method="post" class="create-form-without-reset">
+    <form action="{{ route('admin.preferences.save') }}" method="post" class="create-form-without-reset">
         @csrf
         <div class="card-body">
             <ul class="nav nav-tabs" id="languageTabs" role="tablist">

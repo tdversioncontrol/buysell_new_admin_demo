@@ -15,7 +15,7 @@ final class LicenseDomain
      * Hosts treated as one local dev machine, so a license installed on
      * `localhost` also works on `127.0.0.1` (and vice versa).
      */
-    public const LOCAL_HOSTS = ['localhost', '127.0.0.1'];
+    public const LOOPBACK_HOSTS = ['localhost', '127.0.0.1'];
 
     /**
      * The domain licenses are bound to: APP_URL's host, lower-cased, without the port.
@@ -35,7 +35,7 @@ final class LicenseDomain
     {
         $domain = strtolower($domain ?? self::current());
 
-        return in_array($domain, self::LOCAL_HOSTS, true) ? self::LOCAL_HOSTS : [$domain];
+        return in_array($domain, self::LOOPBACK_HOSTS, true) ? self::LOOPBACK_HOSTS : [$domain];
     }
 
     /**

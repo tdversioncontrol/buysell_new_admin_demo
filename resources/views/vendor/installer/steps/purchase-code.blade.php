@@ -25,7 +25,7 @@
             </div>
         </div>
     @endif
-    <form method="post" action="{{ route('install.purchase-code.post') }}">
+    <form method="post" action="{{ route('install.license-key.verify') }}">
         @csrf
         <div class="mb-3">
             <label for="purchase_code" class="block font-medium leading-5 text-gray-700 pb-2">Purchase Code <span class="text-red-400">*</span></label>

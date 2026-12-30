@@ -9,13 +9,13 @@ use Illuminate\Support\Facades\Cache;
 
 class CachingService
 {
-    const CACHE_TTL = 86400; // 1 day
-    const CACHE_SETTING_KEY_ALL = 'settings.all';
+    const DEFAULT_LIFETIME = 86400; // 1 day
+    const ALL_SETTINGS_KEY = 'settings.all';
 
     /**
      * Generic cache remember
      */
-    public static function cacheRemember($key, callable $callback, int $time = self::CACHE_TTL)
+    public static function cacheRemember($key, callable $callback, int $time = self::DEFAULT_LIFETIME)
     {
         return Cache::remember($key, $time, $callback);
     }
@@ -35,7 +35,7 @@ class CachingService
     {
         // 🔹 Case 1: Get all settings
         if ($key === '*') {
-            return Cache::remember(self::CACHE_SETTING_KEY_ALL, self::CACHE_TTL, function () {
+            return Cache::remember(self::ALL_SETTINGS_KEY, self::DEFAULT_LIFETIME, function () {
                 return Setting::all()->pluck('value', 'name');
             });
         }
@@ -44,7 +44,7 @@ class CachingService
         if (is_array($key)) {
             $cacheKey = 'settings.' . md5(json_encode($key));
 
-            return Cache::remember($cacheKey, self::CACHE_TTL, function () use ($key) {
+            return Cache::remember($cacheKey, self::DEFAULT_LIFETIME, function () use ($key) {
                 return Setting::whereIn('name', $key)
                     ->get()
                     ->pluck('value', 'name')
@@ -54,7 +54,7 @@ class CachingService
 
         // 🔹 Case 3: Single key
         $cacheKey = "settings.$key";
-        return Cache::remember($cacheKey, self::CACHE_TTL, function () use ($key) {
+        return Cache::remember($cacheKey, self::DEFAULT_LIFETIME, function () use ($key) {
             return Setting::where('name', $key)->first()?->value ?? '';
         });
     }
@@ -67,7 +67,7 @@ class CachingService
     {
         $cacheKey = 'settings.raw.' . md5(json_encode($keys));
 
-        return Cache::remember($cacheKey, self::CACHE_TTL, function () use ($keys) {
+        return Cache::remember($cacheKey, self::DEFAULT_LIFETIME, function () use ($keys) {
             return Setting::whereIn('name', $keys)
                 ->get()
                 ->mapWithKeys(static fn (Setting $s) => [$s->name => $s->getRawOriginal('value')])
@@ -82,7 +82,7 @@ class CachingService
     {
         // Clear all
         if ($key === null) {
-            Cache::forget(self::CACHE_SETTING_KEY_ALL);
+            Cache::forget(self::ALL_SETTINGS_KEY);
             return;
         }
 

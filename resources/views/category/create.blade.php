@@ -16,7 +16,7 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('category.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.categories.index') }}">
                 < {{ __('Back to All Categories') }} </a>
         </div>
         <div class="row">

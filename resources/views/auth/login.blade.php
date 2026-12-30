@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="license-renewal-plans-url" content="{{ route('license.renewal.plans') }}">
-    <meta name="license-renewal-order-url" content="{{ route('license.renewal.order') }}">
-    <meta name="license-renewal-verify-url" content="{{ route('license.renewal.verify') }}">
+    <meta name="license-renewal-plans-url" content="{{ route('admin.license.extend.plans') }}">
+    <meta name="license-renewal-order-url" content="{{ route('admin.license.extend.order') }}">
+    <meta name="license-renewal-verify-url" content="{{ route('admin.license.extend.verify') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="{{ $favicon ?? url('assets/images/logo/logo.png') }}" type="image/x-icon">
     <title>Login</title>

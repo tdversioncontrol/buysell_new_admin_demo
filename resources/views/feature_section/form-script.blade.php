@@ -136,8 +136,8 @@
         if (!categoryIds.length) return;
 
         $('#item_loading_spinner').show();
-        // Shared admin item lookup (AdminLookupController::items); jQuery sends the array as category_ids[].
-        $.get("{{ route('lookup.items') }}", {category_ids: categoryIds}, function (res) {
+        // Shared admin item lookup (OptionLookupController::listListings); jQuery sends the array as category_ids[].
+        $.get("{{ route('admin.options.listings') }}", {category_ids: categoryIds}, function (res) {
             $.each(res.data || [], function (i, item) {
                 const isSelected = keep.includes(String(item.id));
                 $items.append(new Option(item.name, item.id, isSelected, isSelected));

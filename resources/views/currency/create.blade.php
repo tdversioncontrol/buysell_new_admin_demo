@@ -16,11 +16,11 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('currency.index') }}">
+            <a class="btn btn-primary" href="{{ route('admin.currencies.index') }}">
                 < {{ __('Back to Currencies') }} </a>
         </div>
         <div class="row">
-            <form action="{{ route('currency.store') }}" class="create-form" data-parsley-validate method="POST"
+            <form action="{{ route('admin.currencies.store') }}" class="create-form" data-parsley-validate method="POST"
                 data-success-function="afterCustomFieldCreationSuccess" enctype="multipart/form-data">
                 @csrf
                 <div class="card">
@@ -139,7 +139,7 @@
     <script>
         function afterCustomFieldCreationSuccess() {
         setTimeout(function () {
-            window.location.href = "{{ route('currency.index') }}";
+            window.location.href = "{{ route('admin.currencies.index') }}";
         }, 1000)
      }
 

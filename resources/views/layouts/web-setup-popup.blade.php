@@ -135,7 +135,7 @@
             $('#popup-loading').show();
 
             $.ajax({
-                url: "{{ route('settings.store') }}",
+                url: "{{ route('admin.preferences.save') }}",
                 type: "POST",
                 data: {
                     _token: "{{ csrf_token() }}",

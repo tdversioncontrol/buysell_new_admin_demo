@@ -14,14 +14,14 @@ use App\Services\Module\ModuleService;
 class PackageModules
 {
     /** Package `type` => the module setting that enables it. */
-    public const SETTING_FOR_TYPE = [
+    public const SETTING_BY_KIND = [
         'item_listing' => 'ad_packages_enabled',
         'advertisement' => 'feature_packages_enabled',
     ];
 
     public static function allowedFor(string $type): Collection
     {
-        $setting = self::SETTING_FOR_TYPE[$type];
+        $setting = self::SETTING_BY_KIND[$type];
 
         return Module::active()->orderBy('sequence')->get()
             ->filter(fn (Module $module) => (bool) ModuleService::setting($module->id, $setting))

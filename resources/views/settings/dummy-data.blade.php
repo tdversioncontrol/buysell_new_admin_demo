@@ -136,7 +136,7 @@ $(document).ready(function () {
         setBusy(true);
 
         $.ajax({
-            url: "{{ route('settings.dummy-data.import') }}",
+            url: "{{ route('admin.preferences.demo-data.load') }}",
             type: "POST",
             data: {
                 _token: "{{ csrf_token() }}",
@@ -167,7 +167,7 @@ $(document).ready(function () {
         formData.append('_token', "{{ csrf_token() }}");
         formData.append('module_id', moduleId);
         showSweetAlertForDataConfirmPopup(
-            "{{ route('settings.dummy-data.delete') }}",
+            "{{ route('admin.preferences.demo-data.purge') }}",
             "POST",
             {
                 text: "{{ __('This will remove the dummy advertisements, categories and custom fields of the selected module. Your real data stays untouched.') }}",

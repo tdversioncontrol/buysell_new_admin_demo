@@ -11,7 +11,7 @@
                 <h4 class="mb-0">@yield('title')</h4>
             </div>
             <div class="col-12 col-md-6 text-end">
-                <a href="{{ route('custom-fields.index') }}" class="btn btn-secondary mb-0">
+                <a href="{{ route('admin.listing-fields.index') }}" class="btn btn-secondary mb-0">
                     <i class="fas fa-arrow-left"></i> {{__("Back")}}
                 </a>
             </div>
@@ -179,10 +179,10 @@
                                     </div>
                                     <p class="text-muted small mb-3">{{__("Download these files before starting the bulk upload process")}}</p>
                                     <div class="d-grid gap-2">
-                                        <a href="{{ route('custom-fields.bulk-upload.instructions-pdf') }}" class="btn btn-primary">
+                                        <a href="{{ route('admin.listing-fields.import.guide') }}" class="btn btn-primary">
                                             <i class="fas fa-file-pdf me-2"></i> <span class="d-none d-sm-inline">{{__("Download Instructions PDF")}}</span><span class="d-sm-none">{{__("PDF Guide")}}</span>
                                         </a>
-                                        <a href="{{ route('custom-fields.bulk-upload.example') }}" class="btn btn-success">
+                                        <a href="{{ route('admin.listing-fields.import.template') }}" class="btn btn-success">
                                             <i class="fas fa-file-csv me-2"></i> <span class="d-none d-sm-inline">{{__("Download Example CSV File")}}</span><span class="d-sm-none">{{__("Example CSV")}}</span>
                                         </a>
                                     </div>
@@ -212,7 +212,7 @@
                         </h5>
                     </div>
                     <div class="card-body p-4">
-                        <form action="{{ route('custom-fields.bulk-upload.process') }}" method="POST" class="create-form" enctype="multipart/form-data" id="bulkUploadForm">
+                        <form action="{{ route('admin.listing-fields.import.process') }}" method="POST" class="create-form" enctype="multipart/form-data" id="bulkUploadForm">
                             @csrf
                             <div class="row">
                                 <div class="col-md-12">
@@ -342,7 +342,7 @@
                 }
 
                 $.ajax({
-                    url: '{{ route("custom-fields.bulk-upload.gallery.upload") }}',
+                    url: '{{ route("admin.listing-fields.gallery.store") }}',
                     type: 'POST',
                     data: formData,
                     processData: false,
@@ -376,7 +376,7 @@
 
         function loadGalleryImages() {
             $.ajax({
-                url: '{{ route("custom-fields.bulk-upload.gallery.list") }}',
+                url: '{{ route("admin.listing-fields.gallery.list") }}',
                 type: 'GET',
                 success: function(response) {
                     if (response.status === 'success' && response.images) {

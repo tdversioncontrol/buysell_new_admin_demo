@@ -12,7 +12,7 @@
             </div>
             <div class="col-12 col-md-6 text-end mt-2 mt-md-0">
                 @can('chat-template-create')
-                    <a data-side-drawer href="{{ route('chat-templates.create') }}" class="btn btn-primary mb-0">
+                    <a data-side-drawer href="{{ route('admin.quick-replies.create') }}" class="btn btn-primary mb-0">
                         <span class="d-none d-sm-inline">+ {{ __('Create Chat Template') }}</span>
                         <span class="d-sm-none">+ {{ __('Create') }}</span>
                     </a>
@@ -53,7 +53,7 @@
                         @endphp
                         <x-data-table
                             id="table_list"
-                            :url="route('chat-templates.show', 1)"
+                            :url="route('admin.quick-replies.show', 1)"
                             toolbar-id="filters"
                             filter-control
                             fixed-columns

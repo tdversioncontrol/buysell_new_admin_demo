@@ -17,7 +17,7 @@
 
 @section('content')
     <section class="section">
-        <form class="create-form-without-reset" action="{{ route('settings.store') }}" method="post"
+        <form class="create-form-without-reset" action="{{ route('admin.preferences.save') }}" method="post"
             enctype="multipart/form-data" data-success-function="successFunction" data-parsley-validate>
             @csrf
             <div class="row d-flex mb-3">
@@ -598,7 +598,7 @@
 
         // Image cache stats + clear
         function loadImageCacheStats() {
-            $.get("{{ route('settings.image-cache.stats') }}", function(res) {
+            $.get("{{ route('admin.preferences.image-cache.stats') }}", function(res) {
                 const data = res.data;
                 $('#image_cache_count').text(data.count + " {{ __('cached variant(s)') }} — " + data.size_human);
             }).fail(function() {
@@ -609,7 +609,7 @@
 
         function clearImageCache(days) {
             $.ajax({
-                url: "{{ route('settings.image-cache.clear') }}",
+                url: "{{ route('admin.preferences.image-cache.flush') }}",
                 method: 'POST',
                 data: {
                     _token: '{{ csrf_token() }}',

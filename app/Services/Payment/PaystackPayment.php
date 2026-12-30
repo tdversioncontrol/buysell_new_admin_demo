@@ -33,9 +33,9 @@ class PaystackPayment implements PaymentInterface {
                 throw new RuntimeException("Email cannot be empty");
             }
             if($customMetaData['platform_type'] == 'app') {
-                $callbackUrl = route('paystack.success') ;
+                $callbackUrl = route('payments.paystack.return') ;
             }else{
-                $callbackUrl = route('paystack.success.web');
+                $callbackUrl = route('payments.paystack.return.web');
             }
 
             $finalAmount = $amount * 100;

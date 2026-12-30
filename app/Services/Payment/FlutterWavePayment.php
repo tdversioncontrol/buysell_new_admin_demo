@@ -45,8 +45,8 @@ class FlutterwavePayment implements PaymentInterface
             }
 
             $redirectUrl = ($customMetaData['platform_type'] == 'app')
-                ? route('flutterwave.success')
-                : route('flutterwave.success.web');
+                ? route('payments.flutterwave.return')
+                : route('payments.flutterwave.return.web');
 
             $finalAmount    = $amount;
             $transactionRef = 't' . '-' . $customMetaData['payment_transaction_id'] . '-' . 'p' . '-' . $customMetaData['package_id'];

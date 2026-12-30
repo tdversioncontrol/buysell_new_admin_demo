@@ -27,7 +27,7 @@
             </ul>
         </div>
         <div class="card">
-            <form class="create-form-without-reset" action="{{ route('settings.firebase.update') }}" method="POST">
+            <form class="create-form-without-reset" action="{{ route('admin.preferences.firebase.save') }}" method="POST">
                 <div class="card-body">
                     <div class="row mt-1">
                         <div class="card-body">

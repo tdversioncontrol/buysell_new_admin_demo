@@ -442,7 +442,7 @@ function showDeleteLanguagePopupModal(url, options = {}) {
     showSweetAlertConfirmPopup(url, 'DELETE', opt);
 }
 // Rebuild admin category <select>s with one module's categories from the shared lookup
-// (AdminLookupController::categories). Forms render their first module's categories server-side
+// (OptionLookupController::listCategories). Forms render their first module's categories server-side
 // and mark each select with data-category-module="<id>"; this runs when the Module dropdown changes.
 // - selects: element(s) / jQuery, e.g. several selects can share one request.
 // - Placeholder options (value '') stay; selections still present after the reload are kept, and

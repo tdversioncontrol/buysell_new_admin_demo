@@ -143,7 +143,7 @@
             <p class="error-text">{{ $errors->first('purchase_code') }}</p>
         @endif
 
-        <form method="POST" action="{{ route('restore.access') }}">
+        <form method="POST" action="{{ route('admin.recovery.submit') }}">
             @csrf
             <input
                 type="text"

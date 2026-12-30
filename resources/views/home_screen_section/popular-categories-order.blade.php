@@ -16,7 +16,7 @@
 @section('content')
     <section class="section">
         <div class="buttons">
-            <a class="btn btn-primary" href="{{ route('home-screen-section.index') }}">< {{ __('Back to Home Screen Sections') }}</a>
+            <a class="btn btn-primary" href="{{ route('admin.home-layout.index') }}">< {{ __('Back to Home Screen Sections') }}</a>
         </div>
         <div class="row">
             <div class="col-md-12 grid-margin stretch-card">
@@ -27,7 +27,7 @@
                                 <div class="col-md-4">
                                     <label for="popular_categories_order_module">{{ __('Module') }}</label>
                                     <select id="popular_categories_order_module" class="form-control"
-                                            onchange="window.location.href = '{{ route('home-screen-section.popular-categories.order') }}?module_id=' + this.value">
+                                            onchange="window.location.href = '{{ route('admin.home-layout.popular-categories.sort') }}?module_id=' + this.value">
                                         @foreach ($modules as $module)
                                             <option value="{{ $module->id }}" @selected($module->id === $selectedModuleId)>{{ $module->name }}</option>
                                         @endforeach
@@ -40,7 +40,7 @@
                             <p class="text-muted">{{ __('No popular categories for this module yet.') }}</p>
                         @endif
                         <form class="pt-3" id="update-team-member-rank-form"
-                            action="{{ route('home-screen-section.popular-categories.change-order') }}"
+                            action="{{ route('admin.home-layout.popular-categories.sort.save') }}"
                             novalidate="novalidate">
                             <ul class="sortable row col-12 d-flex justify-content-center">
                                 <div class="row bg-light pt-2 rounded mb-2 col-12 d-flex justify-content-center">

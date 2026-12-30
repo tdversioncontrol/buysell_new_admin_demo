@@ -12,7 +12,7 @@
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first d-flex justify-content-end">
                 @can('blog-create')
-                    <a data-side-drawer class="btn btn-primary" href="{{ route('blog-category.create') }}">+ {{__("Add Blog Category")}}</a>
+                    <a data-side-drawer class="btn btn-primary" href="{{ route('admin.article-categories.create') }}">+ {{__("Add Blog Category")}}</a>
                 @endcan
             </div>
         </div>
@@ -60,7 +60,7 @@
                                     @endphp
                                     <x-data-table
                                         id="table_list"
-                                        :url="route('blog-category.show', 1)"
+                                        :url="route('admin.article-categories.show', 1)"
                                         click-to-select
                                         fixed-columns
                                         show-export

@@ -1,4 +1,4 @@
-{{-- Sidebar → Package Management → Ad Packages (AdPackageController::index). --}}
+{{-- Sidebar → Package Management → Ad Packages (ListingPlanController::index). --}}
 @extends('packages.partials.list', [
     'title' => __('Ad Packages'),
     'createLabel' => __('Create Ad Package'),

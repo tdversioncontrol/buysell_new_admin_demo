@@ -2,7 +2,7 @@
     Create / edit page (side drawer) for one package type. Extended by:
       - packages/ad/{create,edit}.blade.php
       - packages/featured/{create,edit}.blade.php
-    Data from Packages\AdPackageController / FeaturedPackageController ::create()/edit(). Extending view passes:
+    Data from Packages\ListingPlanController / PromotionPlanController ::create()/edit(). Extending view passes:
     $title, $limitsTitle, $showVideoSection.
 --}}
 @extends('layouts.main')

@@ -36,22 +36,22 @@
                         <ul class="submenu" style="padding-inline-start: 0rem">
                            @canany(['advertisement-list', 'advertisement-create', 'advertisement-update', 'advertisement-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('advertisement.index') }}">{{ __('All Ads') }}</a>
+                                    <a href="{{ route('admin.listings.index') }}">{{ __('All Ads') }}</a>
                                 </li>
                             @endcanany
                             @canany(['module-list', 'module-update'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('modules.index') }}">{{ __('Modules') }}</a>
+                                    <a href="{{ route('admin.market-modules.index') }}">{{ __('Modules') }}</a>
                                 </li>
                             @endcanany
                             @canany(['category-list', 'category-create', 'category-update', 'category-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('category.index') }}">{{ __('Categories') }}</a>
+                                    <a href="{{ route('admin.categories.index') }}">{{ __('Categories') }}</a>
                                 </li>
                             @endcanany
                             @canany(['custom-field-list', 'custom-field-create', 'custom-field-update', 'custom-field-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('custom-fields.index') }}">{{ __('Custom Fields') }}</a>
+                                    <a href="{{ route('admin.listing-fields.index') }}">{{ __('Custom Fields') }}</a>
                                 </li>
                             @endcanany
                         </ul>
@@ -77,26 +77,26 @@
                             @endcanany
                             @canany(['home-screen-section-list', 'home-screen-section-update'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('home-screen-section.popular-categories.index') }}">{{ __('Popular Categories') }}</a>
+                                    <a href="{{ route('admin.home-layout.popular-categories.index') }}">{{ __('Popular Categories') }}</a>
                                 </li>
                                 <li class="submenu-item">
-                                    <a href="{{ route('home-screen-section.index') }}">{{ __('Home Screen') }}</a>
+                                    <a href="{{ route('admin.home-layout.index') }}">{{ __('Home Screen') }}</a>
                                 </li>
                             @endcanany
                             @canany(['feature-section-list', 'feature-section-create', 'feature-section-update',
                                 'feature-section-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('feature-section.index') }}">{{ __('Feature Section') }}</a>
+                                    <a href="{{ route('admin.spotlights.index') }}">{{ __('Feature Section') }}</a>
                                 </li>
                             @endcanany
                             @canany(['tip-list', 'tip-create', 'tip-update', 'tip-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('tips.index') }}">{{ __('Offer Item Tips') }}</a>
+                                    <a href="{{ route('admin.safety-tips.index') }}">{{ __('Offer Item Tips') }}</a>
                                 </li>
                             @endcanany
                             @canany(['banner-ad-list', 'banner-ad-create', 'banner-ad-update', 'banner-ad-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('banner-ad.index') }}">{{ __('Banner Ads') }}</a>
+                                    <a href="{{ route('admin.promo-banners.index') }}">{{ __('Banner Ads') }}</a>
                                 </li>
                             @endcanany
                         </ul>
@@ -112,12 +112,12 @@
                         <ul class="submenu" style="padding-inline-start: 0rem">
                             @can('admin-chat-manage')
                                 <li class="submenu-item">
-                                    <a href="{{ route('admin-chat.index') }}">{{ __('Chats') }}</a>
+                                    <a href="{{ route('admin.conversations.index') }}">{{ __('Chats') }}</a>
                                 </li>
                             @endcan
                             @canany(['chat-template-list', 'chat-template-create', 'chat-template-update', 'chat-template-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('chat-templates.index') }}">{{ __('Chat Templates') }}</a>
+                                    <a href="{{ route('admin.quick-replies.index') }}">{{ __('Chat Templates') }}</a>
                                 </li>
                             @endcanany
                         </ul>
@@ -138,28 +138,28 @@
                             @canany(['advertisement-listing-package-list', 'advertisement-listing-package-create',
                                 'advertisement-listing-package-update', 'advertisement-listing-package-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('ad-packages.index') }}">{{ __('Ad Packages') }}</a>
+                                    <a href="{{ route('admin.listing-plans.index') }}">{{ __('Ad Packages') }}</a>
                                 </li>
                             @endcanany
                             @canany(['featured-advertisement-package-list', 'featured-advertisement-package-create',
                                 'featured-advertisement-package-update', 'featured-advertisement-package-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('featured-packages.index') }}">{{ __('Featured Packages') }}</a>
+                                    <a href="{{ route('admin.promotion-plans.index') }}">{{ __('Featured Packages') }}</a>
                                 </li>
                             @endcanany
                             @can('user-package-list')
                                 <li class="submenu-item">
-                                    <a href="{{ route('package.users.index') }}">{{ __('User Subscriptions') }}</a>
+                                    <a href="{{ route('admin.plan-purchases.index') }}">{{ __('User Subscriptions') }}</a>
                                 </li>
                             @endcan
                             @can('payment-transactions-list')
                                 <li class="submenu-item">
-                                    <a href="{{ route('package.payment-transactions.index') }}">{{ __('Payment Transactions') }}</a>
+                                    <a href="{{ route('admin.transactions.index') }}">{{ __('Payment Transactions') }}</a>
                                 </li>
                             @endcan
                             @can('payment-transactions-list')
                                 <li class="submenu-item">
-                                    <a href="{{ route('package.bank-transfer.index') }}">{{ __('Bank Transfer') }}</a>
+                                    <a href="{{ route('admin.bank-transfers.index') }}">{{ __('Bank Transfer') }}</a>
                                 </li>
                             @endcan
                         </ul>
@@ -180,23 +180,23 @@
                             @canany(['seller-verification-field-list', 'seller-verification-field-create',
                                 'seller-verification-field-update', 'seller-verification-field-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('seller-verification.verification-field') }}">{{ __('Verification Fields') }}</a>
+                                    <a href="{{ route('admin.seller-verifications.fields.index') }}">{{ __('Verification Fields') }}</a>
                                 </li>
                             @endcanany
                             @canany(['seller-verification-request-list', 'seller-verification-request-create',
                                 'seller-verification-request-update', 'seller-verification-request-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('seller-verification.index') }}">{{ __('Seller Verification') }}</a>
+                                    <a href="{{ route('admin.seller-verifications.index') }}">{{ __('Seller Verification') }}</a>
                                 </li>
                             @endcanany
                             @canany(['seller-review-list', 'seller-review-update', 'seller-review-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('seller-review.index') }}">{{ __('Seller Review') }}</a>
+                                    <a href="{{ route('admin.seller-reviews.index') }}">{{ __('Seller Review') }}</a>
                                 </li>
                             @endcanany
                             @canany(['seller-review-list', 'seller-review-update', 'seller-review-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('review-report.index') }}">{{ __('Seller Review Report') }}</a>
+                                    <a href="{{ route('admin.review-reports.index') }}">{{ __('Seller Review Report') }}</a>
                                 </li>
                             @endcanany
                         </ul>
@@ -213,15 +213,15 @@
 
                             @canany(['blog-list', 'blog-create', 'blog-update', 'blog-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('blog.index') }}">{{ __('Blogs') }}</a>
+                                    <a href="{{ route('admin.articles.index') }}">{{ __('Blogs') }}</a>
                                 </li>
                                 <li class="submenu-item">
-                                    <a href="{{ route('blog-category.index') }}">{{ __('Blog Category') }}</a>
+                                    <a href="{{ route('admin.article-categories.index') }}">{{ __('Blog Category') }}</a>
                                 </li>
                             @endcanany
                             @canany(['faq-create', 'faq-list', 'faq-update', 'faq-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('faq.index') }}">{{ __('FAQs') }}</a>
+                                    <a href="{{ route('admin.help-topics.index') }}">{{ __('FAQs') }}</a>
                                 </li>
                             @endcanany
                         </ul>
@@ -245,17 +245,17 @@
                             @endcanany
                             @canany(['role-list', 'role-create', 'role-update', 'role-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('roles.index') }}">{{ __('Role') }}</a>
+                                    <a href="{{ route('admin.staff-roles.index') }}">{{ __('Role') }}</a>
                                 </li>
                             @endcanany
                             @canany(['staff-list', 'staff-create', 'staff-update', 'staff-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('staff.index') }}">{{ __('Staff Management') }}</a>
+                                    <a href="{{ route('admin.team.index') }}">{{ __('Staff Management') }}</a>
                                 </li>
                             @endcanany
                             @canany(['user-queries-list'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('contact-us.index') }}">{{ __('User Queries') }}</a>
+                                    <a href="{{ route('admin.contact-messages.index') }}">{{ __('User Queries') }}</a>
                                 </li>
                             @endcanany
                         </ul>
@@ -272,27 +272,27 @@
                         <ul class="submenu" style="padding-inline-start: 0rem">
                             @canany(['currency-list', 'currency-create', 'currency-update', 'currency-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('currency.index') }}">{{ __('Currencies') }}</a>
+                                    <a href="{{ route('admin.currencies.index') }}">{{ __('Currencies') }}</a>
                                 </li>
                             @endcanany
                             @canany(['country-list', 'country-create', 'country-update', 'country-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('countries.index') }}">{{ __('Countries') }}</a>
+                                    <a href="{{ route('admin.regions.countries.index') }}">{{ __('Countries') }}</a>
                                 </li>
                             @endcanany
                             @canany(['state-list', 'state-create', 'state-update', 'state-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('states.index') }}">{{ __('States') }}</a>
+                                    <a href="{{ route('admin.regions.states.index') }}">{{ __('States') }}</a>
                                 </li>
                             @endcanany
                             @canany(['city-list', 'city-create', 'city-update', 'city-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('cities.index') }}">{{ __('Cities') }}</a>
+                                    <a href="{{ route('admin.regions.cities.index') }}">{{ __('Cities') }}</a>
                                 </li>
                             @endcanany
                             @canany(['area-list', 'area-create', 'area-update', 'area-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('area.index') }}">{{ __('Areas') }}</a>
+                                    <a href="{{ route('admin.regions.areas.index') }}">{{ __('Areas') }}</a>
                                 </li>
                             @endcanany
                         </ul>
@@ -307,12 +307,12 @@
                         <ul class="submenu" style="padding-inline-start: 0rem">
                             @canany(['report-reason-list', 'report-reason-create', 'report-reason-update', 'report-reason-delete'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('report-reasons.index') }}">{{ __('Report Reasons') }}</a>
+                                    <a href="{{ route('admin.abuse-reasons.index') }}">{{ __('Report Reasons') }}</a>
                                 </li>
                             @endcanany
                             @canany(['user-reports-list'])
                                 <li class="submenu-item">
-                                    <a href="{{ route('report-reasons.user-reports.index') }}">{{ __('User Reports') }}</a>
+                                    <a href="{{ route('admin.member-reports.index') }}">{{ __('User Reports') }}</a>
                                 </li>
                             @endcanany
                         </ul>
@@ -332,7 +332,7 @@
                 @endcan
                 @can('settings-update')
                     <li class="sidebar-item">
-                        <a href="{{ route('settings.index') }}" class='sidebar-link'>
+                        <a href="{{ route('admin.preferences.index') }}" class='sidebar-link'>
                             <i class="ph-fill ph-gear-six"></i>
                             <span class="menu-item">{{ __('Settings') }}</span>
                         </a>
@@ -341,7 +341,7 @@
                @can('settings-update')
                     @if (\Illuminate\Support\Facades\Auth::user()->hasRole('Super Admin'))
                         <li class="sidebar-item">
-                            <a href="{{ route('system-update.index') }}" class='sidebar-link'>
+                            <a href="{{ route('admin.app-update.index') }}" class='sidebar-link'>
                                 <i class="ph-fill ph-cloud-arrow-down"></i>
                                 <span class="menu-item">{{ __('System Update') }}</span>
                             </a>
