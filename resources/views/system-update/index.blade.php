@@ -24,6 +24,7 @@
                 <div class="card-body">
                     <div class="row mt-1">
                         <div class="card-body">
+                            <label class="col-sm-12 col-form-label text-center"><b>{{ __('TD BuySell Version') }} : </b> <span class="text-danger">{{ config('app.product_version') }}</span></label>
                             <label class="col-sm-12 col-form-label text-center"><b>{{ __('System Version') }} : </b> <span class="text-danger">{{ $system_version['value'] ?? '1.0.0' }}</span></label>
                             <div class="form-group row mt-5">
                                 <label for="purchase_code" class="col-sm-2 col-form-label text-center">{{ __('Purchase Code') }}</label>
