@@ -149,7 +149,7 @@
                 type="text"
                 name="purchase_code"
                 class="recovery-input {{ $errors->has('purchase_code') ? 'input-error' : '' }}"
-                placeholder="Enter your Envato purchase code"
+                placeholder="Enter your purchase code"
                 value="{{ old('purchase_code') }}"
                 required
             />
