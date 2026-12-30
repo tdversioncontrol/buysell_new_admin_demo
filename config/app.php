@@ -27,6 +27,9 @@ return [
 
     'name' => env('APP_NAME', 'TDBuysell'),
 
+    // TD BuySell release version; system_version remains the compatibility version.
+    'product_version' => '1.0.0',
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
