@@ -238,7 +238,7 @@ return new class extends Migration
     |--------------------------------------------------------------------------
     */
     /**
-     * Tables that own a module_id column (same list as the v3.2.0 migration).
+     * Tables that own a module_id column (same list as the v1.0.0 migration).
      */
     protected array $scopedTables = [
         'categories',

@@ -6,7 +6,7 @@ use App\Models\Module;
 use Illuminate\Support\Facades\Schema;
 use App\Services\Module\ModuleService;
 
-// Applied to every table that owns a module_id column (see the v3.2.0 plan's
+// Applied to every table that owns a module_id column (see the v1.0.0 plan's
 // "module_id placement" section — categories, custom_fields, packages,
 // sliders, banner_ads, feature_sections, home_screen_sections, tips,
 // notifications). Items do NOT use this trait — they reach their module via
@@ -26,9 +26,9 @@ trait BelongsToModule
                 return;
             }
 
-            // Guards a real fresh-install failure: several pre-3.2.0
+            // Guards a real fresh-install failure: several pre-1.0.0
             // migrations seed rows on these models (e.g. v2.13.0 seeds a
-            // HomeScreenSection) that run BEFORE the v3.2.0 migration that
+            // HomeScreenSection) that run BEFORE the v1.0.0 migration that
             // creates the modules table — ModuleService::defaultModule() would query
             // a table that doesn't exist yet and abort the whole install.
             // Same reasoning for the module_id column itself: on some of
