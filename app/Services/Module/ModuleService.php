@@ -216,7 +216,7 @@ class ModuleService
     */
 
     // One module_setting_definitions row per key, shared by every module. Upserted by
-    // name from the v3.2.0 migration and SystemUpgradeSeeder, so a new key reaches
+    // name from the v1.0.0 migration and SystemUpgradeSeeder, so a new key reaches
     // existing installs through the self-updater.
     public static function settingDefinitions(): array
     {

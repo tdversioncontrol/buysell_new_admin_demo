@@ -5,7 +5,7 @@ namespace App\Services;
 class DefaultSettingService {
 
     public static function get() {
-        $SYSTEM_VERSION = "3.2.1";
+        $SYSTEM_VERSION = "1.0.0";
         return [
             ['name' => 'currency_symbol', 'value' => '$', 'type' => 'string'],
             ['name' => 'ios_version', 'value' => '1.0.0', 'type' => 'string'],

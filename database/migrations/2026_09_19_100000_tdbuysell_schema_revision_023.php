@@ -6,7 +6,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-// v3.2.0 — module-based marketplace and home-screen redesign.
+// v1.0.0 — module-based marketplace and home-screen redesign.
 //
 // - `modules` table, the default "classified" module, and a module_id on every
 //   scoped table (existing rows attributed to classified).
@@ -64,7 +64,7 @@ return new class extends Migration {
         // strictly-sequential update check on the next release.
         DB::table('settings')->updateOrInsert(
             ['name' => 'system_version'],
-            ['value' => '3.2.0', 'type' => 'string', 'updated_at' => now()]
+            ['value' => '1.0.0', 'type' => 'string', 'updated_at' => now()]
         );
     }
 
@@ -148,7 +148,7 @@ return new class extends Migration {
                     });
                 });
             } catch (\Throwable $e) {
-                logger()->warning("v3.2.0: could not add module_id FK on {$table}: {$e->getMessage()}");
+                logger()->warning("v1.0.0: could not add module_id FK on {$table}: {$e->getMessage()}");
             }
         }
     }

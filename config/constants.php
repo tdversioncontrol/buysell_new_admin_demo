@@ -7,7 +7,7 @@ defined('business') or define('business', 'sb-uefcv23946367@business.example.com
 // defined('PAYPAL_LIVE_BUSINESS_EMAIL') or define('PAYPAL_LIVE_BUSINESS_EMAIL', '');
 // defined('PAYPAL_CURRENCY') or define('PAYPAL_CURRENCY', 'USD');
 
-$SYSTEM_VERSION = '3.2.0';
+$SYSTEM_VERSION = '1.0.0';
 
 return [
     'RESPONSE_CODE' => [

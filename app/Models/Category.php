@@ -38,7 +38,7 @@ class Category extends Model
 
     protected $with = ['translations'];
 
-    // Modules are purely a backend/filtering concern in 3.2.0 — hidden so a
+    // Modules are purely a backend/filtering concern in 1.0.0 — hidden so a
     // real column added in Phase 1 doesn't silently appear as a new key in
     // every API/admin JSON response that does an unrestricted get()/toArray().
     // Still fully readable via $category->module_id; this only affects
@@ -79,7 +79,7 @@ class Category extends Model
             // earlier, during trait boot) may have just filled in.
             //
             // Guarded the same way as BelongsToModule's own hook: several
-            // pre-3.2.0 migrations touch Category rows before the
+            // pre-1.0.0 migrations touch Category rows before the
             // migration that adds categories.module_id has run.
             if ($model->parent_category_id && \Illuminate\Support\Facades\Schema::hasColumn('categories', 'module_id')) {
                 $parentModuleId = static::where('id', $model->parent_category_id)->value('module_id');
@@ -300,7 +300,7 @@ class Category extends Model
         // Root categories (no parent, or a parent with no path yet) prefix
         // with their module's path_prefix. Seeded 'ads' for classified, so
         // this is behaviour-identical to the old hardcoded '/ads' — see the
-        // v3.2.0 plan's "categories.path /ads prefix" risk note. The
+        // v1.0.0 plan's "categories.path /ads prefix" risk note. The
         // /ads -> /classified rename itself is on hold pending the web team.
         $prefix = ($parent && $parent->path) ? $parent->path : '/' . ltrim($this->module?->path_prefix ?? 'ads', '/');
 

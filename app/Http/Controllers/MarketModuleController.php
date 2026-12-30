@@ -17,7 +17,7 @@ use App\Services\Module\ModuleService;
 
 // The install-only "Modules" admin page — see docs/module-plugin-contract.md.
 // Deliberately has no create/store route: a module row only ever comes from
-// the v3.2.0 migration (classified) or a plugin install
+// the v1.0.0 migration (classified) or a plugin install
 // (App\Services\Plugin\ModuleInstaller). Identity fields (name/description/icon/sequence) live on
 // the modules table itself; everything else (listing actions, pricing,
 // monetization, media) is a module_setting_values row, read/written through

@@ -61,7 +61,7 @@ class ModulePackageValidator
         return self::checkSettingValues($manifest['module_setting_values'] ?? []);
     }
 
-    // "requires.core": ">=3.2.0" (also >, <=, <, =; a bare version means >=).
+    // "requires.core": ">=1.0.0" (also >, <=, <, =; a bare version means >=).
     protected static function checkCoreRequirement(mixed $constraint): ?string
     {
         if ($constraint === null) {
@@ -69,7 +69,7 @@ class ModulePackageValidator
         }
 
         if (!is_string($constraint) || !preg_match('/^\s*(>=|<=|>|<|==|=)?\s*(\d+(?:\.\d+)*)\s*$/', $constraint, $matches)) {
-            return 'requires.core must look like ">=3.2.0".';
+            return 'requires.core must look like ">=1.0.0".';
         }
 
         $operator = $matches[1] ?: '>=';
